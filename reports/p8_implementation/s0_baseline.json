@@ -1,0 +1,89 @@
+{
+  "stage_id": "S0",
+  "status": "PASS",
+  "source_commit": "8e0666e6abaeada10560e53ad4e6dadb057a0dd9",
+  "dirty_paths": [],
+  "command": "baseline suite; see commands[] for exact argv",
+  "exit_code": 0,
+  "started_utc": "2026-08-04T13:38:35Z",
+  "ended_utc": "2026-08-04T13:39:28Z",
+  "stdout_sha256": {
+    "s0_audit_source_delivery.stdout": "b1058a0ec813d4b5d1273da01506da6bb6249cb515193efdb361e39680ceb15a",
+    "s0_ruff.stdout": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "s0_mypy.stdout": "5bffadce8703c13cc5b58128f78b6683cf364d25c5ebace94758f720bc10cfc7",
+    "s0_pytest.stdout": "e1fe7309069dd2b6ed1f925bdc1cd1ea0160a0cd6f5b9cbc5c946f2f546ae1aa",
+    "s0_audit_readiness.stdout": "1886aa80d5ea813c3889d4867ec985a1b03ba17c44535e87a6ef7c721b6d5530",
+    "s0_build_figures.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commands": [
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:38:35Z",
+      "stdout_path": "reports/p8_implementation/s0_audit_source_delivery.stdout"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:38:35Z",
+      "stdout_path": "reports/p8_implementation/s0_ruff.stdout"
+    },
+    {
+      "argv": [".venv/bin/mypy", "src/calibagent", "scripts/build_readme_figures.py", "scripts/build_isaac_response_card.py"],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:38:42Z",
+      "stdout_path": "reports/p8_implementation/s0_mypy.stdout"
+    },
+    {
+      "argv": [".venv/bin/pytest", "-p", "pytest_cov", "--cov=calibagent", "--cov-report=term-missing"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:39:28Z",
+      "stdout_path": "reports/p8_implementation/s0_pytest.stdout"
+    },
+    {
+      "argv": [".venv/bin/python", "-m", "calibagent.cli.audit_readiness", "--workspace", "."],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:38:52Z",
+      "stdout_path": "reports/p8_implementation/s0_audit_readiness.stdout"
+    },
+    {
+      "argv": [".venv/bin/python", "scripts/build_readme_figures.py", "--output", "/tmp/calibagent-s0.Z6KZZF/p7_slalom_seed_8006.png"],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:38:35Z",
+      "ended_utc": "2026-08-04T13:38:37Z",
+      "stdout_path": "reports/p8_implementation/s0_build_figures.stdout"
+    }
+  ],
+  "artifact_paths": [
+    "docs/adr/ADR-003-command-boundaries.md",
+    "reports/p8_implementation/s0_audit_source_delivery.stdout",
+    "reports/p8_implementation/s0_ruff.stdout",
+    "reports/p8_implementation/s0_mypy.stdout",
+    "reports/p8_implementation/s0_pytest.stdout",
+    "reports/p8_implementation/s0_audit_readiness.stdout",
+    "reports/p8_implementation/s0_build_figures.stdout",
+    "reports/p8_implementation/s0_p7_slalom_seed_8006.png"
+  ],
+  "created_files": [
+    "docs/adr/ADR-003-command-boundaries.md",
+    "reports/p8_implementation/s0_baseline.json"
+  ],
+  "inputs": [
+    "pyproject.toml",
+    ".github/workflows/ci.yml",
+    "scripts/audit_source_delivery.sh"
+  ],
+  "artifacts": [
+    {
+      "path": "reports/p8_implementation/s0_p7_slalom_seed_8006.png",
+      "sha256": "94e4b50476d542210f2f98de4a4272341ad5cb35235148a46c9bcf87e7584ac3"
+    }
+  ],
+  "blockers": []
+}

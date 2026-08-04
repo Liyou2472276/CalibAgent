@@ -1,0 +1,113 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/lly/Downloads/p8final/CalibAgent-p8-work
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-6.3.0
+collected 179 items
+
+tests/governance/test_ip_metadata.py ....                                [  2%]
+tests/governance/test_p8_protocol_scope.py ........                      [  6%]
+tests/governance/test_publication_claims.py ....                         [  8%]
+tests/governance/test_readme_simulator_images.py ....................... [ 21%]
+.                                                                        [ 22%]
+tests/governance/test_strong_publication_claims.py ....s                 [ 25%]
+tests/integration/test_benchmark_smoke.py ...                            [ 26%]
+tests/integration/test_p4_benchmark.py .                                 [ 27%]
+tests/integration/test_passive_replay.py ..                              [ 28%]
+tests/integration/test_real_replay.py .........                          [ 33%]
+tests/integration/test_replay_and_data.py ....                           [ 35%]
+tests/regression/test_synthetic_coverage.py ..                           [ 36%]
+tests/unit/test_audit_cli.py ..                                          [ 37%]
+tests/unit/test_bayesian.py .....                                        [ 40%]
+tests/unit/test_capture_plan.py ..                                       [ 41%]
+tests/unit/test_compensation.py ......                                   [ 45%]
+tests/unit/test_d_optimal.py ..                                          [ 46%]
+tests/unit/test_distortions.py .....                                     [ 49%]
+tests/unit/test_domain_shift.py .....                                    [ 51%]
+tests/unit/test_features.py ....                                         [ 54%]
+tests/unit/test_freeze_strong_evidence.py ..                             [ 55%]
+tests/unit/test_interfaces.py ...                                        [ 56%]
+tests/unit/test_isaaclab_backend.py ..                                   [ 58%]
+tests/unit/test_least_squares.py .                                       [ 58%]
+tests/unit/test_manifest.py ..                                           [ 59%]
+tests/unit/test_measurement.py ......                                    [ 63%]
+tests/unit/test_metrics.py ...                                           [ 64%]
+tests/unit/test_p5_isaaclab.py ......                                    [ 68%]
+tests/unit/test_p6_isaaclab.py .........                                 [ 73%]
+tests/unit/test_p7_isaaclab.py ........                                  [ 77%]
+tests/unit/test_planning.py .......                                      [ 81%]
+tests/unit/test_safety.py ..................                             [ 91%]
+tests/unit/test_samplers_and_task.py ...                                 [ 93%]
+tests/unit/test_state_machine.py ...                                     [ 94%]
+tests/unit/test_stopping.py .......                                      [ 98%]
+tests/unit/test_strong_audit_cli.py ..                                   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------
+src/calibagent/__init__.py                         3      0      0      0   100%
+src/calibagent/backends/__init__.py                2      0      0      0   100%
+src/calibagent/backends/replay.py                 55      5     12      4    87%   28, 45, 58, 73-74
+src/calibagent/cli/__init__.py                     0      0      0      0   100%
+src/calibagent/cli/audit_readiness.py             20      1      6      1    92%   28
+src/calibagent/cli/audit_strong_readiness.py      21      1      6      1    93%   33
+src/calibagent/cli/build_figures.py              144     17     38     12    82%   18, 59, 95, 148, 226-229, 231-237, 238->243, 240, 243->248, 245, 249, 253
+src/calibagent/cli/capture_plan.py                14     14      2      0     0%   3-26
+src/calibagent/cli/convert_dataset.py             30      8      6      2    72%   32, 66-71, 75
+src/calibagent/cli/freeze_strong_evidence.py      50      9     18      3    79%   45, 76->75, 100-112, 122
+src/calibagent/cli/real_replay.py                 23     23      2      0     0%   3-43
+src/calibagent/cli/replay_run.py                  17     17      2      0     0%   3-31
+src/calibagent/core/__init__.py                    0      0      0      0   100%
+src/calibagent/core/compensation/__init__.py       2      0      0      0   100%
+src/calibagent/core/compensation/inverse.py       75      4     18      5    90%   51, 110, 131, 184->169, 192
+src/calibagent/core/models/__init__.py             4      0      0      0   100%
+src/calibagent/core/models/bayesian.py           128      9     32      9    89%   37, 40, 56, 62, 66, 110, 112, 116, 156
+src/calibagent/core/models/features.py            83      5     20      5    90%   24, 40, 67, 100, 117
+src/calibagent/core/models/least_squares.py       51      5     16      5    85%   19, 29, 50, 60, 63
+src/calibagent/core/planning/__init__.py           5      0      0      0   100%
+src/calibagent/core/planning/candidates.py        54      5     14      5    85%   22, 24, 53, 66, 84
+src/calibagent/core/planning/d_optimal.py         59      3     18      4    91%   27, 41, 69, 80->83
+src/calibagent/core/planning/ivr.py               81      4     20      5    91%   36, 84, 86, 122, 134->137
+src/calibagent/core/planning/samplers.py          23      1      2      1    92%   30
+src/calibagent/core/planning/task.py              37      4     10      4    83%   21, 23, 44, 54
+src/calibagent/core/runtime/__init__.py            2      0      0      0   100%
+src/calibagent/core/runtime/state_machine.py      46      0      6      0   100%
+src/calibagent/core/safety/__init__.py             2      0      0      0   100%
+src/calibagent/core/safety/filter.py             135     10     64      8    91%   49, 65, 67, 69, 79-80, 152, 154, 215, 255
+src/calibagent/core/shift/__init__.py              2      0      0      0   100%
+src/calibagent/core/shift/detector.py             79      8     22      8    84%   35, 37, 39, 41, 43, 92, 94, 96
+src/calibagent/core/stopping/__init__.py           2      0      0      0   100%
+src/calibagent/core/stopping/rules.py             88      6     24      3    92%   46, 48, 50, 82-84
+src/calibagent/data/__init__.py                    2      0      0      0   100%
+src/calibagent/data/manifest.py                   21      0      0      0   100%
+src/calibagent/data/observations.py               30      1     10      1    95%   52
+src/calibagent/eval/__init__.py                    0      0      0      0   100%
+src/calibagent/eval/benchmark.py                 230     12     54     12    91%   65, 71, 78, 152, 163-166, 169, 335, 343-344, 417->419, 422->424, 425, 427->438
+src/calibagent/eval/capture_plan.py               82      6     18      6    88%   47, 70, 79, 91, 108, 110
+src/calibagent/eval/metrics.py                    33      1      4      1    95%   30
+src/calibagent/eval/p4_benchmark.py              163      4     26      5    95%   40, 112, 123, 140, 145->167
+src/calibagent/eval/p5_isaaclab.py               148     69     40      3    53%   36, 90, 101, 105-107, 113, 132-144, 294-310, 340-465
+src/calibagent/eval/p6_isaaclab.py               191     53     58      5    72%   49, 100, 102, 109, 295, 521-651
+src/calibagent/eval/p7_isaaclab.py               285     73    110     10    74%   62, 112, 129, 147, 260, 323, 402, 414, 657, 668, 733-903
+src/calibagent/eval/readiness.py                 778     27    122     23    94%   65, 78, 98, 140-141, 214, 251, 276-277, 347, 353, 433, 436, 558, 582, 616, 635, 658, 1041->1033, 1124, 1131-1133, 1158, 1258-1259, 1960, 2466
+src/calibagent/eval/real_delivery.py             144      9     74     10    91%   90, 93, 98, 105, 159, 162->165, 174, 210, 222, 225
+src/calibagent/eval/real_replay.py               133     15     42     12    82%   77, 117, 211, 213, 215, 217, 221-223, 226->228, 233->239, 236->238, 240-243, 271-272
+src/calibagent/eval/replay.py                    106      9     38      9    88%   25, 28, 46, 65, 73, 85-87, 102, 118
+src/calibagent/eval/strong_readiness.py           98     38     12      1    57%   29, 144-215, 228-276
+src/calibagent/eval/synthetic.py                  51      1      4      1    96%   27
+src/calibagent/interfaces/__init__.py              3      0      0      0   100%
+src/calibagent/interfaces/protocols.py            10      0      0      0   100%
+src/calibagent/interfaces/types.py               149      3     10      3    96%   76, 78, 118
+src/calibagent/measurement/__init__.py             2      0      0      0   100%
+src/calibagent/measurement/pipeline.py           125     13     38     12    85%   39, 44, 83, 106, 121, 146, 150, 153, 177, 199-200, 206, 210
+src/calibagent/sim/__init__.py                     2      0      0      0   100%
+src/calibagent/sim/distortions.py                108      3     32      3    96%   38, 42, 44
+------------------------------------------------------------------------------------------
+TOTAL                                           4231    496   1050    202    85%
+Required test coverage of 85.0% reached. Total coverage: 85.38%
+=========================== short test summary info ============================
+SKIPPED [1] tests/governance/test_strong_publication_claims.py:69: full-resolution supplemental outputs are not mounted; compact tracked evidence remains covered by the default readiness audit
+======================= 178 passed, 1 skipped in 50.99s ========================
