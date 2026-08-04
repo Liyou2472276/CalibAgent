@@ -1,0 +1,101 @@
+{
+  "stage_id": "S4",
+  "status": "PASS",
+  "source_commit": "c2f3d80ebb2d774a26b424b332b0a0b700d11618",
+  "inputs": [
+    "config/hardware/gate_a_software_fixture/safety.yaml",
+    "tests/unit/hardware/go2/conftest.py",
+    "docs/p8_go2_implementation_guide_zh.md"
+  ],
+  "created_files": [
+    "docs/adr/ADR-003-p8-command-boundaries.md",
+    "schemas/p8/watchdog_state.schema.json",
+    "src/calibagent/hardware/go2/command_path.py",
+    "src/calibagent/hardware/go2/watchdog.py",
+    "tests/unit/hardware/go2/test_command_path.py",
+    "tests/unit/hardware/go2/test_watchdog.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "-p",
+        "pytest_cov",
+        "tests/unit/test_state_machine.py",
+        "tests/unit/hardware/go2/test_command_path.py",
+        "tests/unit/hardware/go2/test_watchdog.py",
+        "--cov=calibagent.core.runtime.state_machine",
+        "--cov=calibagent.hardware.go2.command_path",
+        "--cov=calibagent.hardware.go2.watchdog",
+        "--cov-branch",
+        "--cov-report=term-missing"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "178 passed; per-file line coverage 100%, 90%, 79%"
+    },
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-p",
+        "pytest_cov",
+        "--cov=calibagent",
+        "--cov-branch",
+        "--cov-report=term-missing"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "512 passed, 1 pre-existing optional-evidence skip; total coverage 86.02%"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 81 source files"
+    },
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "result": "tracked source gate: PASS"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "calibagent.cli.audit_readiness",
+        "--workspace",
+        "."
+      ],
+      "exit_code": 0,
+      "result": "GO"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/adr/ADR-003-p8-command-boundaries.md",
+      "sha256": "bc40af99c37ddae4effd8810e8190e401a557311bd02551877a02c05f495bcb4"
+    },
+    {
+      "path": "schemas/p8/watchdog_state.schema.json",
+      "sha256": "d88f467f7768910b71efd85de34e575995897d8f80234c433090ca575f12d9ae"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/command_path.py",
+      "sha256": "597546f74e25a8ece52f425b8e1a8378fc0e05bc440bddee7a706113dfafa3f8"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/watchdog.py",
+      "sha256": "2907eb7e6ba4bc51214283c525afd730af6ee9f37c99820819ba755661637308"
+    }
+  ],
+  "blockers": []
+}
