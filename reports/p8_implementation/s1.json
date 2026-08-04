@@ -1,0 +1,85 @@
+{
+  "stage_id": "S1",
+  "status": "PASS",
+  "source_commit": "27f9b6c6a1cad90721210b82326fa934faa57f76",
+  "dirty_paths": [],
+  "inputs": [
+    {
+      "path": "sim/isaaclab/calibagent_sim/p7_runner.py",
+      "legacy_sha256": "93b064e5dc348154de6cb07a18a3b3775d2f3deacbfe0e9f6474d7e1572378e4"
+    },
+    {
+      "path": "docs/p8_go2_implementation_guide_zh.md",
+      "section": "21/S1"
+    }
+  ],
+  "created_files": [
+    "scripts/generate_p7_waypoint_legacy_fixture.py",
+    "src/calibagent/core/navigation/__init__.py",
+    "src/calibagent/core/navigation/waypoint.py",
+    "tests/fixtures/p7_waypoint_legacy_cases.json",
+    "tests/unit/test_waypoint_parity.py"
+  ],
+  "commands": [
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:47:05Z",
+      "ended_utc": "2026-08-04T13:47:05Z",
+      "stdout_path": "reports/p8_implementation/s1_audit_source_delivery.stdout",
+      "stdout_sha256": "e0cf9076dfb68e8a4e10e6c50deb0ec485fbb5106014aa53e8c7ab660bc2ff10"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:47:05Z",
+      "ended_utc": "2026-08-04T13:47:05Z",
+      "stdout_path": "reports/p8_implementation/s1_ruff.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "argv": [".venv/bin/mypy", "src/calibagent", "scripts/build_readme_figures.py", "scripts/build_isaac_response_card.py", "scripts/generate_p7_waypoint_legacy_fixture.py"],
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:47:05Z",
+      "ended_utc": "2026-08-04T13:47:05Z",
+      "stdout_path": "reports/p8_implementation/s1_mypy.stdout",
+      "stdout_sha256": "678fe31f7c301580d40b75d6f71bcd76bd575618a9bdc72484a136988d5fd034"
+    },
+    {
+      "argv": [".venv/bin/pytest", "-p", "pytest_cov", "--cov=calibagent", "--cov-report=term-missing"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "started_utc": "2026-08-04T13:47:05Z",
+      "ended_utc": "2026-08-04T13:47:57Z",
+      "stdout_path": "reports/p8_implementation/s1_pytest.stdout",
+      "stdout_sha256": "68621c05a1027bec213c3883ec2bafb1344225301cf37293cb9e1af6691ec504"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tests/fixtures/p7_waypoint_legacy_cases.json",
+      "sha256": "b937435e943e71eba53c2599c70245130d6a762c624796ab2db378dd12631801",
+      "case_count": 20,
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    {
+      "path": "scripts/generate_p7_waypoint_legacy_fixture.py",
+      "sha256": "332f8c86ef1d0a3243cccd0677cc8bf0e8e82f342447fb84c2bfa594c64647b8"
+    },
+    {
+      "path": "src/calibagent/core/navigation/waypoint.py",
+      "sha256": "8ab6069d16ebaa69f5f537080231a48a3330e7ef539a919e212dd6364eda0253"
+    }
+  ],
+  "gate_summary": {
+    "tests_passed": 199,
+    "tests_skipped": 1,
+    "tests_failed": 0,
+    "aggregate_coverage_percent": 85.46,
+    "waypoint_file_coverage_percent": 94.0,
+    "p7_waypoint_parity_cases": 20,
+    "publication_governance_unchanged": true
+  },
+  "blockers": []
+}
