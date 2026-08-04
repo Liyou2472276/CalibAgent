@@ -5408,8 +5408,10 @@ contingency table 写入 randomization audit，不只检查边际频数。
 
 每个 shift 独立生成 role-matched near-balanced 三方法 schedule：CONFIRM 20 rows、
 DEV 5 rows。CONFIRM 每种方法在每个位置出现 6 或 7 次，DEV 出现 1 或 2 次；
-最大失衡 1，6 种 ordered predecessor pair 的出现
-次数差 ≤1。四个 shift 的 block ID namespace 独立。
+最大位置失衡 1。DEV 的 6 种 ordered predecessor pair 出现次数差 ≤1；CONFIRM
+三方法、20 行且每行均为 permutation 时，位置失衡 ≤1 与 predecessor 失衡 ≤1
+无联合解，因此按 ADR-004 冻结为理论最优的 predecessor 次数差 ≤2。四个 shift 的
+block ID namespace 独立。
 
 另生成 `shift_date_order.csv`，使用 4-shift Williams order 分配冻结
 `date_slot`；每个 shift 在各 date slot/日内 ordinal position 的可行计数差

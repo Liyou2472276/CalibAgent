@@ -25,13 +25,12 @@ FloatArray = NDArray[np.float64]
 class BayesianBasisModel:
     """Independent-output BLR with per-observation measurement uncertainty."""
 
-    model_id = "M2_basis_blr"
-
     def __init__(
         self,
         transformer: BasisTransformer,
         prior_scale: float = 1.0,
         noise_variance: NDArray[np.floating[Any]] | Sequence[float] = (0.01, 0.01, 0.01),
+        model_id: str = "M2_basis_blr",
     ) -> None:
         if prior_scale <= 0:
             raise ValueError("prior_scale must be positive")
@@ -40,9 +39,12 @@ class BayesianBasisModel:
             raise ValueError("noise_variance must contain three positive values")
         # Fitted standardizer validation happens here, before any posterior state exists.
         transformer.transform(np.zeros(3))
+        if not model_id:
+            raise ValueError("model_id cannot be empty")
         self.transformer = transformer
         self.prior_scale = float(prior_scale)
         self.noise_variance = noise
+        self.model_id = model_id
         self.posterior_version = 0
         self.initialize(PriorState())
 
@@ -201,7 +203,12 @@ class BayesianBasisModel:
         with np.load(path, allow_pickle=False) as state:
             metadata = json.loads(str(state["metadata"]))
             transformer = BasisTransformer.from_dict(metadata["transformer"])
-            model = cls(transformer, metadata["prior_scale"], state["noise_variance"])
+            model = cls(
+                transformer,
+                metadata["prior_scale"],
+                state["noise_variance"],
+                metadata.get("model_id", "M2_basis_blr"),
+            )
             model._means = state["means"].copy()
             model._covariances = state["covariances"].copy()
             model._precision = state["precision"].copy()
