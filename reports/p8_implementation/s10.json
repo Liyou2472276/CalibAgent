@@ -1,0 +1,97 @@
+{
+  "stage_id": "S10",
+  "status": "PASS",
+  "source_commit": "11adeffc66a6a0b977c9104e63d77931bf4183fe",
+  "inputs": [
+    "docs/p8_go2_implementation_guide_zh.md",
+    "src/calibagent/hardware/go2/contracts.py",
+    "src/calibagent/backends/go2_ros.py",
+    "configs/hardware/go2/topic_map.yaml"
+  ],
+  "created_files": [
+    "ros2/calibagent_p8_msgs/",
+    "ros2/calibagent_go2/",
+    "ros2/calibagent_go2_watchdog/"
+  ],
+  "commands": [
+    {
+      "argv": ["colcon", "build", "--symlink-install", "--event-handlers", "console_direct+"],
+      "working_directory": "/tmp/calibagent-p8-s10.R14mrO/ros2",
+      "environment": {"ROS_DISTRO": "foxy"},
+      "exit_code": 0,
+      "result": "3 packages finished; generated 12 messages and 14 services; C++ relay/watchdog built on aarch64"
+    },
+    {
+      "argv": ["colcon", "test", "--event-handlers", "console_direct+"],
+      "working_directory": "/tmp/calibagent-p8-s10.R14mrO/ros2",
+      "environment": {"ROS_DISTRO": "foxy", "ROS_DOMAIN_ID": "232", "ROS_LOCALHOST_ONLY": "1"},
+      "exit_code": 0,
+      "result": "14 Python gateway tests and 5 C++ watchdog tests passed"
+    },
+    {
+      "argv": ["colcon", "test-result", "--verbose"],
+      "working_directory": "/tmp/calibagent-p8-s10.R14mrO/ros2",
+      "exit_code": 0,
+      "result": "20 tests, 0 errors, 0 failures, 0 skipped"
+    },
+    {
+      "argv": ["ros2", "topic", "info", "/calibagent/p8/fake_vendor_cmd", "--verbose"],
+      "environment": {"ROS_DOMAIN_ID": "232", "ROS_LOCALHOST_ONLY": "1"},
+      "exit_code": 0,
+      "result": "geometry_msgs/msg/Twist; publisher_count=1; RELIABLE/VOLATILE; isolated fake graph"
+    },
+    {
+      "argv": [".venv/bin/python", "-m", "pytest", "-q"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "797 passed, 1 pre-existing optional-evidence skip"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "ros2/calibagent_go2",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 107 source files"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ros2/calibagent_p8_msgs/CMakeLists.txt",
+      "sha256": "c7627de1540d5fd4ddda9bbda2dfac68f1c6db2596b96080f12f1228b99d304a"
+    },
+    {
+      "path": "ros2/calibagent_go2/calibagent_go2/topic_contract.py",
+      "sha256": "70ad0ed32c2ab5210414b3587f0d1d54fa9f36c8e99153b3db1e7f7ca11a52df"
+    },
+    {
+      "path": "ros2/calibagent_go2/calibagent_go2/command_driver.py",
+      "sha256": "0969d5c0cbb0f966d3eb71855e9671d323b4c24505b186a333ab0f66fa04fe03"
+    },
+    {
+      "path": "ros2/calibagent_go2_watchdog/include/calibagent_go2_watchdog/watchdog_node.hpp",
+      "sha256": "22ce55e4c06e0baca55eae7c42157741805f7e5504a7f645f204c389db5b911d"
+    },
+    {
+      "path": "ros2/calibagent_go2_watchdog/src/watchdog_node.cpp",
+      "sha256": "ef8db5807cd9dd1b63ae3ad4ae28c0131725208a4652861f2ddbfe1728c3ddcb"
+    },
+    {
+      "path": "ros2/calibagent_go2_watchdog/src/generic_twist_vendor_adapter.cpp",
+      "sha256": "6a552522ec1b2469ae23cb592a64fe466fc7e9c0338f924523b709d9b2b8c4dd"
+    }
+  ],
+  "protocol_notes": [
+    "All 12 message and 14 service source definitions were machine-compared line-for-line with guide section 7.2.",
+    "The fake graph used ROS_LOCALHOST_ONLY=1 and an isolated domain; no robot graph or nonzero command was contacted.",
+    "The generic Twist adapter is opt-in and single-writer. The unpinned Unitree adapter remains build-disabled and runtime fail-closed for S11."
+  ],
+  "blockers": []
+}
