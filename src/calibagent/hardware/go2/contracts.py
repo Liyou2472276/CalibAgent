@@ -687,6 +687,8 @@ class TechnicalFault(RuntimeError):
 class MonotonicClock(Protocol):
     def now_ns(self) -> int: ...
 
+    def sleep_until_ns(self, deadline_ns: int) -> None: ...
+
 
 class Go2CommandDriver(Protocol):
     def publish(

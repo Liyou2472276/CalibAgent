@@ -86,7 +86,6 @@ source = ["calibagent"]
 branch = true
 omit = [
   "src/calibagent/backends/isaaclab.py",
-  "src/calibagent/backends/go2_ros.py",
   "src/calibagent/cli/run_*.py",
 ]
 

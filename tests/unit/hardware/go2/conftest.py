@@ -8,6 +8,7 @@ from calibagent.hardware.go2.contracts import (
     AttemptIdentity,
     OnboardSample,
     ReferenceSample,
+    RichRobotState,
     RobotHealthSample,
 )
 
@@ -107,6 +108,29 @@ def attempt_identity() -> AttemptIdentity:
         shift_id="NOT_APPLICABLE",
         map_id="NOT_APPLICABLE",
     )
+
+
+@pytest.fixture
+def rich_state_factory(reference_factory, onboard_factory, health_factory):
+    def build(index: int, *, step_ns: int = 20_000_000) -> RichRobotState:
+        reference = reference_factory(index, step_ns=step_ns)
+        onboard = onboard_factory(index, step_ns=step_ns)
+        health = health_factory(index, step_ns=step_ns)
+        return RichRobotState(
+            cut_monotonic_ns=health.monotonic_ns,
+            reference=reference,
+            onboard=onboard,
+            health=health,
+            causal_reference_body_twist=(0.0, 0.0, 0.0),
+            causal_velocity_valid=True,
+            command_ack_age_ms=0.0,
+            runner_heartbeat_age_ms=0.0,
+            clock_offset_ms=0.0,
+            clock_sync_locked=True,
+            reason_codes=(),
+        )
+
+    return build
 
 
 def se2_constant_twist_pose(

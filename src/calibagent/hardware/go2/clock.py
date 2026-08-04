@@ -13,6 +13,15 @@ class SystemMonotonicClock:
     def now_ns(self) -> int:
         return time.monotonic_ns()
 
+    def sleep_until_ns(self, deadline_ns: int) -> None:
+        if deadline_ns < 0:
+            raise ValueError("monotonic deadline cannot be negative")
+        while True:
+            remaining_ns = deadline_ns - time.monotonic_ns()
+            if remaining_ns <= 0:
+                return
+            time.sleep(remaining_ns / 1_000_000_000)
+
 
 @dataclass
 class FakeMonotonicClock:
@@ -48,3 +57,11 @@ class FakeMonotonicClock:
             if value_ns < self._now_ns:
                 raise ValueError("monotonic clock cannot move backwards")
             self._now_ns = value_ns
+
+    def sleep_until_ns(self, deadline_ns: int) -> None:
+        if deadline_ns < 0:
+            raise ValueError("monotonic deadline cannot be negative")
+        with self._lock:
+            if deadline_ns < self._now_ns:
+                raise RuntimeError("absolute monotonic deadline was missed")
+            self._now_ns = deadline_ns
