@@ -1,0 +1,32 @@
+{
+  "schema_version": "p7.navigation-controller-golden.v1",
+  "oracle": "sim/isaaclab/calibagent_sim/p7_runner.py::_run_navigation",
+  "method_id": "B0_raw",
+  "reset_base_height_m": 0.31,
+  "samples": [
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.31},
+      "expected": {"active_sample_index": 1, "planner_tick": true, "filtered_velocity": [0.1, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.18, 0.0, 0.0], "candidate": [0.18, 0.0, 0.0], "high_rate_interlock_active": false, "high_rate_interlock_updates": 0}
+    },
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.24},
+      "expected": {"active_sample_index": 2, "planner_tick": false, "filtered_velocity": [0.1, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.0, 0.0, 0.0], "candidate": [0.0, 0.0, 0.0], "high_rate_interlock_active": true, "high_rate_interlock_updates": 1}
+    },
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.31},
+      "expected": {"active_sample_index": 3, "planner_tick": false, "filtered_velocity": [0.1, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.0, 0.0, 0.0], "candidate": [0.0, 0.0, 0.0], "high_rate_interlock_active": false, "high_rate_interlock_updates": 1}
+    },
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.31},
+      "expected": {"active_sample_index": 4, "planner_tick": false, "filtered_velocity": [0.1, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.0, 0.0, 0.0], "candidate": [0.0, 0.0, 0.0], "high_rate_interlock_active": false, "high_rate_interlock_updates": 1}
+    },
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.31},
+      "expected": {"active_sample_index": 5, "planner_tick": false, "filtered_velocity": [0.1, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.0, 0.0, 0.0], "candidate": [0.0, 0.0, 0.0], "high_rate_interlock_active": false, "high_rate_interlock_updates": 1}
+    },
+    {
+      "input": {"pose_xy": [0.0, 0.0], "velocity": [0.2, 0.0, 0.0], "base_height_m": 0.31},
+      "expected": {"active_sample_index": 6, "planner_tick": true, "filtered_velocity": [0.15000000000000002, 0.0, 0.0], "desired": [0.18, 0.0, 0.0], "compensated": [0.18, 0.0, 0.0], "candidate": [0.18, 0.0, 0.0], "high_rate_interlock_active": false, "high_rate_interlock_updates": 1}
+    }
+  ]
+}

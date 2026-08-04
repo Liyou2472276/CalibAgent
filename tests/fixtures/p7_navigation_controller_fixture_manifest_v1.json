@@ -1,0 +1,10 @@
+{
+  "schema_version": "p7.navigation-controller-fixture-manifest.v1",
+  "artifacts": [
+    {
+      "path": "tests/fixtures/p7_navigation_controller_golden_v1.json",
+      "raw_sha256": "6d60c80d58ce9fadde84bf157b91d05b6545645a31fa7d88df1693ad5835b5f3",
+      "oracle": "sim/isaaclab/calibagent_sim/p7_runner.py::_run_navigation"
+    }
+  ]
+}
