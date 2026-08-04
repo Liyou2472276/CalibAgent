@@ -1,0 +1,35 @@
+schema_version: p8.human-trust-registry.v1
+registry_id: gate-a-software-fixture-registry-v1
+robot_id: go2-gate-a-software-fixture
+valid_from_utc: '2026-01-01T00:00:00Z'
+valid_until_utc: '2030-01-01T00:00:00Z'
+people:
+- person_id: gate-a-fixture-operator
+  key_id: gate-a-fixture-key-operator
+  ed25519_public_key_base64: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+  roles:
+  - operator
+  - software_lead
+  valid_from_utc: '2026-01-01T00:00:00Z'
+  valid_until_utc: '2030-01-01T00:00:00Z'
+  revoked: false
+- person_id: gate-a-fixture-safety
+  key_id: gate-a-fixture-key-safety
+  ed25519_public_key_base64: Hx4dHBsaGRgXFhUUExIREA8ODQwLCgkIBwYFBAMCAQA=
+  roles:
+  - safety_operator
+  - safety_reviewer
+  - safety_lead
+  valid_from_utc: '2026-01-01T00:00:00Z'
+  valid_until_utc: '2030-01-01T00:00:00Z'
+  revoked: false
+- person_id: gate-a-fixture-safety-pi
+  key_id: gate-a-fixture-key-pi
+  ed25519_public_key_base64: AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tk=
+  roles:
+  - pi
+  - data_custodian
+  - data_lead
+  valid_from_utc: '2026-01-01T00:00:00Z'
+  valid_until_utc: '2030-01-01T00:00:00Z'
+  revoked: false

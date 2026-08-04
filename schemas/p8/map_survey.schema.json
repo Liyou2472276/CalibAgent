@@ -1,0 +1,26 @@
+{
+  "$id": "p8.map-survey.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "header": {
+      "const": [
+        "map_id",
+        "feature_kind",
+        "feature_id",
+        "field_name",
+        "component",
+        "value",
+        "unit",
+        "instrument_id",
+        "instrument_calibration_sha256",
+        "measured_utc",
+        "operator_id"
+      ]
+    }
+  },
+  "required": [
+    "header"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,203 @@
+{
+  "$id": "p8.map-geometry.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collision_rule": {
+      "additionalProperties": false,
+      "properties": {
+        "contact_force_threshold_n": {
+          "type": "number"
+        },
+        "contact_topic_required": {
+          "type": "boolean"
+        },
+        "online_footprint_margin_m": {
+          "type": "number"
+        },
+        "retrospective_video_adjudication": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "online_footprint_margin_m",
+        "contact_topic_required",
+        "contact_force_threshold_n",
+        "retrospective_video_adjudication"
+      ],
+      "type": "object"
+    },
+    "goal": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "goal_radius_m": {
+      "type": "number"
+    },
+    "intermediate_waypoints": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "map_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "obstacles": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "center_xy": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "height_m": {
+            "type": "number"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "material": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "size_xy": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "center_xy",
+          "size_xy",
+          "height_m",
+          "material"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "overview_photo": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "overview_photo_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "robot_footprint": {
+      "additionalProperties": false,
+      "properties": {
+        "radius_m": {
+          "type": "number"
+        },
+        "type": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "radius_m"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "p8.map-geometry.v1"
+    },
+    "start_pose": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "start_position_tolerance_m": {
+      "type": "number"
+    },
+    "start_yaw_tolerance_rad": {
+      "type": "number"
+    },
+    "survey_file": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "survey_file_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "survey_maximum_disagreement_m": {
+      "type": "number"
+    },
+    "survey_maximum_disagreement_rad": {
+      "type": "number"
+    },
+    "survey_method": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "survey_timestamp_utc": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "timeout_s": {
+      "type": "number"
+    },
+    "waypoint_radius_m": {
+      "type": "number"
+    },
+    "world_frame": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "map_id",
+    "world_frame",
+    "start_pose",
+    "intermediate_waypoints",
+    "goal",
+    "obstacles",
+    "start_position_tolerance_m",
+    "start_yaw_tolerance_rad",
+    "waypoint_radius_m",
+    "goal_radius_m",
+    "robot_footprint",
+    "collision_rule",
+    "timeout_s",
+    "survey_method",
+    "survey_timestamp_utc",
+    "survey_file",
+    "survey_file_sha256",
+    "survey_maximum_disagreement_m",
+    "survey_maximum_disagreement_rad",
+    "overview_photo",
+    "overview_photo_sha256"
+  ],
+  "type": "object"
+}

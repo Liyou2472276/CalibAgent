@@ -1,0 +1,184 @@
+{
+  "$id": "p8.human-trust-registry.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "people": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ed25519_public_key_base64": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "key_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "person_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "revoked": {
+              "type": "boolean"
+            },
+            "roles": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "valid_from_utc": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "valid_until_utc": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "person_id",
+            "key_id",
+            "ed25519_public_key_base64",
+            "roles",
+            "valid_from_utc",
+            "valid_until_utc",
+            "revoked"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ed25519_public_key_base64": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "key_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "person_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "revoked": {
+              "type": "boolean"
+            },
+            "roles": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "valid_from_utc": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "valid_until_utc": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "person_id",
+            "key_id",
+            "ed25519_public_key_base64",
+            "roles",
+            "valid_from_utc",
+            "valid_until_utc",
+            "revoked"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ed25519_public_key_base64": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "key_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "person_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "revoked": {
+              "type": "boolean"
+            },
+            "roles": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "valid_from_utc": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "valid_until_utc": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "person_id",
+            "key_id",
+            "ed25519_public_key_base64",
+            "roles",
+            "valid_from_utc",
+            "valid_until_utc",
+            "revoked"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "registry_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "robot_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "p8.human-trust-registry.v1"
+    },
+    "valid_from_utc": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "valid_until_utc": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "registry_id",
+    "robot_id",
+    "valid_from_utc",
+    "valid_until_utc",
+    "people"
+  ],
+  "type": "object"
+}

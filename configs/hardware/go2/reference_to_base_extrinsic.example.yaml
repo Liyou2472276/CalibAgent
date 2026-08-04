@@ -1,0 +1,18 @@
+schema_version: p8.reference-extrinsic.v1
+parent_frame: reference
+child_frame: base
+translation_xyz_m:
+- 0.11
+- -0.02
+- 0.17
+rotation_xyzw:
+- 0.0
+- 0.0
+- 0.009999833334166664
+- 0.9999500004166653
+calibration_method: GATE_A_SOFTWARE_FIXTURE_NOT_FIELD_CALIBRATION
+calibration_id: gate-a-extrinsic-fixture-v1
+calibrated_utc: '2026-01-01T00:00:00Z'
+source_measurement_sha256: '2222222222222222222222222222222222222222222222222222222222222222'
+approved_by:
+- gate-a-fixture-software-lead

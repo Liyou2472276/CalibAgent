@@ -1,0 +1,3 @@
+sentinel_id,source_table,source_command_id,profile_id
+SENTINEL_01,pre_monitor.csv,SHIFT_PRE_MON_01,p8_trial_4s
+SENTINEL_02,pre_monitor.csv,SHIFT_PRE_MON_04,p8_trial_4s

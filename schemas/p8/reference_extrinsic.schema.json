@@ -1,0 +1,72 @@
+{
+  "$id": "p8.reference-extrinsic.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approved_by": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "calibrated_utc": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "calibration_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "calibration_method": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "child_frame": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "parent_frame": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "rotation_xyzw": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "p8.reference-extrinsic.v1"
+    },
+    "source_measurement_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "translation_xyz_m": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "parent_frame",
+    "child_frame",
+    "translation_xyz_m",
+    "rotation_xyzw",
+    "calibration_method",
+    "calibration_id",
+    "calibrated_utc",
+    "source_measurement_sha256",
+    "approved_by"
+  ],
+  "type": "object"
+}

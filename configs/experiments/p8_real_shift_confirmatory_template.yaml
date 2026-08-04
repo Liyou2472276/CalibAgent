@@ -1,0 +1,249 @@
+schema_version: p8.shift-template.v1
+dataset_role: CONFIRM
+run_id: p8-confirm-gate-a-source
+protocol_version: p8.real.v1
+release_root: null
+source_commit: null
+container_digest: null
+topic_map:
+  path: configs/topic_map.yaml
+  file_sha256: 2f9418927c144a227bb47a06f70dda2be8ccb3647b758fa186888fbcfc38ef6a
+safety_config:
+  path: configs/p8_real_safety.yaml
+  file_sha256: 2494d0d58fe55770ca3099d1314214a0118316e6fc980a72adccaa8277e28c91
+reference_extrinsic:
+  path: configs/reference_to_base_extrinsic.yaml
+  file_sha256: eb23e6b9b95406a2333444ce920aade5561974e608439ee981ea962c0bedbdb5
+human_trust_registry:
+  path: configs/human_trust_registry.yaml
+  file_sha256: 6e9c17156a1962832f2088c1f7448f80b6fa6725dc2d090acd70f9d50ec001d4
+safety_review_criteria:
+  path: protocol/p8_safety_review_criteria.yaml
+  file_sha256: 4986e555088c35635f6dc06d0e1023f7b5071fa398ca4e6213c7d49a159ac2e6
+schedule: null
+trial_profile:
+  precheck_min_s: 0.5
+  ramp_in_s: 0.6
+  settle_s: 0.8
+  measure_s: 2.0
+  ramp_out_s: 0.6
+  sample_rate_hz: 50.0
+  equivalent_motion_s: 3.4
+calibration_start_gate:
+  pose_xy_yaw:
+  - 0.0
+  - 0.0
+  - 0.0
+  position_tolerance_m: 0.15
+  yaw_tolerance_rad: 0.2
+  stationary_window_s: 1.0
+  maximum_speed_mps: 0.03
+  maximum_start_pose_gate_age_ms: 100.0
+  return_mode: manual_reposition_disarmed
+  maximum_context_returns: 2
+command_space:
+  lower_vx_vy_wz:
+  - -0.35
+  - -0.2
+  - -0.4
+  upper_vx_vy_wz:
+  - 0.35
+  - 0.2
+  - 0.4
+  maximum_linear_norm: 0.4
+  maximum_coupled_load: 0.55
+command_tables:
+  candidate_pool.csv:
+    path: commands/shift/candidate_pool.csv
+    file_sha256: 48fb43bae728c1c84433fbc2c4e04a5e4822f48092b8779479f2256cb847f59e
+  feature_reference_pool.csv:
+    path: commands/shift/feature_reference_pool.csv
+    file_sha256: a11b7b0842231b5f32ee19b8da7351a9750731571452d93409d91b91f696b2e4
+  pre_calibration_seed.csv:
+    path: commands/shift/pre_calibration_seed.csv
+    file_sha256: d1563e3dd7e5cd8e8f29dff36aacbe82bb47bcf2114633b2114d609297f2980d
+  pre_monitor.csv:
+    path: commands/shift/pre_monitor.csv
+    file_sha256: 622f26a3db5b31c3db7ab96c47190eb4bffebfa6d6b14cfecac17353cd7fcc6b
+  post_monitor.csv:
+    path: commands/shift/post_monitor.csv
+    file_sha256: d4f55424a9b26b0956a47a3ec21d94f020769f8530f214e561318b085c038682
+  validation_commands.csv:
+    path: commands/shift/validation_commands.csv
+    file_sha256: 4bdbefc1db7a8b96039a16ee828015d38230c22c768005fd6c62be32bde5c0d2
+  passive_recovery.csv:
+    path: commands/shift/passive_recovery.csv
+    file_sha256: a439f863220ba43c5849d6e204cf99cd3bc79db9a34fe8d1106b3fa9e1a51396
+  task_nominal.csv:
+    path: commands/shift/task_nominal.csv
+    file_sha256: 0e3f0acd82b44e5aa3fe093247da3e6389be4b0d3c9f34b2ecfe44ea1be446ea
+  r4_task_pre.csv:
+    path: commands/shift/r4_task_pre.csv
+    file_sha256: d909f504eadeb8647b14caec4a70c428cacc38be574a7fa3973148706569e980
+  r4_task_post.csv:
+    path: commands/shift/r4_task_post.csv
+    file_sha256: f6642190005861c77af700d7cc9cf4adf5c98f3781cf16f2b82d9a8582e29fd7
+  restore_sentinel.csv:
+    path: commands/shift/restore_sentinel.csv
+    file_sha256: 98391890c188a2ac97af4c900aada0a90dd468d0c80f8c373b7ebda7530dee03
+  nominal_restore_thresholds.yaml:
+    path: commands/shift/nominal_restore_thresholds.yaml
+    file_sha256: f852d8e483401880c6f052d8c321a41bd8403a66d581b55ee5f18a227f39ce21
+model:
+  feature_set: m2_affine_cross_hinge
+  prior_gain:
+  - 1.0
+  - 1.0
+  - 1.0
+  prior_scale: 0.25
+  noise_variance_vx_vy_wz:
+  - 0.0025
+  - 0.0025
+  - 0.01
+  hinge_thresholds_vx_vy_wz:
+  - 0.15
+  - 0.1
+  - 0.2
+  maximum_feature_condition_number: 10000.0
+planner:
+  risk_weight: 1.0
+  distance_weight: 0.1
+  duplicate_distance: 0.01
+  candidate_duration_s: 3.4
+  candidate_pool_sha256: 48fb43bae728c1c84433fbc2c4e04a5e4822f48092b8779479f2256cb847f59e
+  feature_reference_pool_sha256: a11b7b0842231b5f32ee19b8da7351a9750731571452d93409d91b91f696b2e4
+  task_distribution_sha256: 0e3f0acd82b44e5aa3fe093247da3e6389be4b0d3c9f34b2ecfe44ea1be446ea
+quality:
+  reference_max_age_ms: 50.0
+  onboard_max_age_ms: 50.0
+  imu_max_age_ms: 50.0
+  bms_max_age_ms: 250.0
+  command_echo_max_age_ms: 50.0
+  maximum_clock_offset_ms: 10.0
+  maximum_cross_stream_skew_ms: 10.0
+  minimum_measure_samples: 80
+  minimum_reference_rate_hz: 40.0
+  maximum_reference_gap_s: 0.1
+  minimum_steady_ratio: 0.65
+  maximum_command_deviation: 0.03
+recording:
+  output_root: RUNTIME_OUTPUT_ROOT
+  rosbag_storage_id: mcap
+  bag_split_size_bytes: 2000000000
+  bag_split_duration_s: 900.0
+  video_required: true
+  minimum_free_bytes: 10000000000
+resume:
+  allow_explicit_resume: true
+  checkpoint_every_unit: true
+  new_bag_segment_on_resume: true
+  maximum_rerun_tech_attempts_per_unit: 2
+analysis_plan_template:
+  path: protocol/analysis_plan_template.yaml
+  file_sha256: cb085f11f6577cde0e0b75ba327a20ad4332313753930862e8f75c98f7d6600d
+methods:
+- frozen
+- passive
+- full
+shifts:
+- R1_command_gain_coupling
+- R2_payload_com
+- R3_surface_friction
+- R4_mixed_context
+blocks_per_shift: 20
+detector:
+  reference_nis: 3.0
+  allowance: 0.5
+  alarm_threshold: 4.0
+  minimum_positive_evidence: 2
+  evidence_window_trials: 4
+  minimum_dwell_trials: 2
+  covariance_jitter: 1.0e-09
+adaptation:
+  pre_calibration_trials: 12
+  pre_calibration_seed_trials: 6
+  pre_calibration_active_trials: 6
+  pre_monitor_trials: 4
+  post_monitor_trials: 5
+  recovery_trials: 12
+  validation_trials: 12
+  validation_window: 4
+  posterior_inflation_factor: 8.0
+  target_rmse_multiplier: 1.3
+  target_rmse_floor: 0.075
+  target_rmse_ceiling: 0.14
+  invalid_window_rmse_penalty: 0.25
+  stop_updates_after_recovery: true
+shift_actuators:
+  R1_command_gain_coupling:
+    transform_id: gate-a-r1-fixture
+    matrix_row_major:
+    - 0.9
+    - 0.06
+    - 0.0
+    - -0.04
+    - 1.08
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.95
+    matrix_sha256: 13265a955fea5e9163a1e2e8270b526972541b33e91d77a7dadcc1ca8074b0f1
+    nominal_transform_id: identity
+    nominal_matrix_sha256: c7c022cac64bda464be64fb0b089b00311a9951223f12179b07ecbf0f85168a2
+    require_identity_before_apply: true
+    expected_identity_readback_sha256: c7c022cac64bda464be64fb0b089b00311a9951223f12179b07ecbf0f85168a2
+    required_evidence_types:
+    - TRANSFORM_PROOF
+    - ZERO_RECEIPT
+    - READBACK
+  R2_payload_com:
+    payload_id: gate-a-payload-fixture
+    target_added_mass_kg: 1.0
+    added_mass_tolerance_kg: 0.02
+    maximum_total_payload_kg: 2.0
+    bracket_frame: base
+    approved_installation_coordinates_xyz_m:
+    - 0.0
+    - 0.0
+    - 0.1
+    maximum_abs_com_offset_xyz_m:
+    - 0.05
+    - 0.05
+    - 0.08
+    required_evidence_types:
+    - SCALE
+    - PHOTO
+    - GEOMETRY
+  R3_surface_friction:
+    surface_id: gate-a-surface-fixture
+    material: software_fixture
+    batch_id: gate-a-batch-fixture
+    required_surface_state: dry_fixture
+    friction_proxy_method: gate_a_fixture_method
+    friction_proxy_unit: dimensionless
+    minimum_friction_proxy: 0.4
+    maximum_friction_proxy: 0.8
+    required_evidence_types:
+    - PHOTO
+    - FRICTION_PROXY
+    - BATCH
+  R4_mixed_context:
+    payload_profile_ref: gate-a-payload-fixture
+    surface_profile_ref: gate-a-surface-fixture
+    pre_task_path: commands/shift/r4_task_pre.csv
+    pre_task_sha256: d909f504eadeb8647b14caec4a70c428cacc38be574a7fa3973148706569e980
+    post_task_path: commands/shift/r4_task_post.csv
+    post_task_sha256: f6642190005861c77af700d7cc9cf4adf5c98f3781cf16f2b82d9a8582e29fd7
+    changeover_mode: single_zero_disarmed_barrier
+    required_evidence_types:
+    - PAYLOAD
+    - SURFACE
+    - TASK_MARKER
+nominal_restore:
+  commands_path: commands/shift/restore_sentinel.csv
+  commands_sha256: 98391890c188a2ac97af4c900aada0a90dd468d0c80f8c373b7ebda7530dee03
+  thresholds_path: commands/shift/nominal_restore_thresholds.yaml
+  thresholds_sha256: f852d8e483401880c6f052d8c321a41bd8403a66d581b55ee5f18a227f39ce21
+  reference_snapshot: after_nominal_calibration_before_pre_monitor
+  maximum_verification_sets: 2
+  maximum_changeover_attempts: 2

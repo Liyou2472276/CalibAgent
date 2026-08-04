@@ -1,0 +1,139 @@
+schema_version: p8.safety.v1
+robot_id: go2-gate-a-software-fixture
+firmware_version: gate-a-software-fixture
+control_mode: gate_a_fixture_mode
+gait_id: gate_a_fixture_gait
+command_envelope:
+  lower_vx_vy_wz:
+  - -0.35
+  - -0.2
+  - -0.4
+  upper_vx_vy_wz:
+  - 0.35
+  - 0.2
+  - 0.4
+  maximum_linear_norm: 0.4
+  coupled_load_weights:
+  - 1.0
+  - 1.0
+  - 0.5
+  maximum_coupled_load: 0.55
+  maximum_slew_vx_vy_wz_per_s:
+  - 0.8
+  - 0.6
+  - 1.0
+  trial_equivalent_motion_s: 3.4
+  nav_predictive_horizon_s: 0.5
+state_limits:
+  minimum_base_height_m: 0.18
+  maximum_base_height_m: 0.45
+  maximum_abs_roll_rad: 0.45
+  maximum_abs_pitch_rad: 0.45
+  minimum_battery_ratio: 0.25
+  maximum_motor_temperature_c: 70.0
+  allowed_control_modes:
+  - gate_a_fixture_mode
+  allowed_gait_ids:
+  - gate_a_fixture_gait
+freshness:
+  reference_max_age_ms: 50.0
+  state_max_age_ms: 50.0
+  imu_max_age_ms: 50.0
+  bms_max_age_ms: 250.0
+  fault_max_age_ms: 100.0
+  network_max_age_ms: 250.0
+  relay_echo_max_age_ms: 50.0
+  ack_max_age_ms: 100.0
+  runner_heartbeat_max_age_ms: 100.0
+  recorder_status_max_age_ms: 500.0
+time_sync:
+  target_offset_ms: 5.0
+  maximum_offset_ms: 10.0
+  maximum_cross_stream_skew_ms: 10.0
+  clock_id: CLOCK_MONOTONIC
+  require_same_host_watchdog: true
+lease:
+  command_lease_ms: 100
+  arm_lease_ms: 10000
+  authorization_ttl_ms: 30000
+  heartbeat_rate_hz: 20.0
+  sequence_scope: boot_id
+  start_disarmed: true
+  resume_disarmed: true
+workspace:
+  world_frame: world
+  allowed_polygon_xy:
+  - - -1.0
+    - -2.0
+  - - 6.0
+    - -2.0
+  - - 6.0
+    - 4.0
+  - - -1.0
+    - 4.0
+  forbidden_polygons_xy: []
+  footprint_margin_m: 0.1
+r1_transform:
+  maximum_condition_number: 3.0
+  forbid_bias: true
+  forbid_clamp: true
+  require_full_trajectory_offline_check: true
+  require_runtime_wire_horizon_check: true
+zero_confirmation:
+  stationary_window_s: 1.0
+  maximum_linear_speed_mps: 0.03
+  maximum_yaw_rate_rps: 0.06
+  require_controller_ack_if_available: true
+  require_relay_echo: true
+  require_bridge_heartbeat: true
+collision:
+  footprint_radius_m: 0.28
+  online_margin_m: 0.1
+  contact_required: false
+  contact_force_threshold_n: 30.0
+  terminal_priority:
+  - PHYSICAL_ESTOP
+  - PERSON_OR_ANIMAL_CONTACT
+  - COLLISION
+  - WORKSPACE_BOUNDARY
+  - FALL_OR_ROLLOVER
+  - WIRE_COMMAND_OUT_OF_ENVELOPE
+  - STATE_LIMIT
+  - TIMEOUT
+  - GOAL_REACHED
+storage:
+  minimum_free_bytes: 10000000000
+  require_recorder_ready: true
+  write_once: true
+watchdog_state_store:
+  root_path: ROBOT_GLOBAL_STATE_ROOT/supervisor
+  schema_version: p8.watchdog-state.v1
+  require_hash_chain: true
+  require_file_fsync: true
+  require_directory_fsync: true
+operator_gate_store:
+  root_path: ROBOT_GLOBAL_STATE_ROOT/operator_gate
+  schema_version: p8.operator-gate-receipt.v1
+  require_hash_chain: true
+  require_file_fsync: true
+  require_directory_fsync: true
+quota_store:
+  root_path: ROBOT_GLOBAL_STATE_ROOT/quota
+  schema_version: p8.quota-record.v1
+  require_hash_chain: true
+  require_file_fsync: true
+  require_directory_fsync: true
+protocol_store:
+  root_path: RUNTIME_OUTPUT_ROOT/protocol_state
+  event_journal_relative_path: event_journal.jsonl
+  checkpoint_relative_path: checkpoints
+  scientific_result_relative_path: scientific_results
+  consistent_read_lock_relative_path: protocol.lock
+  require_watchdog_read_only: true
+  require_no_symlinks: true
+commissioning_evidence:
+  report_path: configs/gate_a_software_fixture_commissioning.json
+  report_sha256: d9c028e501436434f81e5dbe3a9d6b8a82af84f9c7ec0ec4bde51f602f5792ff
+  approved_by:
+  - gate-a-fixture-software-lead
+  approved_utc: '2026-01-01T00:00:00Z'

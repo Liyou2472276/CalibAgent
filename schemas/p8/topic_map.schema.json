@@ -1,0 +1,4057 @@
+{
+  "$id": "p8.topic-map.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "channels": {
+      "items": false,
+      "maxItems": 32,
+      "minItems": 32,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "type": "null"
+            },
+            "frame": {
+              "type": "null"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "type": "null"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "type": "null"
+            },
+            "unavailable_reason": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "units": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "type": "null"
+            },
+            "frame": {
+              "type": "null"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "type": "null"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "type": "null"
+            },
+            "unavailable_reason": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "units": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ack_semantics": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "availability": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "expected_publisher_count": {
+              "type": "integer"
+            },
+            "field_map": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            },
+            "frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "logical_name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_age_ms": {
+              "type": "number"
+            },
+            "message_type": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minimum_rate_hz": {
+              "type": "number"
+            },
+            "qos": {
+              "additionalProperties": false,
+              "properties": {
+                "deadline_ms": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "integer"
+                },
+                "durability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "history": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "liveliness_lease_ms": {
+                  "type": "number"
+                },
+                "reliability": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reliability",
+                "durability",
+                "history",
+                "depth",
+                "deadline_ms",
+                "liveliness",
+                "liveliness_lease_ms"
+              ],
+              "type": "object"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "topic": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "unavailable_reason": {
+              "type": "null"
+            },
+            "units": {
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "logical_name",
+            "topic",
+            "message_type",
+            "field_map",
+            "units",
+            "frame",
+            "qos",
+            "minimum_rate_hz",
+            "maximum_age_ms",
+            "required",
+            "expected_publisher_count",
+            "ack_semantics",
+            "availability",
+            "unavailable_reason"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "namespace": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "robot_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "ros_domain_id": {
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "p8.topic-map.v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "robot_id",
+    "ros_domain_id",
+    "namespace",
+    "channels"
+  ],
+  "type": "object"
+}

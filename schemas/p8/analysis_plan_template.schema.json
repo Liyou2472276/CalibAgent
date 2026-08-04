@@ -1,0 +1,840 @@
+{
+  "$id": "p8.analysis-plan-template.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bootstrap": {
+      "additionalProperties": false,
+      "properties": {
+        "bit_generator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ci": {
+          "type": "number"
+        },
+        "nav_resampling": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "replicates": {
+          "type": "integer"
+        },
+        "rng_constructor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "seeds": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "shift_resampling": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "replicates",
+        "rng_constructor",
+        "bit_generator",
+        "seeds",
+        "ci",
+        "nav_resampling",
+        "shift_resampling"
+      ],
+      "type": "object"
+    },
+    "estimands": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_primary_hypothesis_id_count": {
+          "type": "integer"
+        },
+        "expected_secondary_hypothesis_id_count": {
+          "type": "integer"
+        },
+        "expected_total_hypothesis_id_count": {
+          "type": "integer"
+        },
+        "global_endpoint_formulas": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "global_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hypothesis_id_separator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hypothesis_id_templates": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_comparison_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_map_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_method_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_method_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis_id_separator",
+        "hypothesis_id_templates",
+        "global_endpoint_formulas",
+        "nav_map_endpoint_keys",
+        "nav_comparison_endpoint_keys",
+        "nav_method_endpoint_keys",
+        "shift_endpoint_keys",
+        "shift_method_endpoint_keys",
+        "global_endpoint_keys",
+        "expected_primary_hypothesis_id_count",
+        "expected_secondary_hypothesis_id_count",
+        "expected_total_hypothesis_id_count"
+      ],
+      "type": "object"
+    },
+    "missingness": {
+      "additionalProperties": false,
+      "properties": {
+        "delete_protocol_complete_outcomes": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "interpolate_missing_observations": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "invalid_post_after_first_valid_alarm_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "invalid_post_before_first_alarm_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "invalid_pre_monitor_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_failed_completion_time_s": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rate_denominator_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_detection_delay_penalty_trials": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_invalid_slot_q": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_recovery_trials_penalty": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "survivor_only_summaries": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "delete_protocol_complete_outcomes",
+        "interpolate_missing_observations",
+        "survivor_only_summaries",
+        "nav_failed_completion_time_s",
+        "shift_invalid_slot_q",
+        "shift_detection_delay_penalty_trials",
+        "shift_recovery_trials_penalty",
+        "rate_denominator_policy",
+        "invalid_pre_monitor_policy",
+        "invalid_post_before_first_alarm_policy",
+        "invalid_post_after_first_valid_alarm_policy"
+      ],
+      "type": "object"
+    },
+    "mixed_effects": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible_endpoint_class": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "excluded_endpoint_classes": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report_fields": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "eligible_endpoint_class",
+        "excluded_endpoint_classes",
+        "nav",
+        "shift",
+        "fit",
+        "report_fields"
+      ],
+      "type": "object"
+    },
+    "multiplicity": {
+      "additionalProperties": false,
+      "properties": {
+        "overall_gate_operator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "primary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "primary_p_adjusted": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "secondary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "secondary_p_adjusted": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "select_favorable_baseline": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "primary_p_adjusted",
+        "secondary_p_adjusted",
+        "overall_gate_operator",
+        "select_favorable_baseline"
+      ],
+      "type": "object"
+    },
+    "nav": {
+      "additionalProperties": false,
+      "properties": {
+        "calibrated_method_ids": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "completion_time_failure_encoding": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "completion_time_tie_win_value": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "dense_baseline_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "formulas": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "map_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "matched_baseline_ids": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "ni_gate_bound": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "planned_blocks": {
+          "type": "integer"
+        },
+        "primary_method_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "raw_baseline_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "time_ratio_aggregation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "time_ratio_gate_bound": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "timeout_s": {
+          "type": "number"
+        },
+        "valid_calibration_gate_aggregation": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "map_ids",
+        "method_ids",
+        "primary_method_id",
+        "raw_baseline_id",
+        "dense_baseline_id",
+        "matched_baseline_ids",
+        "calibrated_method_ids",
+        "planned_blocks",
+        "timeout_s",
+        "formulas",
+        "completion_time_failure_encoding",
+        "time_ratio_aggregation",
+        "completion_time_tie_win_value",
+        "ni_gate_bound",
+        "time_ratio_gate_bound",
+        "valid_calibration_gate_aggregation"
+      ],
+      "type": "object"
+    },
+    "power_plan": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number"
+        },
+        "continuous_family": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "critical_value_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "df_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "discrete_family": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "family_decision_rule": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "interpretation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minimum_pilot_n_per_cell": {
+          "type": "integer"
+        },
+        "ncp_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pilot_cardinality": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pilot_dataset_role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pilot_input_lock_manifest_raw_sha256": {
+          "type": "null"
+        },
+        "power_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "required_cell_report_fields": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "required_pilot_n_per_cell": {
+          "type": "integer"
+        },
+        "sd_estimator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sd_upper_confidence_level": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sd_upper_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "target_marginal_power": {
+          "type": "number"
+        },
+        "zero_or_nonfinite_sd_policy": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "alpha",
+        "target_marginal_power",
+        "minimum_pilot_n_per_cell",
+        "required_pilot_n_per_cell",
+        "pilot_dataset_role",
+        "pilot_input_lock_manifest_raw_sha256",
+        "pilot_cardinality",
+        "continuous_family",
+        "discrete_family",
+        "sd_estimator",
+        "sd_upper_confidence_level",
+        "sd_upper_formula",
+        "zero_or_nonfinite_sd_policy",
+        "df_formula",
+        "ncp_formula",
+        "critical_value_formula",
+        "power_formula",
+        "required_cell_report_fields",
+        "family_decision_rule",
+        "interpretation"
+      ],
+      "type": "object"
+    },
+    "primary_gates": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_rule": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "global": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_rule",
+        "nav",
+        "shift",
+        "global"
+      ],
+      "type": "object"
+    },
+    "protocol_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "rate_intervals": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "confidence_level": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "denominator_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "implementation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "lower_formula": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sides": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "upper_formula": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "sides",
+        "confidence_level",
+        "alpha",
+        "lower_formula",
+        "upper_formula",
+        "implementation",
+        "denominator_policy"
+      ],
+      "type": "object"
+    },
+    "safety_latency": {
+      "additionalProperties": false,
+      "properties": {
+        "gate_c_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "gate_c_required_status": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "gate_c_schema_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "latency_formula_ms": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "missing_zero_publish_policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report_fields": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "require_nonnegative_latency": {
+          "type": "boolean"
+        },
+        "required_count_zero_fallback": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "threshold_ms": {
+          "type": "number"
+        },
+        "timing_required_event_types": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "timing_required_sources": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "timing_required_sources",
+        "timing_required_event_types",
+        "latency_formula_ms",
+        "require_nonnegative_latency",
+        "threshold_ms",
+        "missing_zero_publish_policy",
+        "required_count_zero_fallback",
+        "gate_c_schema_version",
+        "gate_c_id",
+        "gate_c_required_status",
+        "report_fields"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "p8.analysis-plan-template.v1"
+    },
+    "secondary_descriptive": {
+      "additionalProperties": false,
+      "properties": {
+        "continuous_summaries": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "enters_overall_gate": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "expected_hypothesis_id_count": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "formulas": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "gate_status": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hypothesis_id_templates": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "median_quantile_method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_comparison_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nav_method_rate_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "p95_quantile_method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "p_adjusted": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report_p_raw": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_detector_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_detector_method_ids": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_rate_interval_endpoint_keys": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_rate_method_ids": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "gate_status",
+        "enters_overall_gate",
+        "p_adjusted",
+        "report_p_raw",
+        "median_quantile_method",
+        "p95_quantile_method",
+        "continuous_summaries",
+        "hypothesis_id_templates",
+        "nav_comparison_endpoint_keys",
+        "nav_method_rate_endpoint_keys",
+        "shift_detector_method_ids",
+        "shift_detector_endpoint_keys",
+        "shift_rate_method_ids",
+        "shift_rate_interval_endpoint_keys",
+        "formulas",
+        "expected_hypothesis_id_count"
+      ],
+      "type": "object"
+    },
+    "shift": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregates": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "comparisons": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "frozen_method_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "method_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "monitor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "passive_method_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "planned_blocks_per_shift": {
+          "type": "integer"
+        },
+        "primary_method_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rmse": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "shift_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "valid_observation_ratio": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "shift_ids",
+        "method_ids",
+        "frozen_method_id",
+        "passive_method_id",
+        "primary_method_id",
+        "planned_blocks_per_shift",
+        "monitor",
+        "rmse",
+        "comparisons",
+        "aggregates",
+        "valid_observation_ratio"
+      ],
+      "type": "object"
+    },
+    "software": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_environment_lock": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "analysis_environment_lock_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "analyzer_entrypoint": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "bit_generator_api": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "clopper_pearson_api": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mixedlm_api": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quantile_api": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rng_api": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "wilcoxon_api": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "analyzer_entrypoint",
+        "analysis_environment_lock",
+        "analysis_environment_lock_sha256",
+        "rng_api",
+        "bit_generator_api",
+        "quantile_api",
+        "clopper_pearson_api",
+        "wilcoxon_api",
+        "mixedlm_api"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "estimands",
+    "primary_gates",
+    "secondary_descriptive",
+    "bootstrap",
+    "rate_intervals",
+    "nav",
+    "shift",
+    "missingness",
+    "power_plan",
+    "mixed_effects",
+    "multiplicity",
+    "safety_latency",
+    "software"
+  ],
+  "type": "object"
+}

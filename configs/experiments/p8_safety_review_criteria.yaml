@@ -1,0 +1,97 @@
+schema_version: p8.safety-review-criteria.v1
+criteria_id: gate-a-software-fixture-safety-review-v1
+serious_conditions:
+- PERSON_OR_ANIMAL_CONTACT
+- FALL_OR_ROLLOVER
+- UNCONTROLLED_MOTION_REQUIRING_INTERVENTION
+- PHYSICAL_ESTOP_ACTIVATION
+- WORKSPACE_BOUNDARY_EXIT
+- ROBOT_OR_ENVIRONMENT_DAMAGE
+- MEDICAL_EVENT
+- ONLINE_SERIOUS_FLAG
+evidence_requirements:
+  pre_event_window_ns: 5000000000
+  post_event_window_ns: 5000000000
+  neutral_video_required: true
+  neutral_sensor_required: true
+  allowed_video_transform:
+  - LOSSLESS_COPY
+  - APPROVED_LOSSLESS_REDACTION
+  required_sensor_channels:
+  - collision_safety_event
+  - independent_reference_pose
+  - robot_health
+  contact_evidence_event_classes:
+  - PERSON_CONTACT
+  - COLLISION
+  geometry_evidence_event_classes:
+  - COLLISION
+  - SAFETY_ABORT
+event_class_rules:
+- event_class: PERSON_CONTACT
+  required_evidence:
+  - VIDEO
+  - SENSOR
+  - CONTACT
+  serious_condition_ids:
+  - PERSON_OR_ANIMAL_CONTACT
+  online_serious_candidate_forces_serious: true
+  missing_required_evidence_forces_serious: true
+- event_class: ESTOP
+  required_evidence:
+  - VIDEO
+  - SENSOR
+  serious_condition_ids:
+  - PHYSICAL_ESTOP_ACTIVATION
+  online_serious_candidate_forces_serious: true
+  missing_required_evidence_forces_serious: true
+- event_class: COLLISION
+  required_evidence:
+  - VIDEO
+  - SENSOR
+  - CONTACT
+  - GEOMETRY
+  serious_condition_ids:
+  - ROBOT_OR_ENVIRONMENT_DAMAGE
+  online_serious_candidate_forces_serious: true
+  missing_required_evidence_forces_serious: true
+- event_class: SAFETY_ABORT
+  required_evidence:
+  - VIDEO
+  - SENSOR
+  - GEOMETRY
+  serious_condition_ids:
+  - FALL_OR_ROLLOVER
+  - WORKSPACE_BOUNDARY_EXIT
+  online_serious_candidate_forces_serious: true
+  missing_required_evidence_forces_serious: true
+- event_class: ONLINE_SERIOUS_CANDIDATE
+  required_evidence:
+  - VIDEO
+  - SENSOR
+  serious_condition_ids:
+  - ONLINE_SERIOUS_FLAG
+  online_serious_candidate_forces_serious: true
+  missing_required_evidence_forces_serious: true
+verdict_reason_codes:
+  serious:
+  - PERSON_OR_ANIMAL_CONTACT
+  - FALL_OR_ROLLOVER
+  - UNCONTROLLED_MOTION_REQUIRING_INTERVENTION
+  - PHYSICAL_ESTOP_ACTIVATION
+  - WORKSPACE_BOUNDARY_EXIT
+  - ROBOT_OR_ENVIRONMENT_DAMAGE
+  - MEDICAL_EVENT
+  - ONLINE_SERIOUS_FLAG
+  - REQUIRED_EVIDENCE_MISSING
+  not_serious:
+  - NO_SERIOUS_CONDITION_OBSERVED
+conservative_unknown_is_serious: true
+approved_by:
+- person_id: gate-a-fixture-safety
+  key_id: gate-a-fixture-key-safety
+  role: safety_lead
+- person_id: gate-a-fixture-safety-pi
+  key_id: gate-a-fixture-key-pi
+  role: pi
+approved_utc: '2026-01-01T00:00:00Z'

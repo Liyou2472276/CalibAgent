@@ -1,0 +1,173 @@
+schema_version: p8.analysis-plan-template.v1
+protocol_version: p8.real.v1
+estimands:
+  hypothesis_id_separator: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  hypothesis_id_templates: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  global_endpoint_formulas: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_map_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_comparison_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_method_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_method_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  global_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  expected_primary_hypothesis_id_count: 116
+  expected_secondary_hypothesis_id_count: 142
+  expected_total_hypothesis_id_count: 258
+primary_gates:
+  decision_rule: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  global: GATE_A_FROZEN_SOFTWARE_FIXTURE
+secondary_descriptive:
+  gate_status: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  enters_overall_gate: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  p_adjusted: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  report_p_raw: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  median_quantile_method: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  p95_quantile_method: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  continuous_summaries: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  hypothesis_id_templates: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_comparison_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_method_rate_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_detector_method_ids: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_detector_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_rate_method_ids: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_rate_interval_endpoint_keys: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  formulas: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  expected_hypothesis_id_count: GATE_A_FROZEN_SOFTWARE_FIXTURE
+bootstrap:
+  replicates: 10000
+  rng_constructor: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  bit_generator: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  seeds:
+  - 1701
+  - 1702
+  ci: 0.95
+  nav_resampling: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_resampling: GATE_A_FROZEN_SOFTWARE_FIXTURE
+rate_intervals:
+  method: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  sides: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  confidence_level: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  alpha: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  lower_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  upper_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  implementation: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  denominator_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+nav:
+  map_ids:
+  - real_offset_slalom
+  - real_weighted_arc
+  method_ids:
+  - B0_raw
+  - B1_dense
+  - B2_lhs
+  - B3_sobol
+  - B4_d_opt
+  - B5_active_no_task
+  - B6_random
+  - B8_full
+  primary_method_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  raw_baseline_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  dense_baseline_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  matched_baseline_ids: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  calibrated_method_ids: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  planned_blocks: 30
+  timeout_s: 60.0
+  formulas: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  completion_time_failure_encoding: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  time_ratio_aggregation: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  completion_time_tie_win_value: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  ni_gate_bound: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  time_ratio_gate_bound: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  valid_calibration_gate_aggregation: GATE_A_FROZEN_SOFTWARE_FIXTURE
+shift:
+  shift_ids:
+  - R1_command_gain_coupling
+  - R2_payload_com
+  - R3_surface_friction
+  - R4_mixed_context
+  method_ids:
+  - frozen
+  - passive
+  - full
+  frozen_method_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  passive_method_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  primary_method_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  planned_blocks_per_shift: 20
+  monitor: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  rmse: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  comparisons: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  aggregates: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  valid_observation_ratio: GATE_A_FROZEN_SOFTWARE_FIXTURE
+missingness:
+  delete_protocol_complete_outcomes: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  interpolate_missing_observations: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  survivor_only_summaries: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav_failed_completion_time_s: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_invalid_slot_q: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_detection_delay_penalty_trials: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift_recovery_trials_penalty: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  rate_denominator_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  invalid_pre_monitor_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  invalid_post_before_first_alarm_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  invalid_post_after_first_valid_alarm_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+power_plan:
+  method: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  alpha: 0.05
+  target_marginal_power: 0.8
+  minimum_pilot_n_per_cell: 5
+  required_pilot_n_per_cell: 5
+  pilot_dataset_role: DEV
+  pilot_input_lock_manifest_raw_sha256: null
+  pilot_cardinality: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  continuous_family: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  discrete_family: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  sd_estimator: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  sd_upper_confidence_level: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  sd_upper_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  zero_or_nonfinite_sd_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  df_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  ncp_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  critical_value_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  power_formula: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  required_cell_report_fields: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  family_decision_rule: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  interpretation: GATE_A_FROZEN_SOFTWARE_FIXTURE
+mixed_effects:
+  role: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  eligible_endpoint_class: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  excluded_endpoint_classes: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  nav: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  shift: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  fit: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  report_fields: GATE_A_FROZEN_SOFTWARE_FIXTURE
+multiplicity:
+  primary: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  secondary: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  primary_p_adjusted: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  secondary_p_adjusted: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  overall_gate_operator: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  select_favorable_baseline: GATE_A_FROZEN_SOFTWARE_FIXTURE
+safety_latency:
+  timing_required_sources: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  timing_required_event_types: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  latency_formula_ms: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  require_nonnegative_latency: true
+  threshold_ms: 100.0
+  missing_zero_publish_policy: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  required_count_zero_fallback: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  gate_c_schema_version: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  gate_c_id: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  gate_c_required_status: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  report_fields: GATE_A_FROZEN_SOFTWARE_FIXTURE
+software:
+  analyzer_entrypoint: calibagent-p8-analyze
+  analysis_environment_lock: environment/analysis_requirements.lock.txt
+  analysis_environment_lock_sha256: c83c8416f2cd10fb690a04bef47c30756152eb72faade659531f70a0a60df51f
+  rng_api: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  bit_generator_api: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  quantile_api: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  clopper_pearson_api: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  wilcoxon_api: GATE_A_FROZEN_SOFTWARE_FIXTURE
+  mixedlm_api: GATE_A_FROZEN_SOFTWARE_FIXTURE

@@ -1,0 +1,15 @@
+schema_version: p8.nominal_restore.v1
+require_both_valid: true
+maximum_joint_rmse_mps_equivalent: 0.08
+maximum_abs_axis_residual_vx_vy_wz:
+- 0.1
+- 0.1
+- 0.2
+maximum_start_position_error_m: 0.15
+maximum_start_yaw_error_rad: 0.2
+stationary_window_s: 1.0
+maximum_stationary_speed_mps: 0.03
+required_control_mode: gate_a_fixture_mode
+required_gait_id: gate_a_fixture_gait
+maximum_reference_gap_s: 0.1
+forbid_any_safety_event: true

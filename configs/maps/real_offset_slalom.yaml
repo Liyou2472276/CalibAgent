@@ -1,0 +1,57 @@
+schema_version: p8.map-geometry.v1
+map_id: real_offset_slalom
+world_frame: world
+start_pose:
+- 0.0
+- 0.0
+- 0.0
+intermediate_waypoints:
+- - 1.0
+  - 0.35
+- - 2.0
+  - -0.35
+- - 3.0
+  - 0.35
+goal:
+- 4.0
+- 0.0
+obstacles:
+- id: fixture_obstacle_1
+  center_xy:
+  - 1.5
+  - -0.55
+  size_xy:
+  - 0.4
+  - 0.4
+  height_m: 0.5
+  material: gate_a_fixture
+- id: fixture_obstacle_2
+  center_xy:
+  - 2.5
+  - 0.55
+  size_xy:
+  - 0.4
+  - 0.4
+  height_m: 0.5
+  material: gate_a_fixture
+start_position_tolerance_m: 0.15
+start_yaw_tolerance_rad: 0.2
+waypoint_radius_m: 0.25
+goal_radius_m: 0.25
+robot_footprint:
+  type: circle
+  radius_m: 0.28
+collision_rule:
+  online_footprint_margin_m: 0.1
+  contact_topic_required: false
+  contact_force_threshold_n: 30.0
+  retrospective_video_adjudication: true
+timeout_s: 60.0
+survey_method: GATE_A_SOFTWARE_FIXTURE_NOT_FIELD_MEASUREMENT
+survey_timestamp_utc: '2026-01-01T00:00:00Z'
+survey_file: maps/evidence/real_offset_slalom/survey.csv
+survey_file_sha256: 4a9322ed8be7c87cfdb29b910ba0cafc8337991d6a3ccae454aa3e894e24748c
+survey_maximum_disagreement_m: 0.001
+survey_maximum_disagreement_rad: 0.001
+overview_photo: maps/evidence/real_offset_slalom/overview_photo.jpg
+overview_photo_sha256: 5fdfb3b91ce7f25b6df825c75fba3a19598c2a030a291c92e93646c47a5d3010

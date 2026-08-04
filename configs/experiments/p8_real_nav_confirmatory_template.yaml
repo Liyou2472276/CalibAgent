@@ -1,0 +1,229 @@
+schema_version: p8.nav-template.v1
+dataset_role: CONFIRM
+run_id: p8-confirm-gate-a-source
+protocol_version: p8.real.v1
+release_root: null
+source_commit: null
+container_digest: null
+topic_map:
+  path: configs/topic_map.yaml
+  file_sha256: 2f9418927c144a227bb47a06f70dda2be8ccb3647b758fa186888fbcfc38ef6a
+safety_config:
+  path: configs/p8_real_safety.yaml
+  file_sha256: 2494d0d58fe55770ca3099d1314214a0118316e6fc980a72adccaa8277e28c91
+reference_extrinsic:
+  path: configs/reference_to_base_extrinsic.yaml
+  file_sha256: eb23e6b9b95406a2333444ce920aade5561974e608439ee981ea962c0bedbdb5
+human_trust_registry:
+  path: configs/human_trust_registry.yaml
+  file_sha256: 6e9c17156a1962832f2088c1f7448f80b6fa6725dc2d090acd70f9d50ec001d4
+safety_review_criteria:
+  path: protocol/p8_safety_review_criteria.yaml
+  file_sha256: 4986e555088c35635f6dc06d0e1023f7b5071fa398ca4e6213c7d49a159ac2e6
+schedule: null
+trial_profile:
+  precheck_min_s: 0.5
+  ramp_in_s: 0.6
+  settle_s: 0.8
+  measure_s: 2.0
+  ramp_out_s: 0.6
+  sample_rate_hz: 50.0
+  equivalent_motion_s: 3.4
+calibration_start_gate:
+  pose_xy_yaw:
+  - 0.0
+  - 0.0
+  - 0.0
+  position_tolerance_m: 0.15
+  yaw_tolerance_rad: 0.2
+  stationary_window_s: 1.0
+  maximum_speed_mps: 0.03
+  maximum_start_pose_gate_age_ms: 100.0
+  return_mode: manual_reposition_disarmed
+  maximum_context_returns: 2
+command_space:
+  lower_vx_vy_wz:
+  - -0.35
+  - -0.2
+  - -0.4
+  upper_vx_vy_wz:
+  - 0.35
+  - 0.2
+  - 0.4
+  maximum_linear_norm: 0.4
+  maximum_coupled_load: 0.55
+command_tables:
+  candidate_pool.csv:
+    path: commands/nav/candidate_pool.csv
+    file_sha256: b2f94e0e73744f312634b230271201110b5f8e6999a4a130586df65191b2e763
+  feature_reference_pool.csv:
+    path: commands/nav/feature_reference_pool.csv
+    file_sha256: dbcb71c065eac6c9d505cdda0255661ba8f981f2ed43409df1fe031888ff15e9
+  dense_design.csv:
+    path: commands/nav/dense_design.csv
+    file_sha256: 57a1d9cbd62466ae3aa7775fe9f8bdef0fe32d383ccf78900b1bdd75422d7ce2
+  lhs_design.csv:
+    path: commands/nav/lhs_design.csv
+    file_sha256: b7265f219006c5885fece020b054fd33e2614811a10fb3197e86b2d68ba9fc01
+  sobol_design.csv:
+    path: commands/nav/sobol_design.csv
+    file_sha256: e2f19addcfdb8f9b453ebae4dcee66bb27a83a40c5916685385d1031b0b0fba0
+  random_design.csv:
+    path: commands/nav/random_design.csv
+    file_sha256: 7ef3ec2afb004d103bc56edca6cb2a20780c46a6c29ef8d9dda8bcaf12fe53af
+  active_seed.csv:
+    path: commands/nav/active_seed.csv
+    file_sha256: cb93ff21274e9fd20ae05d5bcfcd7fc0bc0cf5cf2b20c56791adf40f1db216c3
+  validation_commands.csv:
+    path: commands/nav/validation_commands.csv
+    file_sha256: ae05959b0e3aa30124c566d4a6e0d570c925c417eabe62bd1417accb24a2f1ee
+  task_distribution.csv:
+    path: commands/nav/task_distribution.csv
+    file_sha256: c1c5d19ad5cb021b4c763ae13146464bbab7304258f7e19315ea40517d0d0569
+model:
+  feature_set: m1_affine
+  prior_gain:
+  - 1.0
+  - 1.0
+  - 1.0
+  prior_scale: 0.25
+  noise_variance_vx_vy_wz:
+  - 0.0025
+  - 0.0025
+  - 0.01
+  hinge_thresholds_vx_vy_wz:
+  - 0.15
+  - 0.1
+  - 0.2
+  maximum_feature_condition_number: 10000.0
+planner:
+  risk_weight: 1.0
+  distance_weight: 0.1
+  duplicate_distance: 0.01
+  candidate_duration_s: 3.4
+  candidate_pool_sha256: b2f94e0e73744f312634b230271201110b5f8e6999a4a130586df65191b2e763
+  feature_reference_pool_sha256: dbcb71c065eac6c9d505cdda0255661ba8f981f2ed43409df1fe031888ff15e9
+  task_distribution_sha256: c1c5d19ad5cb021b4c763ae13146464bbab7304258f7e19315ea40517d0d0569
+quality:
+  reference_max_age_ms: 50.0
+  onboard_max_age_ms: 50.0
+  imu_max_age_ms: 50.0
+  bms_max_age_ms: 250.0
+  command_echo_max_age_ms: 50.0
+  maximum_clock_offset_ms: 10.0
+  maximum_cross_stream_skew_ms: 10.0
+  minimum_measure_samples: 80
+  minimum_reference_rate_hz: 40.0
+  maximum_reference_gap_s: 0.1
+  minimum_steady_ratio: 0.65
+  maximum_command_deviation: 0.03
+recording:
+  output_root: RUNTIME_OUTPUT_ROOT
+  rosbag_storage_id: mcap
+  bag_split_size_bytes: 2000000000
+  bag_split_duration_s: 900.0
+  video_required: true
+  minimum_free_bytes: 10000000000
+resume:
+  allow_explicit_resume: true
+  checkpoint_every_unit: true
+  new_bag_segment_on_resume: true
+  maximum_rerun_tech_attempts_per_unit: 2
+analysis_plan_template:
+  path: protocol/analysis_plan_template.yaml
+  file_sha256: cb085f11f6577cde0e0b75ba327a20ad4332313753930862e8f75c98f7d6600d
+maps:
+- path: maps/real_offset_slalom.yaml
+  file_sha256: 59a9471a36aec525bf3f2140ed7b8fceb02e86b63841d08dd9665a8282828412
+  map_id: real_offset_slalom
+- path: maps/real_weighted_arc.yaml
+  file_sha256: d5ead6e3aa3c5f76357845212400eb65e082a833cb0b1e4813ec5f847bbb9f20
+  map_id: real_weighted_arc
+methods:
+- B0_raw
+- B1_dense
+- B2_lhs
+- B3_sobol
+- B4_d_opt
+- B5_active_no_task
+- B6_random
+- B8_full
+blocks: 30
+method_design:
+  dense_trials: 30
+  matched_trials: 12
+  active_seed_trials: 6
+  active_online_trials: 6
+  validation_trials: 8
+  design_semantics: tracked_fixed_or_online_frozen_pool
+inverse_compensator:
+  regularization: 0.001
+  risk_weight: 1.0
+  undertracking_confidence_weights:
+  - 1.0
+  - 1.0
+  - 1.0
+  inactive_axis_command_limits:
+  - 0.03
+  - 0.03
+  - 0.05
+  enforce_axis_signs: true
+  sign_threshold: 0.01
+  duration_s: 3.4
+velocity_feedback:
+  gain: 0.25
+  ema_alpha: 0.2
+  maximum_correction:
+  - 0.05
+  - 0.05
+  - 0.08
+  activation_threshold: 0.02
+  startup_delay_s: 0.5
+  recovery_reengagement_delay_s: 0.5
+navigation:
+  planner_rate_hz: 10
+  control_rate_hz: 50
+  reference_min_rate_hz: 40
+  timeout_s: 60
+  initial_stabilization_s: 1.0
+  cruise_speed_mps: 0.25
+  maximum_lateral_speed_mps: 0.14
+  maximum_yaw_rate_rps: 0.25
+  position_gain: 0.8
+  heading_gain: 1.2
+  waypoint_radius_m: 0.25
+  goal_radius_m: 0.25
+  maximum_linear_accel_mps2: 0.8
+  maximum_angular_accel_rps2: 1.0
+  predictive_wire_horizon_s: 0.5
+  height_rate_guard:
+    activation_height_m: 0.24
+    minimum_drop_per_planner_tick_m: 0.01
+    hold_s: 0.2
+    maximum_linear_command_norm: 0.1
+    high_rate_interlock:
+      enabled: true
+      activation_height_m: 0.22
+      release_height_m: 0.26
+      minimum_clearance_m: 0.05
+      prediction_steps: 5
+  stall_recovery:
+    minimum_desired_speed_mps: 0.1
+    maximum_actual_speed_mps: 0.03
+    maximum_base_height_m: 0.26
+    detection_s: 1.0
+    emergency_base_height_m: 0.2
+    zero_command_s: 0.5
+    emergency_zero_command_s: 1.0
+    maximum_attempts: 2
+    maximum_emergency_attempts: 1
+  terminal_priority:
+  - PHYSICAL_ESTOP
+  - PERSON_OR_ANIMAL_CONTACT
+  - COLLISION
+  - WORKSPACE_BOUNDARY
+  - FALL_OR_ROLLOVER
+  - WIRE_COMMAND_OUT_OF_ENVELOPE
+  - STATE_LIMIT
+  - TIMEOUT
+  - GOAL_REACHED

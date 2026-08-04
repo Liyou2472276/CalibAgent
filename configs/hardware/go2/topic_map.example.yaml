@@ -1,0 +1,737 @@
+schema_version: p8.topic-map.v1
+robot_id: go2-gate-a-software-fixture
+ros_domain_id: 42
+namespace: /calibagent/p8
+channels:
+- logical_name: planner_desired_command
+  topic: /calibagent/p8/planner_desired_command
+  message_type: calibagent_p8_msgs/msg/PlannerDesiredCommand
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: planner_candidates
+  topic: /calibagent/p8/planner_candidates
+  message_type: calibagent_p8_msgs/msg/PlannerCandidates
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: safety_decision
+  topic: /calibagent/p8/safety_decision
+  message_type: calibagent_p8_msgs/msg/SafetyDecision
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: inverse_compensated_command
+  topic: /calibagent/p8/inverse_compensated_command
+  message_type: calibagent_p8_msgs/msg/InverseCompensatedCommand
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: model_input_command
+  topic: /calibagent/p8/model_input_command
+  message_type: calibagent_p8_msgs/msg/ModelInputCommand
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: post_transform_command
+  topic: /calibagent/p8/post_transform_command
+  message_type: calibagent_p8_msgs/msg/PostTransformCommand
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: transmitted_command
+  topic: /calibagent/p8/transmitted_command
+  message_type: calibagent_p8_msgs/msg/TransmittedCommand
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: command_ack
+  topic: null
+  message_type: null
+  field_map: null
+  units: null
+  frame: null
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 0.0
+  maximum_age_ms: 100.0
+  required: false
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: not_available
+  unavailable_reason: GATE_A_FIXTURE_HAS_NO_CONTROLLER_CHANNEL
+- logical_name: independent_reference_pose
+  topic: /calibagent/p8/independent_reference_pose
+  message_type: geometry_msgs/msg/PoseWithCovarianceStamped
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: reference
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 40.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: onboard_odometry_state
+  topic: /calibagent/p8/onboard_odometry_state
+  message_type: calibagent_p8_msgs/msg/OnboardOdometryState
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: imu_attitude_yaw_rate
+  topic: /calibagent/p8/imu_attitude_yaw_rate
+  message_type: calibagent_p8_msgs/msg/ImuAttitudeYawRate
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: base_height
+  topic: /calibagent/p8/base_height
+  message_type: calibagent_p8_msgs/msg/BaseHeight
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: joint_motor_state
+  topic: /calibagent/p8/joint_motor_state
+  message_type: calibagent_p8_msgs/msg/JointMotorState
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: foot_contact
+  topic: null
+  message_type: null
+  field_map: null
+  units: null
+  frame: null
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 0.0
+  maximum_age_ms: 100.0
+  required: false
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: not_available
+  unavailable_reason: GATE_A_FIXTURE_HAS_NO_CONTROLLER_CHANNEL
+- logical_name: battery_bms
+  topic: /calibagent/p8/battery_bms
+  message_type: calibagent_p8_msgs/msg/BatteryBms
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: localization_health
+  topic: /calibagent/p8/localization_health
+  message_type: calibagent_p8_msgs/msg/LocalizationHealth
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: model_prediction
+  topic: /calibagent/p8/model_prediction
+  message_type: calibagent_p8_msgs/msg/ModelPrediction
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: posterior_snapshot
+  topic: /calibagent/p8/posterior_snapshot
+  message_type: calibagent_p8_msgs/msg/PosteriorSnapshot
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: shift_detector
+  topic: /calibagent/p8/shift_detector
+  message_type: calibagent_p8_msgs/msg/ShiftDetector
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: experiment_marker
+  topic: /calibagent/p8/experiment_marker
+  message_type: calibagent_p8_msgs/msg/ExperimentMarker
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: navigation_marker
+  topic: /calibagent/p8/navigation_marker
+  message_type: calibagent_p8_msgs/msg/NavigationMarker
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: changeover_marker
+  topic: /calibagent/p8/changeover_marker
+  message_type: calibagent_p8_msgs/msg/ChangeoverMarker
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: collision_safety_event
+  topic: /calibagent/p8/collision_safety_event
+  message_type: calibagent_p8_msgs/msg/CollisionSafetyEvent
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: state_machine_transition
+  topic: /calibagent/p8/state_machine_transition
+  message_type: calibagent_p8_msgs/msg/StateMachineTransition
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: network_clock_diagnostics
+  topic: /calibagent/p8/network_clock_diagnostics
+  message_type: calibagent_p8_msgs/msg/NetworkClockDiagnostics
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: reference_state
+  topic: /calibagent/p8/reference_state
+  message_type: calibagent_p8_msgs/msg/ReferenceState
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: robot_health
+  topic: /calibagent/p8/robot_health
+  message_type: calibagent_p8_msgs/msg/RobotHealth
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: recorder_status
+  topic: /calibagent/p8/recorder_status
+  message_type: calibagent_p8_msgs/msg/RecorderStatus
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: runner_heartbeat
+  topic: /calibagent/p8/runner_heartbeat
+  message_type: calibagent_p8_msgs/msg/RunnerHeartbeat
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: command_packet
+  topic: /calibagent/p8/command_packet
+  message_type: calibagent_p8_msgs/msg/CommandPacket
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null
+- logical_name: command_telemetry
+  topic: /calibagent/p8/command_telemetry
+  message_type: calibagent_p8_msgs/msg/CommandTelemetry
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: relay_echo
+  availability: required
+  unavailable_reason: null
+- logical_name: vendor_motion_command
+  topic: /calibagent/p8/vendor_motion_command
+  message_type: geometry_msgs/msg/Twist
+  field_map:
+    value: data
+  units:
+    value: SI
+  frame: base
+  qos:
+    reliability: reliable
+    durability: volatile
+    history: keep_last
+    depth: 10
+    deadline_ms: 100.0
+    liveliness: automatic
+    liveliness_lease_ms: 500.0
+  minimum_rate_hz: 10.0
+  maximum_age_ms: 100.0
+  required: true
+  expected_publisher_count: 1
+  ack_semantics: not_available
+  availability: required
+  unavailable_reason: null

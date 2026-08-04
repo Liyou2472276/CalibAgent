@@ -1,0 +1,1161 @@
+{
+  "$id": "p8.shift-config-template.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataset_role": {
+            "const": "DEV"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blocks_per_shift": {
+            "const": 5
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataset_role": {
+            "const": "CONFIRM"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "blocks_per_shift": {
+            "const": 20
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "adaptation": {
+      "additionalProperties": false,
+      "properties": {
+        "invalid_window_rmse_penalty": {
+          "type": "number"
+        },
+        "post_monitor_trials": {
+          "type": "integer"
+        },
+        "posterior_inflation_factor": {
+          "type": "number"
+        },
+        "pre_calibration_active_trials": {
+          "type": "integer"
+        },
+        "pre_calibration_seed_trials": {
+          "type": "integer"
+        },
+        "pre_calibration_trials": {
+          "type": "integer"
+        },
+        "pre_monitor_trials": {
+          "type": "integer"
+        },
+        "recovery_trials": {
+          "type": "integer"
+        },
+        "stop_updates_after_recovery": {
+          "type": "boolean"
+        },
+        "target_rmse_ceiling": {
+          "type": "number"
+        },
+        "target_rmse_floor": {
+          "type": "number"
+        },
+        "target_rmse_multiplier": {
+          "type": "number"
+        },
+        "validation_trials": {
+          "type": "integer"
+        },
+        "validation_window": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pre_calibration_trials",
+        "pre_calibration_seed_trials",
+        "pre_calibration_active_trials",
+        "pre_monitor_trials",
+        "post_monitor_trials",
+        "recovery_trials",
+        "validation_trials",
+        "validation_window",
+        "posterior_inflation_factor",
+        "target_rmse_multiplier",
+        "target_rmse_floor",
+        "target_rmse_ceiling",
+        "invalid_window_rmse_penalty",
+        "stop_updates_after_recovery"
+      ],
+      "type": "object"
+    },
+    "analysis_plan_template": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "blocks_per_shift": {
+      "type": "integer"
+    },
+    "calibration_start_gate": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_context_returns": {
+          "type": "integer"
+        },
+        "maximum_speed_mps": {
+          "type": "number"
+        },
+        "maximum_start_pose_gate_age_ms": {
+          "type": "number"
+        },
+        "pose_xy_yaw": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "position_tolerance_m": {
+          "type": "number"
+        },
+        "return_mode": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "stationary_window_s": {
+          "type": "number"
+        },
+        "yaw_tolerance_rad": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose_xy_yaw",
+        "position_tolerance_m",
+        "yaw_tolerance_rad",
+        "stationary_window_s",
+        "maximum_speed_mps",
+        "maximum_start_pose_gate_age_ms",
+        "return_mode",
+        "maximum_context_returns"
+      ],
+      "type": "object"
+    },
+    "command_space": {
+      "additionalProperties": false,
+      "properties": {
+        "lower_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "maximum_coupled_load": {
+          "type": "number"
+        },
+        "maximum_linear_norm": {
+          "type": "number"
+        },
+        "upper_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "lower_vx_vy_wz",
+        "upper_vx_vy_wz",
+        "maximum_linear_norm",
+        "maximum_coupled_load"
+      ],
+      "type": "object"
+    },
+    "command_tables": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_pool.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "feature_reference_pool.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "nominal_restore_thresholds.yaml": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "passive_recovery.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "post_monitor.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "pre_calibration_seed.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "pre_monitor.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "r4_task_post.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "r4_task_pre.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "restore_sentinel.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "task_nominal.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        },
+        "validation_commands.csv": {
+          "additionalProperties": false,
+          "properties": {
+            "file_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "file_sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "candidate_pool.csv",
+        "feature_reference_pool.csv",
+        "pre_calibration_seed.csv",
+        "pre_monitor.csv",
+        "post_monitor.csv",
+        "validation_commands.csv",
+        "passive_recovery.csv",
+        "task_nominal.csv",
+        "r4_task_pre.csv",
+        "r4_task_post.csv",
+        "restore_sentinel.csv",
+        "nominal_restore_thresholds.yaml"
+      ],
+      "type": "object"
+    },
+    "container_digest": {
+      "type": "null"
+    },
+    "dataset_role": {
+      "enum": [
+        "DEV",
+        "CONFIRM"
+      ]
+    },
+    "detector": {
+      "additionalProperties": false,
+      "properties": {
+        "alarm_threshold": {
+          "type": "number"
+        },
+        "allowance": {
+          "type": "number"
+        },
+        "covariance_jitter": {
+          "type": "number"
+        },
+        "evidence_window_trials": {
+          "type": "integer"
+        },
+        "minimum_dwell_trials": {
+          "type": "integer"
+        },
+        "minimum_positive_evidence": {
+          "type": "integer"
+        },
+        "reference_nis": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "reference_nis",
+        "allowance",
+        "alarm_threshold",
+        "minimum_positive_evidence",
+        "evidence_window_trials",
+        "minimum_dwell_trials",
+        "covariance_jitter"
+      ],
+      "type": "object"
+    },
+    "human_trust_registry": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "methods": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_set": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hinge_thresholds_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "maximum_feature_condition_number": {
+          "type": "number"
+        },
+        "noise_variance_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "prior_gain": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "prior_scale": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "feature_set",
+        "prior_gain",
+        "prior_scale",
+        "noise_variance_vx_vy_wz",
+        "hinge_thresholds_vx_vy_wz",
+        "maximum_feature_condition_number"
+      ],
+      "type": "object"
+    },
+    "nominal_restore": {
+      "additionalProperties": false,
+      "properties": {
+        "commands_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "commands_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "maximum_changeover_attempts": {
+          "type": "integer"
+        },
+        "maximum_verification_sets": {
+          "type": "integer"
+        },
+        "reference_snapshot": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thresholds_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thresholds_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commands_path",
+        "commands_sha256",
+        "thresholds_path",
+        "thresholds_sha256",
+        "reference_snapshot",
+        "maximum_verification_sets",
+        "maximum_changeover_attempts"
+      ],
+      "type": "object"
+    },
+    "planner": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_duration_s": {
+          "type": "number"
+        },
+        "candidate_pool_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "distance_weight": {
+          "type": "number"
+        },
+        "duplicate_distance": {
+          "type": "number"
+        },
+        "feature_reference_pool_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "risk_weight": {
+          "type": "number"
+        },
+        "task_distribution_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk_weight",
+        "distance_weight",
+        "duplicate_distance",
+        "candidate_duration_s",
+        "candidate_pool_sha256",
+        "feature_reference_pool_sha256",
+        "task_distribution_sha256"
+      ],
+      "type": "object"
+    },
+    "protocol_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "quality": {
+      "additionalProperties": false,
+      "properties": {
+        "bms_max_age_ms": {
+          "type": "number"
+        },
+        "command_echo_max_age_ms": {
+          "type": "number"
+        },
+        "imu_max_age_ms": {
+          "type": "number"
+        },
+        "maximum_clock_offset_ms": {
+          "type": "number"
+        },
+        "maximum_command_deviation": {
+          "type": "number"
+        },
+        "maximum_cross_stream_skew_ms": {
+          "type": "number"
+        },
+        "maximum_reference_gap_s": {
+          "type": "number"
+        },
+        "minimum_measure_samples": {
+          "type": "integer"
+        },
+        "minimum_reference_rate_hz": {
+          "type": "number"
+        },
+        "minimum_steady_ratio": {
+          "type": "number"
+        },
+        "onboard_max_age_ms": {
+          "type": "number"
+        },
+        "reference_max_age_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "reference_max_age_ms",
+        "onboard_max_age_ms",
+        "imu_max_age_ms",
+        "bms_max_age_ms",
+        "command_echo_max_age_ms",
+        "maximum_clock_offset_ms",
+        "maximum_cross_stream_skew_ms",
+        "minimum_measure_samples",
+        "minimum_reference_rate_hz",
+        "maximum_reference_gap_s",
+        "minimum_steady_ratio",
+        "maximum_command_deviation"
+      ],
+      "type": "object"
+    },
+    "recording": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_split_duration_s": {
+          "type": "number"
+        },
+        "bag_split_size_bytes": {
+          "type": "integer"
+        },
+        "minimum_free_bytes": {
+          "type": "integer"
+        },
+        "output_root": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rosbag_storage_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "video_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "output_root",
+        "rosbag_storage_id",
+        "bag_split_size_bytes",
+        "bag_split_duration_s",
+        "video_required",
+        "minimum_free_bytes"
+      ],
+      "type": "object"
+    },
+    "reference_extrinsic": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "release_root": {
+      "type": "null"
+    },
+    "resume": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_explicit_resume": {
+          "type": "boolean"
+        },
+        "checkpoint_every_unit": {
+          "type": "boolean"
+        },
+        "maximum_rerun_tech_attempts_per_unit": {
+          "type": "integer"
+        },
+        "new_bag_segment_on_resume": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allow_explicit_resume",
+        "checkpoint_every_unit",
+        "new_bag_segment_on_resume",
+        "maximum_rerun_tech_attempts_per_unit"
+      ],
+      "type": "object"
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "safety_config": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "safety_review_criteria": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "schedule": {
+      "type": "null"
+    },
+    "schema_version": {
+      "const": "p8.shift-template.v1"
+    },
+    "shift_actuators": {
+      "additionalProperties": false,
+      "properties": {
+        "R1_command_gain_coupling": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_identity_readback_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "matrix_row_major": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 9,
+              "minItems": 9,
+              "type": "array"
+            },
+            "matrix_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "nominal_matrix_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "nominal_transform_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "require_identity_before_apply": {
+              "type": "boolean"
+            },
+            "required_evidence_types": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "transform_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "transform_id",
+            "matrix_row_major",
+            "matrix_sha256",
+            "nominal_transform_id",
+            "nominal_matrix_sha256",
+            "require_identity_before_apply",
+            "expected_identity_readback_sha256",
+            "required_evidence_types"
+          ],
+          "type": "object"
+        },
+        "R2_payload_com": {
+          "additionalProperties": false,
+          "properties": {
+            "added_mass_tolerance_kg": {
+              "type": "number"
+            },
+            "approved_installation_coordinates_xyz_m": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "bracket_frame": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_abs_com_offset_xyz_m": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maximum_total_payload_kg": {
+              "type": "number"
+            },
+            "payload_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "required_evidence_types": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "target_added_mass_kg": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "payload_id",
+            "target_added_mass_kg",
+            "added_mass_tolerance_kg",
+            "maximum_total_payload_kg",
+            "bracket_frame",
+            "approved_installation_coordinates_xyz_m",
+            "maximum_abs_com_offset_xyz_m",
+            "required_evidence_types"
+          ],
+          "type": "object"
+        },
+        "R3_surface_friction": {
+          "additionalProperties": false,
+          "properties": {
+            "batch_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "friction_proxy_method": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "friction_proxy_unit": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "material": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maximum_friction_proxy": {
+              "type": "number"
+            },
+            "minimum_friction_proxy": {
+              "type": "number"
+            },
+            "required_evidence_types": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "required_surface_state": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "surface_id": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "surface_id",
+            "material",
+            "batch_id",
+            "required_surface_state",
+            "friction_proxy_method",
+            "friction_proxy_unit",
+            "minimum_friction_proxy",
+            "maximum_friction_proxy",
+            "required_evidence_types"
+          ],
+          "type": "object"
+        },
+        "R4_mixed_context": {
+          "additionalProperties": false,
+          "properties": {
+            "changeover_mode": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "payload_profile_ref": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "post_task_path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "post_task_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "pre_task_path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "pre_task_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "required_evidence_types": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "surface_profile_ref": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "payload_profile_ref",
+            "surface_profile_ref",
+            "pre_task_path",
+            "pre_task_sha256",
+            "post_task_path",
+            "post_task_sha256",
+            "changeover_mode",
+            "required_evidence_types"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "R1_command_gain_coupling",
+        "R2_payload_com",
+        "R3_surface_friction",
+        "R4_mixed_context"
+      ],
+      "type": "object"
+    },
+    "shifts": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "source_commit": {
+      "type": "null"
+    },
+    "topic_map": {
+      "additionalProperties": false,
+      "properties": {
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "file_sha256"
+      ],
+      "type": "object"
+    },
+    "trial_profile": {
+      "additionalProperties": false,
+      "properties": {
+        "equivalent_motion_s": {
+          "type": "number"
+        },
+        "measure_s": {
+          "type": "number"
+        },
+        "precheck_min_s": {
+          "type": "number"
+        },
+        "ramp_in_s": {
+          "type": "number"
+        },
+        "ramp_out_s": {
+          "type": "number"
+        },
+        "sample_rate_hz": {
+          "type": "number"
+        },
+        "settle_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "precheck_min_s",
+        "ramp_in_s",
+        "settle_s",
+        "measure_s",
+        "ramp_out_s",
+        "sample_rate_hz",
+        "equivalent_motion_s"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_role",
+    "run_id",
+    "protocol_version",
+    "release_root",
+    "source_commit",
+    "container_digest",
+    "topic_map",
+    "safety_config",
+    "reference_extrinsic",
+    "human_trust_registry",
+    "safety_review_criteria",
+    "schedule",
+    "trial_profile",
+    "calibration_start_gate",
+    "command_space",
+    "command_tables",
+    "model",
+    "planner",
+    "quality",
+    "recording",
+    "resume",
+    "analysis_plan_template",
+    "methods",
+    "shifts",
+    "blocks_per_shift",
+    "detector",
+    "adaptation",
+    "shift_actuators",
+    "nominal_restore"
+  ],
+  "type": "object"
+}

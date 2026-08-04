@@ -1,0 +1,590 @@
+{
+  "$id": "p8.safety-config.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collision": {
+      "additionalProperties": false,
+      "properties": {
+        "contact_force_threshold_n": {
+          "type": "number"
+        },
+        "contact_required": {
+          "type": "boolean"
+        },
+        "footprint_radius_m": {
+          "type": "number"
+        },
+        "online_margin_m": {
+          "type": "number"
+        },
+        "terminal_priority": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        }
+      },
+      "required": [
+        "footprint_radius_m",
+        "online_margin_m",
+        "contact_required",
+        "contact_force_threshold_n",
+        "terminal_priority"
+      ],
+      "type": "object"
+    },
+    "command_envelope": {
+      "additionalProperties": false,
+      "properties": {
+        "coupled_load_weights": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "lower_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "maximum_coupled_load": {
+          "type": "number"
+        },
+        "maximum_linear_norm": {
+          "type": "number"
+        },
+        "maximum_slew_vx_vy_wz_per_s": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "nav_predictive_horizon_s": {
+          "type": "number"
+        },
+        "trial_equivalent_motion_s": {
+          "type": "number"
+        },
+        "upper_vx_vy_wz": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "lower_vx_vy_wz",
+        "upper_vx_vy_wz",
+        "maximum_linear_norm",
+        "coupled_load_weights",
+        "maximum_coupled_load",
+        "maximum_slew_vx_vy_wz_per_s",
+        "trial_equivalent_motion_s",
+        "nav_predictive_horizon_s"
+      ],
+      "type": "object"
+    },
+    "commissioning_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_by": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "approved_utc": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_path",
+        "report_sha256",
+        "approved_by",
+        "approved_utc"
+      ],
+      "type": "object"
+    },
+    "control_mode": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "firmware_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "freshness": {
+      "additionalProperties": false,
+      "properties": {
+        "ack_max_age_ms": {
+          "type": "number"
+        },
+        "bms_max_age_ms": {
+          "type": "number"
+        },
+        "fault_max_age_ms": {
+          "type": "number"
+        },
+        "imu_max_age_ms": {
+          "type": "number"
+        },
+        "network_max_age_ms": {
+          "type": "number"
+        },
+        "recorder_status_max_age_ms": {
+          "type": "number"
+        },
+        "reference_max_age_ms": {
+          "type": "number"
+        },
+        "relay_echo_max_age_ms": {
+          "type": "number"
+        },
+        "runner_heartbeat_max_age_ms": {
+          "type": "number"
+        },
+        "state_max_age_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "reference_max_age_ms",
+        "state_max_age_ms",
+        "imu_max_age_ms",
+        "bms_max_age_ms",
+        "fault_max_age_ms",
+        "network_max_age_ms",
+        "relay_echo_max_age_ms",
+        "ack_max_age_ms",
+        "runner_heartbeat_max_age_ms",
+        "recorder_status_max_age_ms"
+      ],
+      "type": "object"
+    },
+    "gait_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "lease": {
+      "additionalProperties": false,
+      "properties": {
+        "arm_lease_ms": {
+          "type": "integer"
+        },
+        "authorization_ttl_ms": {
+          "type": "integer"
+        },
+        "command_lease_ms": {
+          "type": "integer"
+        },
+        "heartbeat_rate_hz": {
+          "type": "number"
+        },
+        "resume_disarmed": {
+          "type": "boolean"
+        },
+        "sequence_scope": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "start_disarmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "command_lease_ms",
+        "arm_lease_ms",
+        "authorization_ttl_ms",
+        "heartbeat_rate_hz",
+        "sequence_scope",
+        "start_disarmed",
+        "resume_disarmed"
+      ],
+      "type": "object"
+    },
+    "operator_gate_store": {
+      "additionalProperties": false,
+      "properties": {
+        "require_directory_fsync": {
+          "type": "boolean"
+        },
+        "require_file_fsync": {
+          "type": "boolean"
+        },
+        "require_hash_chain": {
+          "type": "boolean"
+        },
+        "root_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path",
+        "schema_version",
+        "require_hash_chain",
+        "require_file_fsync",
+        "require_directory_fsync"
+      ],
+      "type": "object"
+    },
+    "protocol_store": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_relative_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "consistent_read_lock_relative_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "event_journal_relative_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "require_no_symlinks": {
+          "type": "boolean"
+        },
+        "require_watchdog_read_only": {
+          "type": "boolean"
+        },
+        "root_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "scientific_result_relative_path": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path",
+        "event_journal_relative_path",
+        "checkpoint_relative_path",
+        "scientific_result_relative_path",
+        "consistent_read_lock_relative_path",
+        "require_watchdog_read_only",
+        "require_no_symlinks"
+      ],
+      "type": "object"
+    },
+    "quota_store": {
+      "additionalProperties": false,
+      "properties": {
+        "require_directory_fsync": {
+          "type": "boolean"
+        },
+        "require_file_fsync": {
+          "type": "boolean"
+        },
+        "require_hash_chain": {
+          "type": "boolean"
+        },
+        "root_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path",
+        "schema_version",
+        "require_hash_chain",
+        "require_file_fsync",
+        "require_directory_fsync"
+      ],
+      "type": "object"
+    },
+    "r1_transform": {
+      "additionalProperties": false,
+      "properties": {
+        "forbid_bias": {
+          "type": "boolean"
+        },
+        "forbid_clamp": {
+          "type": "boolean"
+        },
+        "maximum_condition_number": {
+          "type": "number"
+        },
+        "require_full_trajectory_offline_check": {
+          "type": "boolean"
+        },
+        "require_runtime_wire_horizon_check": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "maximum_condition_number",
+        "forbid_bias",
+        "forbid_clamp",
+        "require_full_trajectory_offline_check",
+        "require_runtime_wire_horizon_check"
+      ],
+      "type": "object"
+    },
+    "robot_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "p8.safety.v1"
+    },
+    "state_limits": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_control_modes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "allowed_gait_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "maximum_abs_pitch_rad": {
+          "type": "number"
+        },
+        "maximum_abs_roll_rad": {
+          "type": "number"
+        },
+        "maximum_base_height_m": {
+          "type": "number"
+        },
+        "maximum_motor_temperature_c": {
+          "type": "number"
+        },
+        "minimum_base_height_m": {
+          "type": "number"
+        },
+        "minimum_battery_ratio": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "minimum_base_height_m",
+        "maximum_base_height_m",
+        "maximum_abs_roll_rad",
+        "maximum_abs_pitch_rad",
+        "minimum_battery_ratio",
+        "maximum_motor_temperature_c",
+        "allowed_control_modes",
+        "allowed_gait_ids"
+      ],
+      "type": "object"
+    },
+    "storage": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_free_bytes": {
+          "type": "integer"
+        },
+        "require_recorder_ready": {
+          "type": "boolean"
+        },
+        "write_once": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "minimum_free_bytes",
+        "require_recorder_ready",
+        "write_once"
+      ],
+      "type": "object"
+    },
+    "time_sync": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maximum_cross_stream_skew_ms": {
+          "type": "number"
+        },
+        "maximum_offset_ms": {
+          "type": "number"
+        },
+        "require_same_host_watchdog": {
+          "type": "boolean"
+        },
+        "target_offset_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "target_offset_ms",
+        "maximum_offset_ms",
+        "maximum_cross_stream_skew_ms",
+        "clock_id",
+        "require_same_host_watchdog"
+      ],
+      "type": "object"
+    },
+    "watchdog_state_store": {
+      "additionalProperties": false,
+      "properties": {
+        "require_directory_fsync": {
+          "type": "boolean"
+        },
+        "require_file_fsync": {
+          "type": "boolean"
+        },
+        "require_hash_chain": {
+          "type": "boolean"
+        },
+        "root_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path",
+        "schema_version",
+        "require_hash_chain",
+        "require_file_fsync",
+        "require_directory_fsync"
+      ],
+      "type": "object"
+    },
+    "workspace": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_polygon_xy": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "footprint_margin_m": {
+          "type": "number"
+        },
+        "forbidden_polygons_xy": {
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "world_frame": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "world_frame",
+        "allowed_polygon_xy",
+        "forbidden_polygons_xy",
+        "footprint_margin_m"
+      ],
+      "type": "object"
+    },
+    "zero_confirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_linear_speed_mps": {
+          "type": "number"
+        },
+        "maximum_yaw_rate_rps": {
+          "type": "number"
+        },
+        "require_bridge_heartbeat": {
+          "type": "boolean"
+        },
+        "require_controller_ack_if_available": {
+          "type": "boolean"
+        },
+        "require_relay_echo": {
+          "type": "boolean"
+        },
+        "stationary_window_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "stationary_window_s",
+        "maximum_linear_speed_mps",
+        "maximum_yaw_rate_rps",
+        "require_controller_ack_if_available",
+        "require_relay_echo",
+        "require_bridge_heartbeat"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "robot_id",
+    "firmware_version",
+    "control_mode",
+    "gait_id",
+    "command_envelope",
+    "state_limits",
+    "freshness",
+    "time_sync",
+    "lease",
+    "workspace",
+    "r1_transform",
+    "zero_confirmation",
+    "collision",
+    "storage",
+    "watchdog_state_store",
+    "operator_gate_store",
+    "quota_store",
+    "protocol_store",
+    "commissioning_evidence"
+  ],
+  "type": "object"
+}
