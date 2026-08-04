@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from calibagent.hardware.go2.canonical import canonical_json, semantic_sha256
@@ -48,7 +50,11 @@ def audit(repository_root: Path, expected: int) -> tuple[dict[str, object], int]
     ).stdout.decode().strip()
     entries: list[dict[str, object]] = []
     for logical_name, console_entry, source in WRAPPERS:
-        result = subprocess.run([console_entry, "--help"], cwd=root, check=False, capture_output=True)
+        executable = shutil.which(console_entry)
+        if executable is None:
+            candidate = Path(sys.prefix).resolve(strict=True) / "bin" / console_entry
+            executable = str(candidate) if candidate.is_file() else console_entry
+        result = subprocess.run([executable, "--help"], cwd=root, check=False, capture_output=True)
         entries.append(
             {
                 "logical_name": logical_name,
