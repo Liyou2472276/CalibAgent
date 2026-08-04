@@ -1,0 +1,2436 @@
+{
+  "atol": 1e-12,
+  "cases": [
+    {
+      "case_id": "case_00",
+      "control_dt": 0.02,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "planner_hash": "4764a17da334a492f8a4b87c5a8c08ac613938498cad3fb507c6d5aa0cbded86",
+        "slew_limit": [
+          -0.021894734808191617,
+          -0.0015859646410922154,
+          0.14600000000000002
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.75,
+        "maximum_angular_accel_rps2": 1.2,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.55
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.7,
+            0.4,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            -1.5,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 0,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.75,
+          "maximum_angular_accel_rps2": 1.2,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.55
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.7,
+              0.4,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              2.0,
+              -1.5,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -1.3,
+            0.05
+          ],
+          [
+            -1.3,
+            0.05
+          ]
+        ]
+      },
+      "position": [
+        -1.3,
+        0.05
+      ],
+      "previous": [
+        -0.01,
+        0.0,
+        0.17
+      ],
+      "proposed": [
+        -0.16,
+        -0.02,
+        -0.31
+      ],
+      "target": [
+        -1.3,
+        0.05
+      ],
+      "yaw": -2.4
+    },
+    {
+      "case_id": "case_01",
+      "control_dt": 0.04,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.02026253570004087,
+          -0.13265711306599645,
+          -0.25
+        ],
+        "planner_hash": "691a46b5068f36b1abc797ebbf59f02654594647609004b33d253cca0ddd5a5e",
+        "slew_limit": [
+          0.04347046472000627,
+          0.0011748180269115418,
+          0.10000000000000002
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.77,
+        "maximum_angular_accel_rps2": 1.25,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.56
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.58,
+            0.31000000000000005,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.97,
+            -1.48,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 1,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.77,
+          "maximum_angular_accel_rps2": 1.25,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.56
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.58,
+              0.31000000000000005,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.97,
+              -1.48,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -1.1300000000000001,
+            -0.16
+          ],
+          [
+            -1.35,
+            -0.065
+          ]
+        ]
+      },
+      "position": [
+        -1.1300000000000001,
+        -0.16
+      ],
+      "previous": [
+        0.02,
+        -0.008,
+        0.15000000000000002
+      ],
+      "proposed": [
+        0.13,
+        0.035,
+        -0.27
+      ],
+      "target": [
+        -1.35,
+        -0.065
+      ],
+      "yaw": -2.13
+    },
+    {
+      "case_id": "case_02",
+      "control_dt": 0.06,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.02491999482018229,
+          0.14,
+          0.25
+        ],
+        "planner_hash": "a291cb70e99a253bf169e1b349edcfe7c7d4a2c921690b2c417c677a9d0d028d",
+        "slew_limit": [
+          -0.0588125404849381,
+          -0.011166109600084493,
+          0.052000000000000005
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.79,
+        "maximum_angular_accel_rps2": 1.3,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5700000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.45999999999999996,
+            0.22000000000000003,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.94,
+            -1.46,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 2,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.79,
+          "maximum_angular_accel_rps2": 1.3,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5700000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.45999999999999996,
+              0.22000000000000003,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.94,
+              -1.46,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.96,
+            0.27
+          ],
+          [
+            -0.71,
+            0.15000000000000002
+          ]
+        ]
+      },
+      "position": [
+        -0.96,
+        0.27
+      ],
+      "previous": [
+        -0.03,
+        0.016,
+        0.13
+      ],
+      "proposed": [
+        -0.1,
+        -0.05,
+        -0.22999999999999998
+      ],
+      "target": [
+        -0.71,
+        0.15000000000000002
+      ],
+      "yaw": -1.8599999999999999
+    },
+    {
+      "case_id": "case_03",
+      "control_dt": 0.08,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.07968919520823518,
+          -0.14,
+          -0.25
+        ],
+        "planner_hash": "17fc290885a0488a6601bcb348973d414274ba0f0b7a2ae8c7c5a6216498f4ae",
+        "slew_limit": [
+          0.0553321684140885,
+          0.021485432961795878,
+          0.0020000000000000018
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.81,
+        "maximum_angular_accel_rps2": 1.35,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5800000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.33999999999999997,
+            0.13,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.91,
+            -1.44,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 3,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.81,
+          "maximum_angular_accel_rps2": 1.35,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5800000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.33999999999999997,
+              0.13,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.91,
+              -1.44,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.79,
+            -0.38
+          ],
+          [
+            -1.07,
+            -0.235
+          ]
+        ]
+      },
+      "position": [
+        -0.79,
+        -0.38
+      ],
+      "previous": [
+        0.04,
+        -0.024,
+        0.11000000000000001
+      ],
+      "proposed": [
+        0.07,
+        0.065,
+        -0.19
+      ],
+      "target": [
+        -1.07,
+        -0.235
+      ],
+      "yaw": -1.5899999999999999
+    },
+    {
+      "case_id": "case_04",
+      "control_dt": 0.1,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.12437754904880444,
+          0.13286920370278527,
+          0.25
+        ],
+        "planner_hash": "ed1931c3c748c8fa5638dbf8fda31cb2b20e749dbdfb4f581b1a39f7133034af",
+        "slew_limit": [
+          -0.04439728790760616,
+          -0.0307503754348111,
+          -0.029999999999999985
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.83,
+        "maximum_angular_accel_rps2": 1.2,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.55
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.21999999999999997,
+            0.040000000000000036,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.88,
+            -1.42,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 4,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.83,
+          "maximum_angular_accel_rps2": 1.2,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.55
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.21999999999999997,
+              0.040000000000000036,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.88,
+              -1.42,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.62,
+            0.49
+          ],
+          [
+            -0.31,
+            0.31999999999999995
+          ]
+        ]
+      },
+      "position": [
+        -0.62,
+        0.49
+      ],
+      "previous": [
+        -0.05,
+        0.032,
+        0.09000000000000001
+      ],
+      "proposed": [
+        -0.04000000000000001,
+        -0.08,
+        -0.15
+      ],
+      "target": [
+        -0.31,
+        0.31999999999999995
+      ],
+      "yaw": -1.3199999999999998
+    },
+    {
+      "case_id": "case_05",
+      "control_dt": 0.02,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.15882421246435183,
+          -0.09290247324521789,
+          -0.25
+        ],
+        "planner_hash": "60b28405491974e19e0375ca305aa24bd3715573837d8ffe6e046f0cf3ab8fca",
+        "slew_limit": [
+          0.055415450503128565,
+          -0.027621716358447113,
+          0.045000000000000005
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.75,
+        "maximum_angular_accel_rps2": 1.25,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.56
+      },
+      "obstacles": [
+        {
+          "center": [
+            -0.09999999999999998,
+            -0.04999999999999993,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.85,
+            -1.4,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 5,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.75,
+          "maximum_angular_accel_rps2": 1.25,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.56
+        },
+        "obstacles": [
+          {
+            "center": [
+              -0.09999999999999998,
+              -0.04999999999999993,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.85,
+              -1.4,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.44999999999999996,
+            -0.6000000000000001
+          ],
+          [
+            -0.7899999999999999,
+            -0.4050000000000001
+          ]
+        ]
+      },
+      "position": [
+        -0.44999999999999996,
+        -0.6000000000000001
+      ],
+      "previous": [
+        0.060000000000000005,
+        -0.04,
+        0.07
+      ],
+      "proposed": [
+        0.010000000000000009,
+        0.095,
+        -0.10999999999999999
+      ],
+      "target": [
+        -0.7899999999999999,
+        -0.4050000000000001
+      ],
+      "yaw": -1.0499999999999998
+    },
+    {
+      "case_id": "case_06",
+      "control_dt": 0.04,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.17468721084088018,
+          0.04340942718619857,
+          0.18754469764435672
+        ],
+        "planner_hash": "35db593dc68746d0961c5eb80d9b9affade9f0bbcf3af5ac53598d92b0bb1f89",
+        "slew_limit": [
+          -0.0581211046858987,
+          0.027145939337466618,
+          -0.001999999999999988
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.77,
+        "maximum_angular_accel_rps2": 1.3,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5700000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.020000000000000018,
+            -0.14,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.82,
+            -1.38,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 6,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.77,
+          "maximum_angular_accel_rps2": 1.3,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5700000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.020000000000000018,
+              -0.14,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.82,
+              -1.38,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.28,
+            0.7100000000000001
+          ],
+          [
+            0.08999999999999997,
+            0.49000000000000005
+          ]
+        ]
+      },
+      "position": [
+        -0.28,
+        0.7100000000000001
+      ],
+      "previous": [
+        -0.06999999999999999,
+        0.048,
+        0.05000000000000002
+      ],
+      "proposed": [
+        0.01999999999999999,
+        -0.11,
+        -0.07
+      ],
+      "target": [
+        0.08999999999999997,
+        0.49000000000000005
+      ],
+      "yaw": -0.7799999999999998
+    },
+    {
+      "case_id": "case_07",
+      "control_dt": 0.06,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.18185760405720533,
+          0.007198044635366785,
+          0.25
+        ],
+        "planner_hash": "9a77aaafef30d76e855f15de73eb835c2812d2156f701ff7efd9a128cabcf9a9",
+        "slew_limit": [
+          0.05794904403916753,
+          -0.02529828439299479,
+          -0.02999999999999997
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.79,
+        "maximum_angular_accel_rps2": 1.35,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5800000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.14,
+            -0.22999999999999998,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.79,
+            -1.3599999999999999,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 7,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.79,
+          "maximum_angular_accel_rps2": 1.35,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5800000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.14,
+              -0.22999999999999998,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.79,
+              -1.3599999999999999,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            -0.10999999999999988,
+            -0.8200000000000001
+          ],
+          [
+            -0.5099999999999999,
+            -0.5750000000000001
+          ]
+        ]
+      },
+      "position": [
+        -0.10999999999999988,
+        -0.8200000000000001
+      ],
+      "previous": [
+        0.08,
+        -0.056,
+        0.03
+      ],
+      "proposed": [
+        -0.04999999999999999,
+        0.125,
+        -0.02999999999999997
+      ],
+      "target": [
+        -0.5099999999999999,
+        -0.5750000000000001
+      ],
+      "yaw": -0.5099999999999998
+    },
+    {
+      "case_id": "case_08",
+      "control_dt": 0.08,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.17461951227461106,
+          -0.058000223559715326,
+          -0.25
+        ],
+        "planner_hash": "b1ad811706acc6255acc8ccafd9e95dfe6a013b0705c44a3e1ef9c9c4c3cdd59",
+        "slew_limit": [
+          -0.05619826369771546,
+          0.02343791643725856,
+          0.010000000000000009
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.81,
+        "maximum_angular_accel_rps2": 1.2,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.55
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.26,
+            -0.31999999999999995,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.76,
+            -1.34,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 8,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.81,
+          "maximum_angular_accel_rps2": 1.2,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.55
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.26,
+              -0.31999999999999995,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.76,
+              -1.34,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.06000000000000005,
+            0.93
+          ],
+          [
+            0.49000000000000005,
+            0.66
+          ]
+        ]
+      },
+      "position": [
+        0.06000000000000005,
+        0.93
+      ],
+      "previous": [
+        -0.09,
+        0.064,
+        0.010000000000000009
+      ],
+      "proposed": [
+        0.07999999999999999,
+        -0.13999999999999999,
+        0.010000000000000009
+      ],
+      "target": [
+        0.49000000000000005,
+        0.66
+      ],
+      "yaw": -0.23999999999999977
+    },
+    {
+      "case_id": "case_09",
+      "control_dt": 0.1,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.1485362197291624,
+          0.10167099600461278,
+          0.25
+        ],
+        "planner_hash": "a71c0cf157cb9977e0869b6bbc4d4fca84481d5c277da22e4bfd964b941401f8",
+        "slew_limit": [
+          0.05925486717076915,
+          -0.02795645165602191,
+          0.04999999999999999
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.83,
+        "maximum_angular_accel_rps2": 1.25,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.56
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.3800000000000001,
+            -0.4099999999999999,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.73,
+            -1.32,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 9,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.83,
+          "maximum_angular_accel_rps2": 1.25,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.56
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.3800000000000001,
+              -0.4099999999999999,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.73,
+              -1.32,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.22999999999999998,
+            -1.04
+          ],
+          [
+            -0.23000000000000004,
+            -0.745
+          ]
+        ]
+      },
+      "position": [
+        0.22999999999999998,
+        -1.04
+      ],
+      "previous": [
+        0.09999999999999999,
+        -0.07200000000000001,
+        -0.009999999999999981
+      ],
+      "proposed": [
+        -0.11000000000000001,
+        0.155,
+        0.04999999999999999
+      ],
+      "target": [
+        -0.23000000000000004,
+        -0.745
+      ],
+      "yaw": 0.03000000000000025
+    },
+    {
+      "case_id": "case_10",
+      "control_dt": 0.02,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.11616839693942263,
+          -0.14,
+          -0.25
+        ],
+        "planner_hash": "5c52a0dea980c45221598b5e29e0783ac77ad8a193ba1fcfaaa3be8ad8491b2e",
+        "slew_limit": [
+          -0.1010904545570495,
+          0.0710904545570495,
+          -0.003999999999999997
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.75,
+        "maximum_angular_accel_rps2": 1.3,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5700000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.5,
+            -0.4999999999999999,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.7,
+            -1.3,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 10,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.75,
+          "maximum_angular_accel_rps2": 1.3,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5700000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.5,
+              -0.4999999999999999,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.7,
+              -1.3,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.40000000000000013,
+            1.1500000000000001
+          ],
+          [
+            0.8900000000000001,
+            0.8300000000000001
+          ]
+        ]
+      },
+      "position": [
+        0.40000000000000013,
+        1.1500000000000001
+      ],
+      "previous": [
+        -0.11,
+        0.08,
+        -0.03
+      ],
+      "proposed": [
+        0.13999999999999999,
+        -0.16999999999999998,
+        0.09000000000000002
+      ],
+      "target": [
+        0.8900000000000001,
+        0.8300000000000001
+      ],
+      "yaw": 0.30000000000000027
+    },
+    {
+      "case_id": "case_11",
+      "control_dt": 0.04,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.07418963148612842,
+          0.14,
+          0.25
+        ],
+        "planner_hash": "a19e4a9c4e254f758abab1b5c18337f0ff92b56ba73729f3795e98a15255d43d",
+        "slew_limit": [
+          0.10077746627397535,
+          -0.06990430445791472,
+          0.004000000000000017
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.77,
+        "maximum_angular_accel_rps2": 1.35,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5800000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.6199999999999999,
+            -0.59,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.67,
+            -1.28,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 11,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.77,
+          "maximum_angular_accel_rps2": 1.35,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5800000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.6199999999999999,
+              -0.59,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.67,
+              -1.28,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.5700000000000001,
+            -1.26
+          ],
+          [
+            0.050000000000000044,
+            -0.915
+          ]
+        ]
+      },
+      "position": [
+        0.5700000000000001,
+        -1.26
+      ],
+      "previous": [
+        0.12,
+        -0.088,
+        -0.04999999999999999
+      ],
+      "proposed": [
+        -0.16999999999999996,
+        0.18499999999999997,
+        0.13
+      ],
+      "target": [
+        0.050000000000000044,
+        -0.915
+      ],
+      "yaw": 0.5700000000000003
+    },
+    {
+      "case_id": "case_12",
+      "control_dt": 0.06,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.024869921521614304,
+          -0.14,
+          -0.25
+        ],
+        "planner_hash": "27b738a24ea2905e5264cd5fedb23122e3f2e86a39e8bb12b78d2bdf228a1c4b",
+        "slew_limit": [
+          -0.10320106824162853,
+          0.07196217030158196,
+          0.0020000000000000157
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.79,
+        "maximum_angular_accel_rps2": 1.2,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.55
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.74,
+            -0.68,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.6400000000000001,
+            -1.26,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 12,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.79,
+          "maximum_angular_accel_rps2": 1.2,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.55
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.74,
+              -0.68,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.6400000000000001,
+              -1.26,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.74,
+            1.37
+          ],
+          [
+            1.29,
+            1.0
+          ]
+        ]
+      },
+      "position": [
+        0.74,
+        1.37
+      ],
+      "previous": [
+        -0.13,
+        0.096,
+        -0.06999999999999998
+      ],
+      "proposed": [
+        0.19999999999999998,
+        -0.19999999999999998,
+        0.16999999999999998
+      ],
+      "target": [
+        1.29,
+        1.0
+      ],
+      "yaw": 0.8400000000000003
+    },
+    {
+      "case_id": "case_13",
+      "control_dt": 0.08,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.024871829165718073,
+          0.14,
+          0.25
+        ],
+        "planner_hash": "33ddacda388cceb85efd123a68febc2b3cb3785dd8bc794164818a009c1d63c8",
+        "slew_limit": [
+          0.10182829731396303,
+          -0.07108980227879516,
+          0.010000000000000009
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.81,
+        "maximum_angular_accel_rps2": 1.25,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.56
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.8600000000000001,
+            -0.7699999999999999,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.6099999999999999,
+            -1.24,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 13,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.81,
+          "maximum_angular_accel_rps2": 1.25,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.56
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.8600000000000001,
+              -0.7699999999999999,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.6099999999999999,
+              -1.24,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            0.9099999999999999,
+            -1.48
+          ],
+          [
+            0.32999999999999985,
+            -1.085
+          ]
+        ]
+      },
+      "position": [
+        0.9099999999999999,
+        -1.48
+      ],
+      "previous": [
+        0.14,
+        -0.10400000000000001,
+        -0.09
+      ],
+      "proposed": [
+        -0.23,
+        0.215,
+        0.21000000000000002
+      ],
+      "target": [
+        0.32999999999999985,
+        -1.085
+      ],
+      "yaw": 1.1100000000000003
+    },
+    {
+      "case_id": "case_14",
+      "control_dt": 0.1,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.07371290123285666,
+          -0.14,
+          -0.25
+        ],
+        "planner_hash": "2c6bbd232129cf48512e3a21a6ae0be9a464789f6f1f8ff8cdcd54e46ebf6d28",
+        "slew_limit": [
+          -0.0993176662057646,
+          0.06972351668871096,
+          0.01999999999999999
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.83,
+        "maximum_angular_accel_rps2": 1.3,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5700000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            0.98,
+            -0.86,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.58,
+            -1.22,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 14,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.83,
+          "maximum_angular_accel_rps2": 1.3,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5700000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              0.98,
+              -0.86,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.58,
+              -1.22,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.0800000000000003,
+            1.59
+          ],
+          [
+            1.6900000000000004,
+            1.17
+          ]
+        ]
+      },
+      "position": [
+        1.0800000000000003,
+        1.59
+      ],
+      "previous": [
+        -0.15000000000000002,
+        0.112,
+        -0.11000000000000001
+      ],
+      "proposed": [
+        0.26,
+        -0.22999999999999998,
+        0.25000000000000006
+      ],
+      "target": [
+        1.6900000000000004,
+        1.17
+      ],
+      "yaw": 1.3800000000000003
+    },
+    {
+      "case_id": "case_15",
+      "control_dt": 0.02,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.11412863045596236,
+          0.13919287233995273,
+          0.25
+        ],
+        "planner_hash": "8da21225043641926f21d1de9a91948fdd7fce60574d71b7aa7630296f87b062",
+        "slew_limit": [
+          0.15068030030298857,
+          -0.11244068802353516,
+          -0.10299999999999998
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.75,
+        "maximum_angular_accel_rps2": 1.35,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5800000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            1.0999999999999999,
+            -0.9499999999999998,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.55,
+            -1.2,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 15,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.75,
+          "maximum_angular_accel_rps2": 1.35,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5800000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              1.0999999999999999,
+              -0.9499999999999998,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.55,
+              -1.2,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.2500000000000002,
+            -1.7
+          ],
+          [
+            0.6100000000000003,
+            -1.255
+          ]
+        ]
+      },
+      "position": [
+        1.2500000000000002,
+        -1.7
+      ],
+      "previous": [
+        0.16,
+        -0.12,
+        -0.12999999999999998
+      ],
+      "proposed": [
+        -0.2899999999999999,
+        0.24499999999999997,
+        0.29
+      ],
+      "target": [
+        0.6100000000000003,
+        -1.255
+      ],
+      "yaw": 1.6500000000000008
+    },
+    {
+      "case_id": "case_16",
+      "control_dt": 0.04,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.14918994146795575,
+          -0.10424184075882359,
+          -0.25
+        ],
+        "planner_hash": "692bee3a9918a33a6c1b8ff82369b1aa7c064c4ae06c5740c02fbc1da5e7cfaa",
+        "slew_limit": [
+          -0.1502436804678486,
+          0.11235622045209237,
+          -0.102
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.77,
+        "maximum_angular_accel_rps2": 1.2,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.55
+      },
+      "obstacles": [
+        {
+          "center": [
+            1.22,
+            -1.04,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.52,
+            -1.18,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 16,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.77,
+          "maximum_angular_accel_rps2": 1.2,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.55
+        },
+        "obstacles": [
+          {
+            "center": [
+              1.22,
+              -1.04,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.52,
+              -1.18,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.4200000000000002,
+            1.81
+          ],
+          [
+            2.09,
+            1.34
+          ]
+        ]
+      },
+      "position": [
+        1.4200000000000002,
+        1.81
+      ],
+      "previous": [
+        -0.17,
+        0.128,
+        -0.15
+      ],
+      "proposed": [
+        0.31999999999999995,
+        -0.26,
+        0.33
+      ],
+      "target": [
+        2.09,
+        1.34
+      ],
+      "yaw": 1.9200000000000004
+    },
+    {
+      "case_id": "case_17",
+      "control_dt": 0.06,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.17370552288506494,
+          0.060682710216553304,
+          0.25
+        ],
+        "planner_hash": "c9f1ec0343e2c7b54e6fffcdaf48921f0707dcdba6e2cc8f2f2a6bf8f3f409da",
+        "slew_limit": [
+          0.14870671235255895,
+          -0.11173294108849383,
+          -0.09500000000000001
+        ]
+      },
+      "footprint_radius": 0.17,
+      "navigation": {
+        "cruise_speed_mps": 0.184,
+        "heading_gain": 0.79,
+        "maximum_angular_accel_rps2": 1.25,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6599999999999999,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.56
+      },
+      "obstacles": [
+        {
+          "center": [
+            1.34,
+            -1.13,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.49,
+            -1.16,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 17,
+        "navigation": {
+          "cruise_speed_mps": 0.184,
+          "heading_gain": 0.79,
+          "maximum_angular_accel_rps2": 1.25,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6599999999999999,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.56
+        },
+        "obstacles": [
+          {
+            "center": [
+              1.34,
+              -1.13,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.49,
+              -1.16,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.59,
+            -1.9200000000000002
+          ],
+          [
+            0.8900000000000001,
+            -1.425
+          ]
+        ]
+      },
+      "position": [
+        1.59,
+        -1.9200000000000002
+      ],
+      "previous": [
+        0.18000000000000002,
+        -0.136,
+        -0.17
+      ],
+      "proposed": [
+        -0.35,
+        0.275,
+        0.37000000000000005
+      ],
+      "target": [
+        0.8900000000000001,
+        -1.425
+      ],
+      "yaw": 2.19
+    },
+    {
+      "case_id": "case_18",
+      "control_dt": 0.08,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          -0.1796469741202938,
+          -0.01126786090713243,
+          -0.25
+        ],
+        "planner_hash": "b801098fb6b6a5798c1129a3dd014a6bd73cae9b5bf9a1872fa84180a088c8e5",
+        "slew_limit": [
+          -0.15181005125140726,
+          0.11492203902300133,
+          -0.08599999999999997
+        ]
+      },
+      "footprint_radius": 0.16,
+      "navigation": {
+        "cruise_speed_mps": 0.18,
+        "heading_gain": 0.81,
+        "maximum_angular_accel_rps2": 1.3,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.6,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5700000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            1.4600000000000002,
+            -1.2199999999999998,
+            0.25
+          ],
+          "size": [
+            0.45,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.46,
+            -1.1400000000000001,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 18,
+        "navigation": {
+          "cruise_speed_mps": 0.18,
+          "heading_gain": 0.81,
+          "maximum_angular_accel_rps2": 1.3,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.6,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5700000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              1.4600000000000002,
+              -1.2199999999999998,
+              0.25
+            ],
+            "size": [
+              0.45,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.46,
+              -1.1400000000000001,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.76,
+            2.03
+          ],
+          [
+            2.49,
+            1.5099999999999998
+          ]
+        ]
+      },
+      "position": [
+        1.76,
+        2.03
+      ],
+      "previous": [
+        -0.19,
+        0.14400000000000002,
+        -0.18999999999999997
+      ],
+      "proposed": [
+        0.38,
+        -0.29000000000000004,
+        0.41
+      ],
+      "target": [
+        2.49,
+        1.5099999999999998
+      ],
+      "yaw": 2.4600000000000004
+    },
+    {
+      "case_id": "case_19",
+      "control_dt": 0.1,
+      "expected": {
+        "near_obstacle": false,
+        "planner_command": [
+          0.17798182271711507,
+          -0.03803249639838829,
+          -0.1747327141519627
+        ],
+        "planner_hash": "0828ce5e439b052a4b06d57740adf4804aa30d1fcad06954d648e665536b704e",
+        "slew_limit": [
+          0.14958016963005927,
+          -0.11422645495235587,
+          -0.07499999999999998
+        ]
+      },
+      "footprint_radius": 0.165,
+      "navigation": {
+        "cruise_speed_mps": 0.182,
+        "heading_gain": 0.83,
+        "maximum_angular_accel_rps2": 1.35,
+        "maximum_lateral_speed_mps": 0.14,
+        "maximum_linear_accel_mps2": 0.63,
+        "maximum_yaw_rate_rps": 0.25,
+        "position_gain": 0.5800000000000001
+      },
+      "obstacles": [
+        {
+          "center": [
+            1.5799999999999998,
+            -1.31,
+            0.25
+          ],
+          "size": [
+            0.46,
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "center": [
+            1.4300000000000002,
+            -1.12,
+            0.3
+          ],
+          "size": [
+            0.25,
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "planner_payload": {
+        "ignored_runtime_value": 19,
+        "navigation": {
+          "cruise_speed_mps": 0.182,
+          "heading_gain": 0.83,
+          "maximum_angular_accel_rps2": 1.35,
+          "maximum_lateral_speed_mps": 0.14,
+          "maximum_linear_accel_mps2": 0.63,
+          "maximum_yaw_rate_rps": 0.25,
+          "position_gain": 0.5800000000000001
+        },
+        "obstacles": [
+          {
+            "center": [
+              1.5799999999999998,
+              -1.31,
+              0.25
+            ],
+            "size": [
+              0.46,
+              0.32,
+              0.5
+            ]
+          },
+          {
+            "center": [
+              1.4300000000000002,
+              -1.12,
+              0.3
+            ],
+            "size": [
+              0.25,
+              0.55,
+              0.6
+            ]
+          }
+        ],
+        "waypoints": [
+          [
+            1.9300000000000004,
+            -2.1399999999999997
+          ],
+          [
+            1.1700000000000004,
+            -1.5949999999999998
+          ]
+        ]
+      },
+      "position": [
+        1.9300000000000004,
+        -2.1399999999999997
+      ],
+      "previous": [
+        0.2,
+        -0.152,
+        -0.21
+      ],
+      "proposed": [
+        -0.4099999999999999,
+        0.305,
+        0.45
+      ],
+      "target": [
+        1.1700000000000004,
+        -1.5949999999999998
+      ],
+      "yaw": 2.730000000000001
+    }
+  ],
+  "extracted_functions": [
+    "_planner_command",
+    "_slew_limit",
+    "_near_obstacle",
+    "_planner_hash"
+  ],
+  "extracted_source_sha256": "210930905186c335b6ec1a8664aa0f43b583f148ba7b8f63f667d732dc38e722",
+  "legacy_source_path": "sim/isaaclab/calibagent_sim/p7_runner.py",
+  "legacy_source_sha256": "93b064e5dc348154de6cb07a18a3b3775d2f3deacbfe0e9f6474d7e1572378e4",
+  "rtol": 1e-12,
+  "schema_version": "p7_waypoint_legacy_cases.v1"
+}

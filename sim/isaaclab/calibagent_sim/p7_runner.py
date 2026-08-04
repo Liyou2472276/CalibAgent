@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -21,6 +20,7 @@ from calibagent.core.compensation import (
 )
 from calibagent.core.models.bayesian import BayesianBasisModel
 from calibagent.core.models.features import BasisTransformer
+from calibagent.core.navigation import near_obstacle, planner_command, planner_hash, slew_limit
 from calibagent.core.planning.candidates import CandidatePool, CommandSpace
 from calibagent.core.planning.d_optimal import DOptimalPlanner
 from calibagent.core.planning.ivr import IntegratedVariancePlanner
@@ -451,95 +451,6 @@ def _run_calibration_validation(
     return rows, safety_events, serious_events, valid_flags
 
 
-def _planner_command(
-    position: np.ndarray,
-    yaw: float,
-    target: np.ndarray,
-    navigation: dict[str, Any],
-) -> np.ndarray:
-    delta = target - position
-    cosine, sine = np.cos(yaw), np.sin(yaw)
-    body = np.asarray(
-        [
-            cosine * delta[0] + sine * delta[1],
-            -sine * delta[0] + cosine * delta[1],
-        ],
-        dtype=np.float64,
-    )
-    distance = float(np.linalg.norm(body))
-    if distance <= 1e-12:
-        return np.zeros(3, dtype=np.float64)
-    speed = min(
-        float(navigation["cruise_speed_mps"]),
-        float(navigation["position_gain"]) * distance,
-    )
-    direction = body / distance
-    heading_error = float(np.arctan2(body[1], body[0]))
-    return np.asarray(
-        [
-            speed * direction[0],
-            float(
-                np.clip(
-                    speed * direction[1],
-                    -float(navigation["maximum_lateral_speed_mps"]),
-                    float(navigation["maximum_lateral_speed_mps"]),
-                )
-            ),
-            float(
-                np.clip(
-                    float(navigation["heading_gain"]) * heading_error,
-                    -float(navigation["maximum_yaw_rate_rps"]),
-                    float(navigation["maximum_yaw_rate_rps"]),
-                )
-            ),
-        ],
-        dtype=np.float64,
-    )
-
-
-def _slew_limit(
-    proposed: np.ndarray,
-    previous: np.ndarray,
-    navigation: dict[str, Any],
-    control_dt: float,
-) -> np.ndarray:
-    output = proposed.copy()
-    delta = output[:2] - previous[:2]
-    limit = float(navigation["maximum_linear_accel_mps2"]) * control_dt
-    norm = float(np.linalg.norm(delta))
-    if norm > limit:
-        output[:2] = previous[:2] + delta * (limit / norm)
-    angular_limit = float(navigation["maximum_angular_accel_rps2"]) * control_dt
-    output[2] = previous[2] + float(np.clip(output[2] - previous[2], -angular_limit, angular_limit))
-    return output
-
-
-def _near_obstacle(
-    position: np.ndarray,
-    obstacles: list[dict[str, Any]],
-    footprint_radius: float,
-) -> bool:
-    for obstacle in obstacles:
-        center = np.asarray(obstacle["center"], dtype=np.float64)
-        size = np.asarray(obstacle["size"], dtype=np.float64)
-        if (
-            abs(float(position[0] - center[0])) <= size[0] / 2.0 + footprint_radius
-            and abs(float(position[1] - center[1])) <= size[1] / 2.0 + footprint_radius
-        ):
-            return True
-    return False
-
-
-def _planner_hash(payload: dict[str, Any]) -> str:
-    frozen = {
-        "navigation": payload["navigation"],
-        "waypoints": payload["waypoints"],
-        "obstacles": payload["obstacles"],
-    }
-    encoded = json.dumps(frozen, sort_keys=True, separators=(",", ":")).encode()
-    return hashlib.sha256(encoded).hexdigest()
-
-
 def _run_navigation(
     env: Any,
     actor: torch.nn.Module,
@@ -704,7 +615,7 @@ def _run_navigation(
                         height_guard_ticks[env_index] = 0
                         continue
                     target = waypoints[waypoint_index[env_index]]
-                    desired[env_index] = _planner_command(
+                    desired[env_index] = planner_command(
                         position[env_index, :2],
                         float(yaw[env_index]),
                         target,
@@ -821,7 +732,7 @@ def _run_navigation(
                             ),
                             force_active=bool(height_guard_ticks[env_index] > 0),
                         )
-                        slewed_proposed = _slew_limit(
+                        slewed_proposed = slew_limit(
                             proposed,
                             compensated[env_index],
                             navigation,
@@ -896,7 +807,7 @@ def _run_navigation(
                     state = _robot_state(env_index, step * dt, arrays)
                     safety_decision = safety_filter.monitor(state)
                     valid_flags.append(safety_decision.accepted)
-                    hit = _near_obstacle(
+                    hit = near_obstacle(
                         position[env_index, :2],
                         obstacles,
                         footprint,
@@ -1078,14 +989,14 @@ def run_p7_navigation(
         ],
         dtype=np.float64,
     )
-    planner_hash = _planner_hash(payload)
+    planner_config_hash = planner_hash(payload)
     summary = {
         "schema_version": "1.0",
         "map": payload["id"],
         "method": method,
         "num_seeds": len(config.seeds),
         "calibration_trials": config.calibration_trials,
-        "planner_config_sha256": planner_hash,
+        "planner_config_sha256": planner_config_hash,
         "success_rate": float(np.mean(success)),
         "collision_rate": float(np.mean(collision)),
         "mean_completion_time_s": float(np.mean(completion)),
