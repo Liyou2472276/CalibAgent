@@ -1,0 +1,88 @@
+{
+  "stage_id": "S2",
+  "status": "PASS",
+  "source_commit": "17c1a550959609b49ca3f35e4ce7fc226f7e8f64",
+  "inputs": [
+    "docs/p8_go2_implementation_guide_zh.md#5",
+    "docs/p8_go2_implementation_guide_zh.md#6",
+    "docs/p8_go2_real_deployment_data_handoff_zh.md"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/contracts.py",
+    "src/calibagent/hardware/go2/canonical.py",
+    "src/calibagent/hardware/go2/config.py",
+    "scripts/generate_p8_gate_a_sources.py",
+    "configs/experiments/p8_real_nav_dev_template.yaml",
+    "configs/experiments/p8_real_nav_confirmatory_template.yaml",
+    "configs/experiments/p8_real_shift_dev_template.yaml",
+    "configs/experiments/p8_real_shift_confirmatory_template.yaml",
+    "configs/hardware/go2/p8_real_safety.yaml",
+    "configs/hardware/go2/topic_map.yaml",
+    "configs/hardware/go2/reference_to_base_extrinsic.yaml",
+    "configs/hardware/go2/human_trust_registry.yaml",
+    "configs/maps/real_offset_slalom.yaml",
+    "configs/maps/real_weighted_arc.yaml",
+    "schemas/p8/common.schema.json",
+    "schemas/p8/nav_config_template.schema.json",
+    "schemas/p8/nav_config.schema.json",
+    "schemas/p8/shift_config_template.schema.json",
+    "schemas/p8/shift_config.schema.json",
+    "schemas/p8/safety_config.schema.json",
+    "schemas/p8/topic_map.schema.json",
+    "schemas/p8/reference_extrinsic.schema.json",
+    "schemas/p8/map_geometry.schema.json",
+    "tests/unit/hardware/go2/test_config.py"
+  ],
+  "commands": [
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_audit_source_delivery.stdout",
+      "stdout_sha256": "0e30e8472314ef6bc91cecad970f695dccf6e530067099bf49851a93ffcaf3dd"
+    },
+    {
+      "argv": ["ruff", "check", "."],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_ruff.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "argv": ["mypy", "src/calibagent", "scripts/build_readme_figures.py", "scripts/build_isaac_response_card.py", "scripts/generate_p8_gate_a_sources.py"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_mypy.stdout",
+      "stdout_sha256": "2ee1bfc13507fda246a3220aaeaa3f3dd56dcc26a996aa35567c2871279b5ecd"
+    },
+    {
+      "argv": ["pytest", "-q", "tests/unit/hardware/go2/test_config.py"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s2_pytest.stdout",
+      "stdout_sha256": "210c233574e778dd1aab6d7935951bcea0ebb219fb0bc99ad07a6e77ba7b8fad"
+    },
+    {
+      "argv": ["pytest", "-p", "pytest_cov", "--cov=calibagent", "--cov-branch", "--cov-fail-under=85"],
+      "exit_code": 0,
+      "stdout_path": null,
+      "stdout_sha256": "3a0111918ce3ae33651bc9799f7abcad00918047980767e639c4bea53bdf82be"
+    },
+    {
+      "argv": ["git", "status", "--porcelain=v1", "--untracked-files=all"],
+      "exit_code": 0,
+      "stdout_path": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifacts": {
+    "contracts_sha256": "6f29df033e21be4ad6274e423a1fc7a6cd2ab1408a701db64fa51f8b326f311f",
+    "config_loader_sha256": "8c12ce31a5ce0f55ade38df0ac57f5bf61d87dd54398017594d8aa438abdff33",
+    "source_generator_sha256": "e21a10d48149a260a7274450460520c0409607da2e7612e8f77631cd2235b308",
+    "tracked_templates_valid": 4,
+    "strict_s2_schemas": 12,
+    "s2_tests_passed": 67,
+    "full_suite_passed": 337,
+    "full_suite_skipped": 1,
+    "full_suite_coverage_percent": 86.08,
+    "gate_started_utc": "2026-08-04T14:25:30Z",
+    "gate_ended_utc": "2026-08-04T14:26:29Z"
+  },
+  "blockers": []
+}

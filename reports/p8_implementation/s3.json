@@ -1,0 +1,76 @@
+{
+  "stage_id": "S3",
+  "status": "PASS",
+  "source_commit": "17c1a550959609b49ca3f35e4ce7fc226f7e8f64",
+  "inputs": [
+    "docs/p8_go2_implementation_guide_zh.md#5.4",
+    "docs/p8_go2_implementation_guide_zh.md#9",
+    "configs/hardware/go2/reference_to_base_extrinsic.yaml"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/clock.py",
+    "src/calibagent/hardware/go2/frames.py",
+    "src/calibagent/hardware/go2/reference.py",
+    "src/calibagent/hardware/go2/state_reader.py",
+    "src/calibagent/hardware/go2/fake.py",
+    "tests/unit/hardware/go2/test_canonical.py",
+    "tests/unit/hardware/go2/test_clock.py",
+    "tests/unit/hardware/go2/test_fake.py",
+    "tests/unit/hardware/go2/test_frames.py",
+    "tests/unit/hardware/go2/test_reference.py",
+    "tests/unit/hardware/go2/test_state_reader.py"
+  ],
+  "commands": [
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_audit_source_delivery.stdout",
+      "stdout_sha256": "0e30e8472314ef6bc91cecad970f695dccf6e530067099bf49851a93ffcaf3dd"
+    },
+    {
+      "argv": ["ruff", "check", "."],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_ruff.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "argv": ["mypy", "src/calibagent", "scripts/build_readme_figures.py", "scripts/build_isaac_response_card.py", "scripts/generate_p8_gate_a_sources.py"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s23_mypy.stdout",
+      "stdout_sha256": "2ee1bfc13507fda246a3220aaeaa3f3dd56dcc26a996aa35567c2871279b5ecd"
+    },
+    {
+      "argv": ["pytest", "-q", "tests/unit/hardware/go2/test_canonical.py", "tests/unit/hardware/go2/test_clock.py", "tests/unit/hardware/go2/test_fake.py", "tests/unit/hardware/go2/test_frames.py", "tests/unit/hardware/go2/test_reference.py", "tests/unit/hardware/go2/test_state_reader.py"],
+      "exit_code": 0,
+      "stdout_path": "reports/p8_implementation/s3_pytest.stdout",
+      "stdout_sha256": "8965095cbfc6d96f884a9fc8c466b839c6eaa8f7b34ec5764419a2f5523ae7ce"
+    },
+    {
+      "argv": ["pytest", "-p", "pytest_cov", "--cov=calibagent", "--cov-branch", "--cov-fail-under=85"],
+      "exit_code": 0,
+      "stdout_path": null,
+      "stdout_sha256": "3a0111918ce3ae33651bc9799f7abcad00918047980767e639c4bea53bdf82be"
+    },
+    {
+      "argv": ["git", "status", "--porcelain=v1", "--untracked-files=all"],
+      "exit_code": 0,
+      "stdout_path": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifacts": {
+    "clock_sha256": "96d3c7628dd7c24d4138f9b8d9771c1f642492b1ca8bf553a11c1c42807afdbe",
+    "frames_sha256": "a0e85815ccff85235196f4bca25f3e4dbdce5d69fab4bfa88c42a390febd1724",
+    "reference_sha256": "50ca1161d3d396a5c02391cdc3227c92c1c7f3c4a3b7c92ee3c076098a4f3def",
+    "state_reader_sha256": "75272c0c6fd8dc259a9276adb6926c9bf755fcf4c512ac3ab77dfb224ed285a3",
+    "fake_sha256": "a4f76b2125a3ecfe6eb2fecbafa00f5edaf033edb9b5e464ba66be4a4b84b2ec",
+    "s3_tests_passed": 71,
+    "same_cut_stale_skew_frame_and_causal_cases": "PASS",
+    "full_suite_passed": 337,
+    "full_suite_skipped": 1,
+    "full_suite_coverage_percent": 86.08,
+    "gate_started_utc": "2026-08-04T14:25:30Z",
+    "gate_ended_utc": "2026-08-04T14:26:29Z"
+  },
+  "blockers": []
+}
