@@ -1,0 +1,104 @@
+{
+  "stage_id": "S8",
+  "status": "PASS",
+  "source_commit": "b0b1d3ae1c9b3390a98e612028719eb32cfc50b4",
+  "inputs": [
+    "src/calibagent/core/shift/detector.py",
+    "src/calibagent/hardware/go2/methods.py",
+    "src/calibagent/hardware/go2/schedule.py",
+    "src/calibagent/interfaces/types.py",
+    "docs/p8_go2_implementation_guide_zh.md"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/shift_runner.py",
+    "src/calibagent/hardware/go2/shift_actuators.py",
+    "tests/unit/hardware/go2/test_shift_runner.py",
+    "tests/unit/hardware/go2/test_shift_actuators.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/unit/hardware/go2/test_shift_runner.py",
+        "tests/unit/hardware/go2/test_shift_actuators.py",
+        "tests/unit/hardware/go2/test_schedule.py",
+        "tests/unit/test_domain_shift.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "45 passed"
+    },
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "-p",
+        "pytest_cov",
+        "--cov=calibagent.hardware.go2.shift_runner",
+        "--cov=calibagent.hardware.go2.shift_actuators",
+        "--cov=calibagent.core.shift.detector",
+        "--cov-branch",
+        "--cov-report=term-missing",
+        "tests/unit/hardware/go2/test_shift_runner.py",
+        "tests/unit/hardware/go2/test_shift_actuators.py",
+        "tests/unit/test_domain_shift.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "31 passed; selected S8 line+branch coverage 88.28%"
+    },
+    {
+      "argv": [".venv/bin/pytest", "-q"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "738 passed, 1 pre-existing optional-evidence skip"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 89 source files"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/calibagent/hardware/go2/shift_runner.py",
+      "sha256": "b667190fd145efab122b66670d936475abcddd9191400ddc1dcd05635edc69f7"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/shift_actuators.py",
+      "sha256": "474b114f1c43410fba8e1df19e4c96849d302f665c66454d15815e63acb25abd"
+    },
+    {
+      "path": "src/calibagent/core/shift/detector.py",
+      "sha256": "b51d96e97e43de32c90fdbd8b027a36058920f300cebd7489dfd5a400041596b"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/schedule.py",
+      "sha256": "ce0bc481dd96d10ae0eb5eb3a3457200098c84ef23119bdc1ae5b41a741c9531"
+    }
+  ],
+  "cardinality": {
+    "confirm_shifts": 4,
+    "blocks_per_shift": 20,
+    "methods": 3,
+    "sequences": 240,
+    "primary_motion_trials": 10800,
+    "initial_planned_restore_sentinel_units": 480,
+    "planned_motion_units": 11280
+  },
+  "protocol_notes": [
+    "The pre-existing registry grouped all recovery IDs before all validation IDs. S8 corrected only registry order to recovery_k then validation_k; stable IDs and all registered counts are unchanged.",
+    "R2-R4 remain manual evidence-bound actuators; software cannot claim that weighing, installation, or surface verification happened automatically."
+  ],
+  "blockers": []
+}

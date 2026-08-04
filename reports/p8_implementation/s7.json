@@ -1,0 +1,93 @@
+{
+  "stage_id": "S7",
+  "status": "PASS",
+  "source_commit": "928fa49826e39708b230e21a923f24057bf0db45",
+  "inputs": [
+    "sim/isaaclab/calibagent_sim/p7_runner.py",
+    "src/calibagent/core/navigation/waypoint.py",
+    "src/calibagent/backends/go2_ros.py",
+    "src/calibagent/hardware/go2/schedule.py",
+    "docs/p8_go2_implementation_guide_zh.md"
+  ],
+  "created_files": [
+    "src/calibagent/core/navigation/controller_state.py",
+    "src/calibagent/hardware/go2/nav_runner.py",
+    "tests/fixtures/p7_navigation_controller_golden_v1.json",
+    "tests/fixtures/p7_navigation_controller_fixture_manifest_v1.json",
+    "tests/unit/hardware/go2/test_navigation_controller_state.py",
+    "tests/unit/hardware/go2/test_nav_runner.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/unit/hardware/go2/test_navigation_controller_state.py",
+        "tests/unit/hardware/go2/test_nav_runner.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "23 passed"
+    },
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "-p",
+        "pytest_cov",
+        "--cov=calibagent.core.navigation.controller_state",
+        "--cov=calibagent.hardware.go2.nav_runner",
+        "--cov-branch",
+        "--cov-report=term-missing",
+        "tests/unit/hardware/go2/test_navigation_controller_state.py",
+        "tests/unit/hardware/go2/test_nav_runner.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "23 passed; selected S7 line+branch coverage 87.29%"
+    },
+    {
+      "argv": [".venv/bin/pytest", "-q"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "738 passed, 1 pre-existing optional-evidence skip after S7/S8 integration"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 89 source files"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/calibagent/core/navigation/controller_state.py",
+      "sha256": "024c91fbcd5b9f89b548bac31722888e937322b3b673d8f8209836eace34b4bd"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/nav_runner.py",
+      "sha256": "a2278ef255cca4f0b341caf8378d2867a3f917c653fe1d80abbf8bf9a7439392"
+    },
+    {
+      "path": "tests/fixtures/p7_navigation_controller_golden_v1.json",
+      "sha256": "6d60c80d58ce9fadde84bf157b91d05b6545645a31fa7d88df1693ad5835b5f3"
+    }
+  ],
+  "cardinality": {
+    "confirm_blocks": 30,
+    "methods": 8,
+    "maps": 2,
+    "calibration_trials": 3060,
+    "validation_trials": 1920,
+    "navigation_episodes": 480
+  },
+  "blockers": []
+}
