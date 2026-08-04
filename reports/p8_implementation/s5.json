@@ -1,0 +1,90 @@
+{
+  "stage_id": "S5",
+  "status": "PASS",
+  "source_commit": "4cef6648990b16a50a0b834f740fa5c7c557af2f",
+  "inputs": [
+    "src/calibagent/hardware/go2/contracts.py",
+    "src/calibagent/hardware/go2/clock.py",
+    "src/calibagent/hardware/go2/command_path.py",
+    "src/calibagent/hardware/go2/fake.py",
+    "docs/p8_go2_implementation_guide_zh.md"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/trial_executor.py",
+    "tests/unit/hardware/go2/test_backend.py",
+    "tests/unit/hardware/go2/test_command_session.py",
+    "tests/unit/hardware/go2/test_trial_executor.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/unit/hardware/go2/test_trial_executor.py",
+        "tests/unit/hardware/go2/test_backend.py",
+        "tests/unit/hardware/go2/test_command_session.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "141 passed"
+    },
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-p",
+        "pytest_cov",
+        "--cov=calibagent",
+        "--cov-branch",
+        "--cov-report=term-missing"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "656 passed, 1 pre-existing optional-evidence skip; total coverage 85.62%"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 82 source files"
+    },
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "result": "tracked source gate: PASS"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "calibagent.cli.audit_readiness",
+        "--workspace",
+        "."
+      ],
+      "exit_code": 0,
+      "result": "GO"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/calibagent/backends/go2_ros.py",
+      "sha256": "ffce283ef0410ad03a35bb66338743e15efadfe47dbbd84cb69f4eaf2f8cea97"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/trial_executor.py",
+      "sha256": "b86e89ecf1c2e6c3cc93d5eaf7caa505dced6c9af0bdbac5e2fb8c138af12a5d"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/fake.py",
+      "sha256": "0a0b3a7da2b736b49e5578356c6ac7c4c17a8626453fe88edcb5eed18fdc115c"
+    }
+  ],
+  "blockers": []
+}
