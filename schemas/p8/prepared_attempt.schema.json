@@ -1,0 +1,15 @@
+{
+  "$id": "p8.prepared-attempt.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Closed top-level P8 artifact contract; semantic validation is enforced by the typed producer/consumer.",
+  "properties": {
+    "schema_version": {
+      "const": "p8.prepared-attempt.v1"
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "type": "object"
+}

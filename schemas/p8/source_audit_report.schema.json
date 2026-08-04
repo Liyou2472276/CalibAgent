@@ -1,0 +1,49 @@
+{
+  "$id": "p8.source-audit-report.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.source-audit-report.v1"
+    },
+    "repository_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "dev_schedule_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "confirm_schedule_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "audited_paths": {
+      "type": "array"
+    },
+    "violations": {
+      "type": "array"
+    },
+    "status": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository_commit",
+    "dev_schedule_manifest_sha256",
+    "confirm_schedule_manifest_sha256",
+    "audited_paths",
+    "violations",
+    "status",
+    "report_sha256"
+  ],
+  "type": "object"
+}

@@ -10,3 +10,8 @@ outputs/
 /data/
 build/
 dist/
+/ros2/install/
+/ros2/log/
+/reports/p8_gate_evidence/
+/reports/p8_gate_approvals/
+/reports/p8_gates/

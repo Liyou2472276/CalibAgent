@@ -17,6 +17,7 @@ dependencies = [
   "pyarrow>=14,<22",
   "PyYAML>=6,<7",
   "matplotlib>=3.6,<4",
+  "cryptography>=42,<47",
 ]
 
 [project.urls]
@@ -50,6 +51,20 @@ calibagent-p4-benchmark = "calibagent.cli.run_p4_benchmark:main"
 calibagent-p5-benchmark = "calibagent.cli.run_p5_isaaclab:main"
 calibagent-p6-benchmark = "calibagent.cli.run_p6_isaaclab:main"
 calibagent-p7-benchmark = "calibagent.cli.run_p7_isaaclab:main"
+calibagent-p8-config-validate = "calibagent.cli.p8_config_validate:main"
+calibagent-p8-schedule = "calibagent.cli.p8_generate_schedules:main"
+calibagent-p8-preflight = "calibagent.cli.p8_preflight:main"
+calibagent-p8-run-nav = "calibagent.cli.run_p8_nav:main"
+calibagent-p8-run-shift = "calibagent.cli.run_p8_shift:main"
+calibagent-p8-retry-unit = "calibagent.cli.p8_retry_unit:main"
+calibagent-p8-review-safety = "calibagent.cli.p8_review_safety:main"
+calibagent-p8-reset-abort = "calibagent.cli.p8_reset_abort:main"
+calibagent-p8-sign-approval = "calibagent.cli.p8_sign_approval:main"
+calibagent-p8-replay = "calibagent.cli.p8_replay:main"
+calibagent-p8-export = "calibagent.cli.export_p8_delivery:main"
+calibagent-p8-validate-delivery = "calibagent.cli.validate_p8_delivery:main"
+calibagent-p8-analyze = "calibagent.cli.analyze_p8_confirmatory:main"
+calibagent-p8-freeze-release = "calibagent.cli.freeze_p8_release:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -94,7 +109,12 @@ source = ["calibagent"]
 branch = true
 omit = [
   "src/calibagent/backends/isaaclab.py",
-  "src/calibagent/cli/run_*.py",
+  "src/calibagent/cli/run_benchmark.py",
+  "src/calibagent/cli/run_calibration.py",
+  "src/calibagent/cli/run_p4_benchmark.py",
+  "src/calibagent/cli/run_p5_isaaclab.py",
+  "src/calibagent/cli/run_p6_isaaclab.py",
+  "src/calibagent/cli/run_p7_isaaclab.py",
 ]
 
 [tool.coverage.report]

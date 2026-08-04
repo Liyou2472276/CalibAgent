@@ -1,0 +1,45 @@
+{
+  "$id": "p8.cli-help-audit-report.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.cli-help-audit-report.v1"
+    },
+    "repository_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "expected_wrapper_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observed_wrapper_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "entries": {
+      "type": "array"
+    },
+    "status": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository_commit",
+    "expected_wrapper_count",
+    "observed_wrapper_count",
+    "entries",
+    "status",
+    "report_sha256"
+  ],
+  "type": "object"
+}

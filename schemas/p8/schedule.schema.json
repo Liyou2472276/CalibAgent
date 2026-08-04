@@ -1,0 +1,97 @@
+{
+  "$id": "p8.schedule-row.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dataset_role": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "robot_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "date_slot": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "method_position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "map_order": {
+      "type": "array"
+    },
+    "planned_unit_ids": {
+      "type": "array"
+    },
+    "conditional_sentinel_unit_ids": {
+      "type": "array"
+    },
+    "conditional_context_return_unit_ids": {
+      "type": "array"
+    },
+    "planned_changeover_unit_ids": {
+      "type": "array"
+    },
+    "conditional_changeover_recovery_unit_ids": {
+      "type": "array"
+    },
+    "schedule_seed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "dataset_role",
+    "run_id",
+    "block_id",
+    "shift_id",
+    "robot_id",
+    "date_slot",
+    "method_position",
+    "method_id",
+    "map_order",
+    "planned_unit_ids",
+    "conditional_sentinel_unit_ids",
+    "conditional_context_return_unit_ids",
+    "planned_changeover_unit_ids",
+    "conditional_changeover_recovery_unit_ids",
+    "schedule_seed"
+  ],
+  "type": "object"
+}

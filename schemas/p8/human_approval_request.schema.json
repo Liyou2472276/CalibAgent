@@ -1,0 +1,108 @@
+{
+  "$id": "p8.human-approval-request.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.human-approval-request.v1"
+    },
+    "request_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "approval_purpose": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "subject_kind": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "subject_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "subject_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "robot_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "required_roles": {
+      "type": "array"
+    },
+    "minimum_distinct_people": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "minimum_distinct_keys": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "issued_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "expires_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "trust_registry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "approval_purpose",
+    "subject_kind",
+    "subject_id",
+    "subject_sha256",
+    "robot_id",
+    "run_id",
+    "dataset_role",
+    "required_roles",
+    "minimum_distinct_people",
+    "minimum_distinct_keys",
+    "issued_utc",
+    "expires_utc",
+    "trust_registry_sha256",
+    "request_sha256"
+  ],
+  "type": "object"
+}

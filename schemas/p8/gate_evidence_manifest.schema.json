@@ -1,0 +1,57 @@
+{
+  "$id": "p8.gate-evidence-manifest.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.gate-evidence-manifest.v1"
+    },
+    "gate_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "integration_stage_manifest_sha256": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "files": {
+      "type": "array"
+    },
+    "total_file_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence_tree_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "gate_id",
+    "source_commit",
+    "integration_stage_manifest_sha256",
+    "files",
+    "total_file_count",
+    "total_bytes",
+    "evidence_tree_sha256",
+    "manifest_sha256"
+  ],
+  "type": "object"
+}

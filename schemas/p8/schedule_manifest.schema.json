@@ -1,0 +1,56 @@
+{
+  "$id": "p8.schedule-manifest.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.schedule-manifest.v1"
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "protocol_version": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "nav_config_template_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "shift_config_template_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "generator_source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "entries": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_role",
+    "run_id",
+    "protocol_version",
+    "nav_config_template_sha256",
+    "shift_config_template_sha256",
+    "generator_source_sha256",
+    "entries"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,129 @@
+{
+  "$id": "p8.gate.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "gate_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "robot_id": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "worktree_clean": {
+      "type": "boolean"
+    },
+    "remote_synced": {
+      "type": "boolean"
+    },
+    "remote_ref": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "remote_commit": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "candidate_release_sha256": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "started_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "ended_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "commands": {
+      "type": "array"
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "gate_metrics": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "serious_safety_events": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blockers": {
+      "type": "array"
+    },
+    "report_preimage_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    },
+    "signatures": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "gate_id",
+    "status",
+    "robot_id",
+    "run_id",
+    "dataset_role",
+    "source_commit",
+    "worktree_clean",
+    "remote_synced",
+    "remote_ref",
+    "remote_commit",
+    "candidate_release_sha256",
+    "started_utc",
+    "ended_utc",
+    "commands",
+    "artifacts",
+    "gate_metrics",
+    "serious_safety_events",
+    "blockers",
+    "report_preimage_sha256",
+    "signatures"
+  ],
+  "type": "object"
+}

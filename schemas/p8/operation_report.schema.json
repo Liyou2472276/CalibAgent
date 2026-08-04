@@ -1,0 +1,152 @@
+{
+  "$id": "p8.operation-report.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "p8.operation-report.v1"
+    },
+    "operation": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "mode": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "request_uuid": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "previous_attempt_uid": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "armed": {
+      "type": "boolean"
+    },
+    "input_refs": {
+      "type": "array"
+    },
+    "read_paths": {
+      "type": "array"
+    },
+    "written_paths": {
+      "type": "array"
+    },
+    "state_before": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "state_after": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "artifact_refs": {
+      "type": "array"
+    },
+    "started_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "finished_utc": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "exit_code": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reason_codes": {
+      "type": "array"
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation",
+    "mode",
+    "dataset_role",
+    "run_id",
+    "block_id",
+    "shift_id",
+    "scientific_unit_id",
+    "request_uuid",
+    "previous_attempt_uid",
+    "dry_run",
+    "armed",
+    "input_refs",
+    "read_paths",
+    "written_paths",
+    "state_before",
+    "state_after",
+    "artifact_refs",
+    "started_utc",
+    "finished_utc",
+    "exit_code",
+    "reason_codes",
+    "report_sha256"
+  ],
+  "type": "object"
+}
