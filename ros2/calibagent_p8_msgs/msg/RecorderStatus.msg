@@ -1,0 +1,11 @@
+builtin_interfaces/Time source_stamp
+uint64 receive_monotonic_ns
+string boot_id
+string run_id
+string bag_segment_id
+bool ready
+bool bag_active
+bool output_write_once
+bool storage_ready
+uint64 free_bytes
+string[] reason_codes

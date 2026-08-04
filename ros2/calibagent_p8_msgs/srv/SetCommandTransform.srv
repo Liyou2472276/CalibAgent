@@ -1,0 +1,21 @@
+string changeover_uid
+string canonical_actuation_identity_json
+string changeover_attempt_identity_sha256
+string actuation_phase_identity_sha256
+string changeover_kind
+string action
+string pre_evidence_bundle_sha256
+string operator_gate_receipt_sha256
+string context_from
+string context_to
+string transform_id
+float64[9] row_major_matrix
+string config_sha256
+string schedule_sha256
+bool enable
+---
+bool accepted
+string reason
+uint64 effective_monotonic_ns
+string readback_sha256
+string activation_record_sha256

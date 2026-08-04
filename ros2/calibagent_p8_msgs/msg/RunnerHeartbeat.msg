@@ -1,0 +1,11 @@
+builtin_interfaces/Time source_stamp
+uint64 monotonic_ns
+string boot_id
+uint64 heartbeat_sequence
+string run_id
+string attempt_uid
+string lease_id
+bool command_sequence_available
+uint64 command_sequence
+bool lease_deadline_available
+uint64 lease_deadline_ns

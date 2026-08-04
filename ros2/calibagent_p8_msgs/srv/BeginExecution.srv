@@ -1,0 +1,7 @@
+string run_id
+string attempt_uid
+string lease_id
+---
+bool accepted
+string state
+string[] reason_codes

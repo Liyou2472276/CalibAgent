@@ -1,0 +1,3 @@
+---
+uint64 receipt_sequence
+string receipt_sha256

@@ -1,0 +1,4 @@
+---
+calibagent_p8_msgs/WatchdogStatus status
+bool can_arm
+string[] reason_codes

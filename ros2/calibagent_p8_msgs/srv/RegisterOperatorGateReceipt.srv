@@ -1,0 +1,6 @@
+string canonical_receipt_json
+string receipt_sha256
+---
+bool accepted
+string persisted_receipt_sha256
+string[] reason_codes

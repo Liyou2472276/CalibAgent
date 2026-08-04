@@ -1,0 +1,19 @@
+string robot_id
+string operator_id
+string safety_operator_id
+string reason
+bool robot_stationary_confirmed
+string latch_reason
+string watchdog_state_before_reset
+string watchdog_boot_id
+uint64 watchdog_state_sequence
+string watchdog_state_sha256
+uint64 issued_monotonic_ns
+uint64 expires_monotonic_ns
+string reset_request_sha256
+string operator_gate_receipt_sha256
+string reset_authorization_sha256
+---
+bool accepted
+string state
+string message

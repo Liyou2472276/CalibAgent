@@ -1,0 +1,15 @@
+builtin_interfaces/Time source_stamp
+string boot_id
+string hil_case_nonce_hex
+string action
+string reason
+uint64 decision_monotonic_ns
+uint64 zero_publish_monotonic_ns
+bool bridge_ack_available
+uint64 bridge_ack_monotonic_ns
+bool measured_stop_available
+uint64 measured_stop_monotonic_ns
+bool zero_confirmed
+bool robot_stationary
+string watchdog_state
+string[] reason_codes

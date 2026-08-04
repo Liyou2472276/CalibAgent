@@ -1,0 +1,7 @@
+string run_id
+string attempt_uid
+string reason_code
+---
+bool accepted
+calibagent_p8_msgs/ZeroReceipt receipt
+string[] reason_codes
