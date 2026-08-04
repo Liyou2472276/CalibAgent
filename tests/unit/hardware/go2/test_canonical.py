@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 
 import pytest
 
@@ -65,3 +66,13 @@ def test_detached_semantic_hash_excludes_only_named_fields() -> None:
         second, exclude_fields=frozenset({"record_sha256"})
     )
     assert semantic_sha256(first) != semantic_sha256(second)
+
+
+def test_jcs_covers_enum_small_exponent_and_invalid_detached_target() -> None:
+    class Value(Enum):
+        ITEM = "item"
+
+    assert canonical_json(Value.ITEM) == b'"item"'
+    assert canonical_json(1e-5) == b"0.00001"
+    with pytest.raises(CanonicalizationError, match="requires an object"):
+        semantic_sha256([1], exclude_fields=frozenset({"value"}))

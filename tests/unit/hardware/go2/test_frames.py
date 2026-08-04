@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -89,3 +90,48 @@ def test_transform_preserves_all_three_clocks(
 )
 def test_yaw_wrapping(yaw: float, wrapped: float) -> None:
     assert wrap_yaw(yaw) == pytest.approx(wrapped)
+
+
+def test_frame_primitives_reject_each_invalid_shape_and_value(
+    reference_factory,
+    extrinsic: ReferenceExtrinsic,
+) -> None:
+    with pytest.raises(ValueError, match="yaw must be finite"):
+        wrap_yaw(float("inf"))
+    with pytest.raises(ValueError, match="four finite"):
+        quaternion_matrix_xyzw((0.0, 0.0, 1.0))  # type: ignore[arg-type]
+    for parent, child in (("", "base"), ("reference", ""), ("same", "same")):
+        with pytest.raises(ValueError, match="frame"):
+            ReferenceExtrinsic(parent, child, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 1.0))
+    for translation in ((0.0, 0.0), (0.0, float("nan"), 0.0)):
+        with pytest.raises(ValueError, match="translation"):
+            ReferenceExtrinsic(
+                "reference",
+                "base",
+                translation,  # type: ignore[arg-type]
+                (0.0, 0.0, 0.0, 1.0),
+            )
+    with pytest.raises(ValueError, match="reference pose"):
+        compose_reference_to_base((0.0, float("nan"), 0.0), extrinsic)
+    sample = reference_factory(1)
+    short_covariance = replace(sample, covariance_se2=(1.0,) * 8)
+    with pytest.raises(ValueError, match="row-major"):
+        transform_reference_sample(short_covariance, extrinsic, world_frame="world")
+    nonfinite_covariance = replace(
+        sample,
+        covariance_se2=(1.0, 0.0, 0.0, 0.0, float("nan"), 0.0, 0.0, 0.0, 1.0),
+    )
+    with pytest.raises(ValueError, match="covariance must be finite"):
+        transform_reference_sample(nonfinite_covariance, extrinsic, world_frame="world")
+
+
+def test_quaternion_validation_rejects_computed_matrix_faults(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(np, "allclose", lambda *args, **kwargs: False)
+    with pytest.raises(ValueError, match="orthonormal"):
+        quaternion_matrix_xyzw((0.0, 0.0, 0.0, 1.0))
+    monkeypatch.setattr(np, "allclose", lambda *args, **kwargs: True)
+    monkeypatch.setattr(math, "isclose", lambda *args, **kwargs: False)
+    with pytest.raises(ValueError, match="determinant"):
+        quaternion_matrix_xyzw((0.0, 0.0, 0.0, 1.0))

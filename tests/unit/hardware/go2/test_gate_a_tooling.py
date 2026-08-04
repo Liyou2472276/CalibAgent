@@ -35,6 +35,7 @@ from calibagent.cli import (
     validate_p8_delivery,
 )
 from calibagent.eval.p8_real import summarize_gate
+from calibagent.hardware.go2 import config as go2_config
 from calibagent.hardware.go2 import release
 from calibagent.hardware.go2.canonical import canonical_json, semantic_sha256
 from calibagent.hardware.go2.operator_gate import (
@@ -236,22 +237,35 @@ def test_ed25519_gate_approval_round_trip_and_tamper_rejection(tmp_path: Path) -
         issued=datetime(2026, 8, 4, 0, 1, tzinfo=timezone.utc), nonce_hex="1" * 32,
     )
     verify_approval(approval, request, registry)
+    pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    pem_approval = sign_request(
+        request,
+        registry,
+        person_id="lead",
+        role="software_lead",
+        private_key_bytes=pem,
+        issued=datetime(2026, 8, 4, 0, 2, tzinfo=timezone.utc),
+        nonce_hex="2" * 32,
+    )
+    verify_approval(pem_approval, request, registry)
     approval["run_id"] = "tampered"
     with pytest.raises(ApprovalError):
         verify_approval(approval, request, registry)
 
 
 def test_approval_contract_rejects_malformed_and_stale_inputs(tmp_path: Path) -> None:
-    key = Ed25519PrivateKey.generate()
+    secret = b" " + (b"\x00" * 30) + b"\n"
+    key = Ed25519PrivateKey.from_private_bytes(secret)
     other_key = Ed25519PrivateKey.generate()
     registry = tmp_path / "registry.yaml"
     _registry(registry, key)
     report = _unsigned_report()
     request = prepare_gate_request(
         report, registry, issued=datetime(2026, 8, 4, tzinfo=timezone.utc)
-    )
-    secret = key.private_bytes(
-        serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption()
     )
     approval = sign_request(
         request, registry, person_id="lead", role="software_lead", private_key_bytes=secret,
@@ -380,6 +394,74 @@ def test_recorder_reset_and_blind_review_guards(tmp_path: Path) -> None:
                 "robot", "run", "DEV", "technical-ack", "boot", values[1], values[0],
                 "TIMEOUT", values[3], values[4], values[2], "c" * 64,
             )
+
+
+def test_config_primitive_and_path_guards_cover_each_rejection_class(tmp_path: Path) -> None:
+    invalid_calls = (
+        lambda: go2_config._utc("2026-08-04", "utc"),
+        lambda: go2_config._utc("2026-99-99T00:00:00Z", "utc"),
+        lambda: go2_config._mapping([], "mapping"),
+        lambda: go2_config._mapping({1: "bad"}, "mapping"),
+        lambda: go2_config._sequence({}, "sequence"),
+        lambda: go2_config._string(1, "string"),
+        lambda: go2_config._string("", "string"),
+        lambda: go2_config._finite(True, "finite"),
+        lambda: go2_config._finite(float("nan"), "finite"),
+        lambda: go2_config._finite(-0.0, "finite"),
+        lambda: go2_config._finite(0, "finite", positive=True),
+        lambda: go2_config._finite(-1, "finite", nonnegative=True),
+        lambda: go2_config._csv_finite("bad", "csv"),
+        lambda: go2_config._positive_integer(True, "integer"),
+        lambda: go2_config._positive_integer("1", "integer"),
+        lambda: go2_config._positive_integer(0, "integer"),
+        lambda: go2_config._fixed_vector([1], 2, "vector"),
+        lambda: go2_config._validate_finite_tree({"nested": [float("inf")]}),
+        lambda: go2_config._validate_hash_fields([{"value_sha256": "bad"}]),
+        lambda: go2_config.validated_relative_path(""),
+        lambda: go2_config.validated_relative_path("/absolute"),
+        lambda: go2_config.validated_relative_path("a\\b"),
+        lambda: go2_config.validated_relative_path("a/../b"),
+    )
+    for call in invalid_calls:
+        with pytest.raises(go2_config.ConfigError):
+            call()
+    assert go2_config._string("", "string", allow_empty=True) == ""
+    assert go2_config._find_placeholder([{"nested": "UNSET"}]) == "$[0].nested"
+    alias = tmp_path / "alias.yaml"
+    target = tmp_path / "target.yaml"
+    target.write_text("value: 1\n")
+    alias.symlink_to(target)
+    with pytest.raises(go2_config.ConfigError):
+        go2_config.load_yaml_mapping(alias)
+    anchors = tmp_path / "anchors.yaml"
+    anchors.write_text("a: &x 1\nb: *x\n")
+    with pytest.raises(go2_config.ConfigError):
+        go2_config.load_yaml_mapping(anchors)
+    release_root = tmp_path / "release"
+    release_root.mkdir()
+    with pytest.raises(go2_config.ConfigError):
+        go2_config.ValidatedReleaseRoot(target, {})
+    with pytest.raises(go2_config.ConfigError):
+        go2_config.ValidatedReleaseRoot(release_root, {"a": "bad"})
+    resolver = go2_config.ValidatedReleaseRoot(release_root, {"a.txt": "a" * 64})
+    with pytest.raises(go2_config.ConfigError):
+        resolver.resolve(go2_config.FrozenRef("missing.txt", "b" * 64))
+    with pytest.raises(go2_config.ConfigError):
+        resolver.resolve(go2_config.FrozenRef("a.txt", "a" * 64))
+    (release_root / "a.txt").write_text("content")
+    with pytest.raises(go2_config.ConfigError):
+        resolver.resolve(go2_config.FrozenRef("a.txt", "a" * 64))
+    source_root = tmp_path / "source-root"
+    source_root.mkdir()
+    source_map = go2_config.RepositorySourceMap(source_root)
+    with pytest.raises(go2_config.ConfigError):
+        source_map.resolve(go2_config.FrozenRef("commands/nav/not-allowed.csv", "a" * 64))
+    with pytest.raises(go2_config.ConfigError):
+        source_map.resolve(go2_config.FrozenRef("unknown/path", "a" * 64))
+    with pytest.raises(go2_config.ConfigError):
+        source_map.resolve(
+            go2_config.FrozenRef("protocol/p8_go2_implementation_guide_zh.md", "a" * 64)
+        )
 
 
 def test_config_validator_writes_external_typed_report(tmp_path: Path) -> None:

@@ -312,3 +312,98 @@ def test_watchdog_schema_has_exact_record_fields() -> None:
     )
     assert schema["additionalProperties"] is False
     assert set(schema["required"]) == set(schema["properties"])
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("schema_version", "wrong", "schema version"),
+        ("robot_id", "", "identity"),
+        ("state", "UNKNOWN", "unknown watchdog state"),
+        ("transform_sha256", "bad", "required heads"),
+        ("active_authorization_sha256", "bad", "optional hash"),
+        ("state_sha256", "0" * 64, "detached hash"),
+        ("previous_state_sha256", "1" * 64, "genesis"),
+        ("state_sequence", 1, "non-genesis"),
+    ],
+)
+def test_watchdog_record_verifier_rejects_each_integrity_class(
+    field: str, value: object, message: str
+) -> None:
+    record = machine().self_test(now_ns=1, persisted_utc=UTC)
+    mutated = replace(record, **{field: value})
+    if field != "state_sha256":
+        from calibagent.hardware.go2.canonical import semantic_sha256
+
+        mutated = replace(
+            mutated,
+            state_sha256=semantic_sha256(mutated, exclude_fields=frozenset({"state_sha256"})),
+        )
+    with pytest.raises(ValueError, match=message):
+        mutated.verify()
+
+
+def test_watchdog_additional_fail_closed_branches(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="robot_id"):
+        WatchdogStateMachine(
+            robot_id="",
+            boot_id="boot",
+            transform_id="identity",
+            transform_sha256="0" * 64,
+        )
+    with pytest.raises(ValueError, match="transform"):
+        WatchdogStateMachine(
+            robot_id="robot",
+            boot_id="boot",
+            transform_id="identity",
+            transform_sha256="bad",
+        )
+    bad_binding = replace(arm_binding(), authorization_sha256="bad")
+    with pytest.raises(ValueError, match="hashes"):
+        bad_binding.verify(0)
+    expired = replace(arm_binding(), lease_deadline_ns=0)
+    with pytest.raises(ValueError, match="expired"):
+        expired.verify(0)
+    once = machine()
+    once.self_test(now_ns=1, persisted_utc=UTC)
+    with pytest.raises(RuntimeError, match="only once"):
+        once.self_test(now_ns=2, persisted_utc=UTC)
+    prior = machine().self_test(now_ns=1, persisted_utc=UTC)
+    wrong_robot = replace(prior, robot_id="other", state_sha256="0" * 64)
+    from calibagent.hardware.go2.canonical import semantic_sha256
+
+    wrong_robot = replace(
+        wrong_robot,
+        state_sha256=semantic_sha256(wrong_robot, exclude_fields=frozenset({"state_sha256"})),
+    )
+    assert machine(boot_id="new").self_test(
+        now_ns=2, persisted_utc=UTC, prior=wrong_robot
+    ).state == "PERSISTENCE_CORRUPT"
+    armed = ready_machine()
+    armed.arm(arm_binding(), now_ns=4, persisted_utc=UTC)
+    with pytest.raises(RuntimeError, match="differs"):
+        armed.begin_execution("wrong", "lease-1", now_ns=5, persisted_utc=UTC)
+    running = executing_machine()
+    with pytest.raises(ValueError, match="safety vocabulary"):
+        running.abort("UNKNOWN", serious=False, kind="safety", now_ns=6, persisted_utc=UTC)
+    with pytest.raises(ValueError, match="technical abort"):
+        running.abort("REFERENCE_STALE", serious=True, kind="technical", now_ns=6, persisted_utc=UTC)
+    fresh = machine()
+    with pytest.raises(RuntimeError, match="ordinary abort"):
+        fresh.abort("REFERENCE_STALE", serious=False, kind="technical", now_ns=1, persisted_utc=UTC)
+    reset_target = executing_machine()
+    _, latch = reset_target.abort(
+        "REFERENCE_STALE", serious=False, kind="technical", now_ns=6, persisted_utc=UTC
+    )
+    with pytest.raises(ValueError, match="malformed"):
+        reset_target.reset_abort(
+            authorization_sha256="bad",
+            target_state_sha256=latch.state_sha256,
+            robot_stationary=True,
+            safety_reset=False,
+            now_ns=7,
+            persisted_utc=UTC,
+        )
+    for robot_id in ("", "a/b", "."):
+        with pytest.raises(ValueError, match="safe path"):
+            WatchdogStateStore(tmp_path, robot_id)

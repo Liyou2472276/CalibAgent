@@ -116,6 +116,10 @@ def prepare_gate_request(
 
 
 def _private_key(raw: bytes) -> Ed25519PrivateKey:
+    # A raw Ed25519 seed is arbitrary binary.  In particular, leading or
+    # trailing bytes may have ASCII whitespace values and must not be stripped.
+    if len(raw) == 32:
+        return Ed25519PrivateKey.from_private_bytes(raw)
     stripped = raw.strip()
     if stripped.startswith(b"-----BEGIN"):
         key = serialization.load_pem_private_key(stripped, password=None)

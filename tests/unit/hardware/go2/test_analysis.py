@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from calibagent.hardware.go2 import analysis
 from calibagent.hardware.go2.analysis import (
     NavFixedEffectRow,
     complete_paired_differences,
@@ -54,3 +55,53 @@ def test_paired_bootstrap_preserves_block_and_is_seed_deterministic() -> None:
     assert differences == (("B01", -0.4), ("B02", -0.4), ("B03", -0.4))
     assert first == second
     assert first.estimate == pytest.approx(-0.4)
+
+
+def test_analysis_primitives_reject_every_invalid_design_class(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rows = design_rows()
+    with pytest.raises(ValueError, match="distinct"):
+        fit_two_map_block_fixed_effect(rows, left_method_id="full", right_method_id="full")
+    with pytest.raises(HandoffIntegrityError, match="exact two-map"):
+        fit_two_map_block_fixed_effect((), left_method_id="full", right_method_id="raw")
+
+    real_lstsq = analysis.np.linalg.lstsq
+
+    def rank_deficient(*args: object, **kwargs: object):
+        coefficients, residuals, _rank, singular = real_lstsq(*args, **kwargs)
+        return coefficients, residuals, 0, singular
+
+    monkeypatch.setattr(analysis.np.linalg, "lstsq", rank_deficient)
+    with pytest.raises(HandoffIntegrityError, match="rank deficient"):
+        fit_two_map_block_fixed_effect(rows, left_method_id="full", right_method_id="raw")
+
+    for kwargs in ({"replicates": 0}, {"confidence_level": 1.0}):
+        with pytest.raises(ValueError, match="settings"):
+            paired_block_bootstrap((('B01', 1.0),), seed=1, **kwargs)
+    with pytest.raises(HandoffIntegrityError, match="no complete"):
+        paired_block_bootstrap((), seed=1)
+    with pytest.raises(HandoffIntegrityError, match="duplicated or unsorted"):
+        paired_block_bootstrap((('B02', 1.0), ('B01', 2.0)), seed=1)
+    with pytest.raises(HandoffIntegrityError, match="duplicated or unsorted"):
+        paired_block_bootstrap((('B01', 1.0), ('B01', 2.0)), seed=1)
+    with pytest.raises(HandoffIntegrityError, match="non-finite"):
+        paired_block_bootstrap((('B01', float("nan")),), seed=1)
+
+
+def test_complete_pairs_reject_duplicate_nonfinite_incomplete_and_one_map() -> None:
+    row = NavFixedEffectRow("B01", "map_a", "full", 1.0)
+    for invalid in (
+        (row, row),
+        (NavFixedEffectRow("B01", "map_a", "full", float("inf")),),
+    ):
+        with pytest.raises(HandoffIntegrityError, match="duplicate or non-finite"):
+            complete_paired_differences(invalid, left_method_id="full", right_method_id="raw")
+    with pytest.raises(HandoffIntegrityError, match="method-incomplete"):
+        complete_paired_differences((row,), left_method_id="full", right_method_id="raw")
+    with pytest.raises(HandoffIntegrityError, match="exactly two maps"):
+        complete_paired_differences(
+            (row, NavFixedEffectRow("B01", "map_a", "raw", 2.0)),
+            left_method_id="full",
+            right_method_id="raw",
+        )
