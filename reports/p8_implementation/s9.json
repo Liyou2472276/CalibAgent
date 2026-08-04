@@ -1,0 +1,110 @@
+{
+  "stage_id": "S9",
+  "status": "PASS",
+  "source_commit": "3c980ea595e524e2096617f1dbda62b7d0dbd29b",
+  "inputs": [
+    "docs/p8_go2_real_deployment_data_handoff_zh.md",
+    "docs/p8_go2_implementation_guide_zh.md",
+    "src/calibagent/measurement/pipeline.py",
+    "src/calibagent/hardware/go2/contracts.py",
+    "src/calibagent/hardware/go2/schedule.py"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/journal.py",
+    "src/calibagent/hardware/go2/checkpoint.py",
+    "src/calibagent/hardware/go2/handoff.py",
+    "src/calibagent/hardware/go2/table_contracts.py",
+    "src/calibagent/hardware/go2/export.py",
+    "src/calibagent/hardware/go2/validate_delivery.py",
+    "src/calibagent/hardware/go2/analysis.py",
+    "src/calibagent/hardware/go2/replay.py",
+    "schemas/p8/exported_tables/",
+    "tests/replay/p8/test_golden_pipeline.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/hardware/go2/test_{journal,checkpoint,handoff,export,validate_delivery,analysis,replay}.py",
+        "tests/replay/p8/test_golden_pipeline.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "59 passed"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "pytest_cov",
+        "--cov-branch",
+        "S9 selected sources and tests"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "59 passed; selected S9 line coverage 91.13%; selected S9 combined line+branch coverage 88%"
+    },
+    {
+      "argv": [".venv/bin/python", "-m", "pytest", "-q"],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "797 passed, 1 pre-existing optional-evidence skip"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 97 source files"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/calibagent/hardware/go2/journal.py",
+      "sha256": "93ea298106d4ffa7c7bd532980e3181edf395d721833e03dc7b40c473934509b"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/checkpoint.py",
+      "sha256": "30651a13515105f6056709b9e407f4c5c4d31221481797171fe3c1f4ab4a3b19"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/export.py",
+      "sha256": "a42d2c5897e6e234388978bbfe853b2feab3bf0750031e97777a735c6b6bd86f"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/validate_delivery.py",
+      "sha256": "ddea47f49a6c77386c227d51f1675d965da5502ad5a118ec2e92d99a35b14974"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/analysis.py",
+      "sha256": "47223c6d9c7194b7b4c72576b2fc82e6735efc3cbbdd96c0b41d956458c651db"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/replay.py",
+      "sha256": "f91fa1d1b2917fc3ca7f91765855bb470966a95e1834b64223643e8726ab95fd"
+    },
+    {
+      "path": "tests/replay/p8/fixtures/golden_expected.json",
+      "sha256": "06ab3ea91e53ad03f604c04e76d9e2634f71eb29e79fc7b3a66d55ff35e034cb"
+    }
+  ],
+  "protocol_notes": [
+    "The eighteen exported table column sets were machine-compared with handoff section 12 and have no differences.",
+    "Input locking excludes analysis, final manifests, checksums, and detached post-lock records, then rescans the live input tree byte-for-byte.",
+    "The golden fixture is explicitly TEST_FIXTURE and cannot be accepted as DEV or CONFIRM evidence."
+  ],
+  "blockers": []
+}
