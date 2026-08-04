@@ -1,0 +1,88 @@
+{
+  "stage_id": "S6",
+  "status": "PASS",
+  "source_commit": "5227e2fc2a0d1dd9d0335f430b26d757f1159624",
+  "inputs": [
+    "src/calibagent/models/bayesian_basis.py",
+    "src/calibagent/hardware/go2/reference.py",
+    "docs/p8_go2_implementation_guide_zh.md"
+  ],
+  "created_files": [
+    "src/calibagent/hardware/go2/model_factory.py",
+    "src/calibagent/hardware/go2/methods.py",
+    "src/calibagent/hardware/go2/schedule.py",
+    "tests/unit/hardware/go2/test_model_factory.py",
+    "tests/unit/hardware/go2/test_methods.py",
+    "tests/unit/hardware/go2/test_schedule.py",
+    "docs/adr/ADR-004-p8-three-method-carryover.md"
+  ],
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/unit/hardware/go2/test_model_factory.py",
+        "tests/unit/hardware/go2/test_methods.py",
+        "tests/unit/hardware/go2/test_schedule.py"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "33 passed; selected-file coverage 96%"
+    },
+    {
+      "argv": [
+        ".venv/bin/pytest",
+        "-p",
+        "pytest_cov",
+        "--cov=calibagent",
+        "--cov-branch",
+        "--cov-report=term-missing"
+      ],
+      "environment": {"PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+      "exit_code": 0,
+      "result": "689 passed, 1 pre-existing optional-evidence skip; total coverage 86.09%"
+    },
+    {
+      "argv": [".venv/bin/ruff", "check", "."],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "src/calibagent",
+        "scripts/build_readme_figures.py",
+        "scripts/build_isaac_response_card.py"
+      ],
+      "exit_code": 0,
+      "result": "Success: no issues found in 85 source files"
+    },
+    {
+      "argv": ["./scripts/audit_source_delivery.sh", "--local-only"],
+      "exit_code": 0,
+      "result": "tracked source gate: PASS"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/calibagent/hardware/go2/model_factory.py",
+      "sha256": "8800fdb6f7281e3673c79de040ff418e06f76993ab3b53c8e479c0ab23924b70"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/methods.py",
+      "sha256": "bb5ae7e131fd0634bcf57c96a562599cd9faf62cf11ab5de4ca4afe5db88b05b"
+    },
+    {
+      "path": "src/calibagent/hardware/go2/schedule.py",
+      "sha256": "2712085c55924610267fdd89bf7e7ff28260d04944e3c862398ab3aa7cf1eb7a"
+    },
+    {
+      "path": "docs/adr/ADR-004-p8-three-method-carryover.md",
+      "sha256": "26df5dc55fbd3dbf193e003dc747f8d2510c8b6aeda5456f49c8903e9b406fbb"
+    }
+  ],
+  "protocol_notes": [
+    "The original three-method CONFIRM carryover constraints were mutually inconsistent: 20 rows cannot simultaneously attain position imbalance <=1 and directed-adjacency imbalance <=1.",
+    "ADR-004 records the exhaustive proof and the unique minimal correction: CONFIRM predecessor imbalance <=2; DEV remains <=1."
+  ],
+  "blockers": []
+}
