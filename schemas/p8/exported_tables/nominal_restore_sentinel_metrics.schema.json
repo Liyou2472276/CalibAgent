@@ -1,0 +1,577 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/nominal_restore_sentinel_metrics.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "cmd_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "cmd_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "cmd_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "invalid_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "joint_set_rmse": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "measured_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "measured_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "measured_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "nominal_reference_posterior_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "nominal_reference_posterior_version": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "predicted_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "predicted_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "predicted_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "prediction_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "protocol_complete": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "raw_bag_ref": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "raw_time_end_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "raw_time_start_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "residual_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "residual_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "residual_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_of_attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_events": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "selected_for_export": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "sentinel_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "set_passed": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "source_command_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transform_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transform_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "unit_type": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "verification_set_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "sentinel_id",
+    "verification_set_id",
+    "source_command_id",
+    "nominal_reference_posterior_version",
+    "nominal_reference_posterior_sha256",
+    "cmd_vx",
+    "cmd_vy",
+    "cmd_wz",
+    "measured_vx",
+    "measured_vy",
+    "measured_wz",
+    "predicted_vx",
+    "predicted_vy",
+    "predicted_wz",
+    "residual_vx",
+    "residual_vy",
+    "residual_wz",
+    "joint_set_rmse",
+    "post_transform_vx",
+    "post_transform_vy",
+    "post_transform_wz",
+    "transmitted_vx",
+    "transmitted_vy",
+    "transmitted_wz",
+    "transform_id",
+    "transform_sha256",
+    "set_passed",
+    "safety_events",
+    "raw_bag_ref",
+    "raw_time_start_ns",
+    "raw_time_end_ns"
+  ],
+  "title": "nominal_restore_sentinel_metrics.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "sentinel_id",
+    "verification_set_id",
+    "source_command_id",
+    "nominal_reference_posterior_version",
+    "nominal_reference_posterior_sha256",
+    "cmd_vx",
+    "cmd_vy",
+    "cmd_wz",
+    "measured_vx",
+    "measured_vy",
+    "measured_wz",
+    "predicted_vx",
+    "predicted_vy",
+    "predicted_wz",
+    "residual_vx",
+    "residual_vy",
+    "residual_wz",
+    "joint_set_rmse",
+    "post_transform_vx",
+    "post_transform_vy",
+    "post_transform_wz",
+    "transmitted_vx",
+    "transmitted_vy",
+    "transmitted_wz",
+    "transform_id",
+    "transform_sha256",
+    "set_passed",
+    "safety_events",
+    "raw_bag_ref",
+    "raw_time_start_ns",
+    "raw_time_end_ns"
+  ],
+  "x-p8-primary-key": [
+    "attempt_uid"
+  ]
+}

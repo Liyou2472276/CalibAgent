@@ -1,0 +1,358 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/state_machine_trace.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "event": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "invalid_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "next_state": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "operator_action": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "posterior_version": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "prediction_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "previous_state": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "protocol_complete": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_of_attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_latched": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "selected_for_export": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "timestamp_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transition_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transition_legal": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "trial_or_episode_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "unit_type": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "transition_index",
+    "timestamp_ns",
+    "previous_state",
+    "event",
+    "next_state",
+    "transition_legal",
+    "reason_code",
+    "posterior_version",
+    "trial_or_episode_id",
+    "safety_latched",
+    "operator_action"
+  ],
+  "title": "state_machine_trace.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "transition_index",
+    "timestamp_ns",
+    "previous_state",
+    "event",
+    "next_state",
+    "transition_legal",
+    "reason_code",
+    "posterior_version",
+    "trial_or_episode_id",
+    "safety_latched",
+    "operator_action"
+  ],
+  "x-p8-primary-key": [
+    "attempt_uid",
+    "transition_index"
+  ]
+}

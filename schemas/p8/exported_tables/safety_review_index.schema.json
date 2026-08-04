@@ -1,0 +1,412 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/safety_review_index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approval_request_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "blind_decision_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "blind_review_receipt_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "blinded_bundle_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "contact_evidence_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "criteria_path": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "criteria_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "custodian_link_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "geometry_evidence_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "identity_kind": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_and_metric_blinding_attested": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "online_serious_safety_event": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "physical_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "previous_safety_review_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "review_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "review_token": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "review_verdict_serious": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reviewed_utc": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reviewer_approval_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_level_journal_event_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_event_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_review_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_review_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_reviewer_approval_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_reviewer_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "sensor_evidence_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "verdict_reason_codes": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "video_end_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "video_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "video_start_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "video_uri": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "review_id",
+    "identity_kind",
+    "run_id",
+    "safety_event_id",
+    "run_level_journal_event_sha256",
+    "scientific_unit_id",
+    "attempt_uid",
+    "physical_commit_sha256",
+    "scientific_commit_sha256",
+    "review_token",
+    "blinded_bundle_sha256",
+    "blind_decision_sha256",
+    "blind_review_receipt_sha256",
+    "approval_request_sha256",
+    "reviewer_approval_sha256",
+    "safety_reviewer_approval_sha256",
+    "custodian_link_sha256",
+    "online_serious_safety_event",
+    "reviewer_id",
+    "safety_reviewer_id",
+    "method_and_metric_blinding_attested",
+    "criteria_path",
+    "criteria_sha256",
+    "video_uri",
+    "video_sha256",
+    "video_start_ns",
+    "video_end_ns",
+    "sensor_evidence_sha256",
+    "contact_evidence_sha256",
+    "geometry_evidence_sha256",
+    "review_verdict_serious",
+    "verdict_reason_codes",
+    "reviewed_utc",
+    "previous_safety_review_sha256",
+    "safety_review_sha256",
+    "safety_review_commit_sha256"
+  ],
+  "title": "safety_review_index.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "review_id",
+    "identity_kind",
+    "run_id",
+    "safety_event_id",
+    "run_level_journal_event_sha256",
+    "scientific_unit_id",
+    "attempt_uid",
+    "physical_commit_sha256",
+    "scientific_commit_sha256",
+    "review_token",
+    "blinded_bundle_sha256",
+    "blind_decision_sha256",
+    "blind_review_receipt_sha256",
+    "approval_request_sha256",
+    "reviewer_approval_sha256",
+    "safety_reviewer_approval_sha256",
+    "custodian_link_sha256",
+    "online_serious_safety_event",
+    "reviewer_id",
+    "safety_reviewer_id",
+    "method_and_metric_blinding_attested",
+    "criteria_path",
+    "criteria_sha256",
+    "video_uri",
+    "video_sha256",
+    "video_start_ns",
+    "video_end_ns",
+    "sensor_evidence_sha256",
+    "contact_evidence_sha256",
+    "geometry_evidence_sha256",
+    "review_verdict_serious",
+    "verdict_reason_codes",
+    "reviewed_utc",
+    "previous_safety_review_sha256",
+    "safety_review_sha256",
+    "safety_review_commit_sha256"
+  ],
+  "x-p8-primary-key": [
+    "review_id"
+  ]
+}

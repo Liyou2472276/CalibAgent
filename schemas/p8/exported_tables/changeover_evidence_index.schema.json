@@ -1,0 +1,423 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/changeover_evidence_index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_attempt_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_checkpoint_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_kind": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_marker_ack_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_result_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "changeover_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "context_from": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "context_to": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "effective_for_protocol": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "effective_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "end_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "failure_code": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "gate_passed": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "journal_event_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "motion_inhibited": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "operator_gate_receipt_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "operator_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "parent_changeover_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_evidence_bundle_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "pre_evidence_bundle_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "protocol_complete": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reason_codes": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_of_changeover_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_operator_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "start_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transform_activation_record_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transform_readback_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "zero_confirmed": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "method_id",
+    "changeover_unit_id",
+    "changeover_kind",
+    "changeover_attempt_index",
+    "changeover_uid",
+    "retry_of_changeover_uid",
+    "parent_changeover_uid",
+    "action",
+    "context_from",
+    "context_to",
+    "start_monotonic_ns",
+    "effective_monotonic_ns",
+    "end_monotonic_ns",
+    "zero_confirmed",
+    "motion_inhibited",
+    "pre_evidence_bundle_sha256",
+    "post_evidence_bundle_sha256",
+    "transform_readback_sha256",
+    "transform_activation_record_sha256",
+    "operator_id",
+    "safety_operator_id",
+    "operator_gate_receipt_sha256",
+    "status",
+    "failure_code",
+    "protocol_complete",
+    "effective_for_protocol",
+    "gate_passed",
+    "reason_codes",
+    "journal_event_id",
+    "changeover_result_commit_sha256",
+    "changeover_marker_ack_sha256",
+    "changeover_checkpoint_commit_sha256"
+  ],
+  "title": "changeover_evidence_index.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "method_id",
+    "changeover_unit_id",
+    "changeover_kind",
+    "changeover_attempt_index",
+    "changeover_uid",
+    "retry_of_changeover_uid",
+    "parent_changeover_uid",
+    "action",
+    "context_from",
+    "context_to",
+    "start_monotonic_ns",
+    "effective_monotonic_ns",
+    "end_monotonic_ns",
+    "zero_confirmed",
+    "motion_inhibited",
+    "pre_evidence_bundle_sha256",
+    "post_evidence_bundle_sha256",
+    "transform_readback_sha256",
+    "transform_activation_record_sha256",
+    "operator_id",
+    "safety_operator_id",
+    "operator_gate_receipt_sha256",
+    "status",
+    "failure_code",
+    "protocol_complete",
+    "effective_for_protocol",
+    "gate_passed",
+    "reason_codes",
+    "journal_event_id",
+    "changeover_result_commit_sha256",
+    "changeover_marker_ack_sha256",
+    "changeover_checkpoint_commit_sha256"
+  ],
+  "x-p8-primary-key": [
+    "changeover_uid"
+  ]
+}

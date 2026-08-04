@@ -1,0 +1,12 @@
+{
+  "bootstrap_ci": [
+    -0.4000000000000001,
+    -0.4000000000000001
+  ],
+  "bootstrap_estimate": -0.4000000000000001,
+  "dataset_role": "TEST_FIXTURE",
+  "fixed_effect": -0.39999999999999986,
+  "observation_sha256": "098cff9873888d54185c3d0ae83baaaf9426a9c71217205dbbd9546fd362b0bf",
+  "run_id": "P8-GOLDEN-MINI",
+  "table_count": 18
+}

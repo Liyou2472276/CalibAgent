@@ -1,0 +1,229 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/block_schedule_executed.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approved_deviation_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "date_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "date_order_schedule_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "deviation": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "end_utc": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "executed_map_order_by_method_json": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "executed_method_order": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "planned_map_order_by_method_json": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "planned_method_order": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "robot_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "schedule_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "schedule_seed": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "schedule_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "start_utc": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "robot_id",
+    "date_id",
+    "shift_id",
+    "schedule_id",
+    "planned_method_order",
+    "executed_method_order",
+    "planned_map_order_by_method_json",
+    "executed_map_order_by_method_json",
+    "schedule_seed",
+    "schedule_sha256",
+    "date_order_schedule_sha256",
+    "start_utc",
+    "end_utc",
+    "deviation",
+    "approved_deviation_reason"
+  ],
+  "title": "block_schedule_executed.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "robot_id",
+    "date_id",
+    "shift_id",
+    "schedule_id",
+    "planned_method_order",
+    "executed_method_order",
+    "planned_map_order_by_method_json",
+    "executed_map_order_by_method_json",
+    "schedule_seed",
+    "schedule_sha256",
+    "date_order_schedule_sha256",
+    "start_utc",
+    "end_utc",
+    "deviation",
+    "approved_deviation_reason"
+  ],
+  "x-p8-primary-key": [
+    "dataset_role",
+    "run_id",
+    "block_id",
+    "shift_id",
+    "schedule_id"
+  ]
+}

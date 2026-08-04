@@ -1,0 +1,996 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/navigation_trace.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ack_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ack_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ack_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ack_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ack_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "base_height": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "collision": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "command_boot_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "command_published_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "command_requested_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "command_sequence": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "compensated_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "compensated_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "compensated_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "desired_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "desired_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "desired_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "episode_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "finished": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "height_guard_active": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "high_rate_interlock_active": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "invalid_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "inverse_target_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "inverse_target_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "inverse_target_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "localization_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "model_input_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "model_input_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "model_input_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "onboard_pose_x": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "onboard_pose_y": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "onboard_pose_yaw": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "pitch": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "post_transform_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "posterior_version": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "prediction_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "protocol_complete": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "receive_timestamp_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_xx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_xy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_xyaw": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_yawyaw": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_yy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_cov_yyaw": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_pose_x": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_pose_y": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "ref_pose_yaw": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_frame_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_tracking_state": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "relay_receive_monotonic_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_of_attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "roll": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_accepted": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_reason_codes": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "sample_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "selected_for_export": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "serious_safety_event": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "source_timestamp_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "stall_recovery_active": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "stall_recovery_attempts": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "success": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "target_x": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "target_y": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "transmitted_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "unit_type": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "velocity_feedback_active": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "velocity_vx": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "velocity_vy": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "velocity_wz": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "waypoint_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "episode_id",
+    "sample_index",
+    "source_timestamp_ns",
+    "receive_timestamp_ns",
+    "monotonic_ns",
+    "posterior_version",
+    "command_boot_id",
+    "command_sequence",
+    "command_requested_monotonic_ns",
+    "relay_receive_monotonic_ns",
+    "command_published_monotonic_ns",
+    "ack_monotonic_ns",
+    "waypoint_index",
+    "target_x",
+    "target_y",
+    "desired_vx",
+    "desired_vy",
+    "desired_wz",
+    "inverse_target_vx",
+    "inverse_target_vy",
+    "inverse_target_wz",
+    "compensated_vx",
+    "compensated_vy",
+    "compensated_wz",
+    "model_input_vx",
+    "model_input_vy",
+    "model_input_wz",
+    "post_transform_vx",
+    "post_transform_vy",
+    "post_transform_wz",
+    "transmitted_vx",
+    "transmitted_vy",
+    "transmitted_wz",
+    "ack_vx",
+    "ack_vy",
+    "ack_wz",
+    "ack_available",
+    "velocity_feedback_active",
+    "height_guard_active",
+    "high_rate_interlock_active",
+    "stall_recovery_active",
+    "stall_recovery_attempts",
+    "ref_pose_x",
+    "ref_pose_y",
+    "ref_pose_yaw",
+    "ref_cov_xx",
+    "ref_cov_xy",
+    "ref_cov_xyaw",
+    "ref_cov_yy",
+    "ref_cov_yyaw",
+    "ref_cov_yawyaw",
+    "reference_tracking_state",
+    "reference_frame_id",
+    "onboard_pose_x",
+    "onboard_pose_y",
+    "onboard_pose_yaw",
+    "base_height",
+    "roll",
+    "pitch",
+    "velocity_vx",
+    "velocity_vy",
+    "velocity_wz",
+    "localization_valid",
+    "collision",
+    "success",
+    "finished",
+    "safety_accepted",
+    "safety_reason_codes",
+    "serious_safety_event"
+  ],
+  "title": "navigation_trace.csv.gz",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "episode_id",
+    "sample_index",
+    "source_timestamp_ns",
+    "receive_timestamp_ns",
+    "monotonic_ns",
+    "posterior_version",
+    "command_boot_id",
+    "command_sequence",
+    "command_requested_monotonic_ns",
+    "relay_receive_monotonic_ns",
+    "command_published_monotonic_ns",
+    "ack_monotonic_ns",
+    "waypoint_index",
+    "target_x",
+    "target_y",
+    "desired_vx",
+    "desired_vy",
+    "desired_wz",
+    "inverse_target_vx",
+    "inverse_target_vy",
+    "inverse_target_wz",
+    "compensated_vx",
+    "compensated_vy",
+    "compensated_wz",
+    "model_input_vx",
+    "model_input_vy",
+    "model_input_wz",
+    "post_transform_vx",
+    "post_transform_vy",
+    "post_transform_wz",
+    "transmitted_vx",
+    "transmitted_vy",
+    "transmitted_wz",
+    "ack_vx",
+    "ack_vy",
+    "ack_wz",
+    "ack_available",
+    "velocity_feedback_active",
+    "height_guard_active",
+    "high_rate_interlock_active",
+    "stall_recovery_active",
+    "stall_recovery_attempts",
+    "ref_pose_x",
+    "ref_pose_y",
+    "ref_pose_yaw",
+    "ref_cov_xx",
+    "ref_cov_xy",
+    "ref_cov_xyaw",
+    "ref_cov_yy",
+    "ref_cov_yyaw",
+    "ref_cov_yawyaw",
+    "reference_tracking_state",
+    "reference_frame_id",
+    "onboard_pose_x",
+    "onboard_pose_y",
+    "onboard_pose_yaw",
+    "base_height",
+    "roll",
+    "pitch",
+    "velocity_vx",
+    "velocity_vy",
+    "velocity_wz",
+    "localization_valid",
+    "collision",
+    "success",
+    "finished",
+    "safety_accepted",
+    "safety_reason_codes",
+    "serious_safety_event"
+  ],
+  "x-p8-primary-key": [
+    "attempt_uid",
+    "sample_index"
+  ]
+}

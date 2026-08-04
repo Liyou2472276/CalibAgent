@@ -1,0 +1,425 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/session_metadata.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "battery_end_ratio": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "battery_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "battery_start_ratio": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "config_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "container_digest": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "date_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "end_utc": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "extrinsic_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "firmware_version": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "floor_temperature_c": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "gait_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "operator_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "payload_added_kg": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "payload_com_x_m": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "payload_com_y_m": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "payload_total_kg": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_config_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_sensor": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_serial": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "robot_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "robot_model": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "robot_serial": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_operator_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "sdk_version": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "source_commit": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "start_utc": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "surface_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "terrain_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "time_jitter_ms": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "time_offset_ms": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "time_sync_method": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "weather_or_indoor": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "date_id",
+    "start_utc",
+    "end_utc",
+    "robot_id",
+    "robot_model",
+    "robot_serial",
+    "firmware_version",
+    "sdk_version",
+    "source_commit",
+    "container_digest",
+    "config_sha256",
+    "reference_sensor",
+    "reference_serial",
+    "reference_config_sha256",
+    "extrinsic_sha256",
+    "time_sync_method",
+    "time_offset_ms",
+    "time_jitter_ms",
+    "terrain_id",
+    "surface_id",
+    "payload_total_kg",
+    "payload_added_kg",
+    "payload_com_x_m",
+    "payload_com_y_m",
+    "gait_id",
+    "battery_id",
+    "battery_start_ratio",
+    "battery_end_ratio",
+    "operator_id",
+    "safety_operator_id",
+    "location",
+    "weather_or_indoor",
+    "floor_temperature_c",
+    "notes"
+  ],
+  "title": "session_metadata.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "run_id",
+    "session_id",
+    "date_id",
+    "start_utc",
+    "end_utc",
+    "robot_id",
+    "robot_model",
+    "robot_serial",
+    "firmware_version",
+    "sdk_version",
+    "source_commit",
+    "container_digest",
+    "config_sha256",
+    "reference_sensor",
+    "reference_serial",
+    "reference_config_sha256",
+    "extrinsic_sha256",
+    "time_sync_method",
+    "time_offset_ms",
+    "time_jitter_ms",
+    "terrain_id",
+    "surface_id",
+    "payload_total_kg",
+    "payload_added_kg",
+    "payload_com_x_m",
+    "payload_com_y_m",
+    "gait_id",
+    "battery_id",
+    "battery_start_ratio",
+    "battery_end_ratio",
+    "operator_id",
+    "safety_operator_id",
+    "location",
+    "weather_or_indoor",
+    "floor_temperature_c",
+    "notes"
+  ],
+  "x-p8-primary-key": [
+    "dataset_role",
+    "run_id",
+    "session_id"
+  ]
+}

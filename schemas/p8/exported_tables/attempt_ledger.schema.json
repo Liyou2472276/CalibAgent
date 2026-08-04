@@ -1,0 +1,511 @@
+{
+  "$id": "https://calibagent.local/p8/exported_tables/attempt_ledger.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "algorithm_outcome": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_index": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "bag_path": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "block_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "collision": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "command_log_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "dataset_role": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "end_timestamp_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "execution_order": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "invalid_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "map_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "method_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "observation_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "online_serious_safety_event": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "operator_notes": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "physical_measurement_constructed": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "physical_status": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "physical_technical_failure_code": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "physical_terminal_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "posterior_transition_factor": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "posterior_transition_kind": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "prediction_available": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "protocol_complete": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_of_attempt_uid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "retry_request_uuid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_abort": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "safety_review_commit_sha256": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "scientific_unit_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "selected_for_export": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "serious_safety_event": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "shift_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "start_timestamp_ns": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "technical_failure_code": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "terminal_reason": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "trial_or_episode_id": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "unit_type": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "valid": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    },
+    "video_path": {
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "trial_or_episode_id",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "retry_request_uuid",
+    "execution_order",
+    "bag_path",
+    "video_path",
+    "start_timestamp_ns",
+    "end_timestamp_ns",
+    "physical_status",
+    "physical_terminal_reason",
+    "physical_technical_failure_code",
+    "physical_measurement_constructed",
+    "status",
+    "terminal_reason",
+    "technical_failure_code",
+    "algorithm_outcome",
+    "posterior_transition_kind",
+    "posterior_transition_factor",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "reference_valid",
+    "command_log_valid",
+    "safety_abort",
+    "collision",
+    "online_serious_safety_event",
+    "serious_safety_event",
+    "safety_review_commit_sha256",
+    "operator_notes"
+  ],
+  "title": "attempt_ledger.csv",
+  "type": "object",
+  "x-p8-column-order": [
+    "dataset_role",
+    "attempt_role",
+    "run_id",
+    "session_id",
+    "block_id",
+    "shift_id",
+    "map_id",
+    "method_id",
+    "scientific_unit_id",
+    "unit_type",
+    "trial_or_episode_id",
+    "attempt_uid",
+    "attempt_index",
+    "retry_of_attempt_uid",
+    "retry_request_uuid",
+    "execution_order",
+    "bag_path",
+    "video_path",
+    "start_timestamp_ns",
+    "end_timestamp_ns",
+    "physical_status",
+    "physical_terminal_reason",
+    "physical_technical_failure_code",
+    "physical_measurement_constructed",
+    "status",
+    "terminal_reason",
+    "technical_failure_code",
+    "algorithm_outcome",
+    "posterior_transition_kind",
+    "posterior_transition_factor",
+    "selected_for_export",
+    "protocol_complete",
+    "valid",
+    "invalid_reason",
+    "observation_available",
+    "observation_valid",
+    "prediction_available",
+    "reference_valid",
+    "command_log_valid",
+    "safety_abort",
+    "collision",
+    "online_serious_safety_event",
+    "serious_safety_event",
+    "safety_review_commit_sha256",
+    "operator_notes"
+  ],
+  "x-p8-primary-key": [
+    "attempt_uid"
+  ]
+}
