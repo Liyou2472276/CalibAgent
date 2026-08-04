@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
 import yaml
 
 from calibagent.eval.strong_readiness import (
@@ -55,7 +54,7 @@ def test_readme_keeps_simulator_claim_boundary() -> None:
     assert "real-robot online active calibration remains p8" in readme
 
 
-def test_full_resolution_trace_receipts_reproduce() -> None:
+def test_full_resolution_trace_receipts_reproduce_or_remain_manifest_bound() -> None:
     criteria = yaml.safe_load(
         (
             WORKSPACE / "configs/audit/icra_p6_p7_strong.yaml"
@@ -66,10 +65,26 @@ def test_full_resolution_trace_receipts_reproduce() -> None:
         WORKSPACE / str(criteria["p7_raw"]["manifest"]),
     ]
     if not all(path.is_file() for path in raw_manifests):
-        pytest.skip(
-            "full-resolution supplemental outputs are not mounted; "
-            "compact tracked evidence remains covered by the default readiness audit"
-        )
+        for phase, section_name, evidence_name in (
+            ("P6", "p6", "p6_strong_confirmatory"),
+            ("P7", "p7", "p7_strong_confirmatory_v2"),
+        ):
+            evidence = WORKSPACE / "evidence" / evidence_name
+            receipt = json.loads((evidence / "trace_audit.json").read_text(encoding="utf-8"))
+            source = json.loads((evidence / "source_manifest.json").read_text(encoding="utf-8"))
+            packaged = json.loads((evidence / "manifest.json").read_text(encoding="utf-8"))
+            expected_count = 12 if phase == "P6" else 42
+            assert receipt["phase"] == phase
+            assert receipt["all_passed"] is True
+            assert receipt["trace_count"] == expected_count == len(receipt["traces"])
+            assert receipt["source_manifest_sha256"] == packaged["source_output_manifest_sha256"]
+            assert all(
+                item["passed"] is True
+                and item["sha256"] == source["artifacts"][path]["sha256"]
+                for path, item in receipt["traces"].items()
+            )
+            assert criteria[section_name]["trace_receipt"].endswith("trace_audit.json")
+        return
 
     p6 = build_p6_trace_receipt(WORKSPACE, dict(criteria["p6_raw"]))
     p7 = build_p7_trace_receipt(WORKSPACE, dict(criteria["p7_raw"]))
