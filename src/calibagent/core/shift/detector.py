@@ -53,6 +53,22 @@ class ShiftDetection:
     latched: bool
 
 
+@dataclass(frozen=True)
+class DomainShiftState:
+    statistic: float
+    positive_window: tuple[bool, ...]
+    latched: bool
+    last_scheduled_index: int
+
+    def __post_init__(self) -> None:
+        if (
+            not np.isfinite(self.statistic)
+            or self.statistic < 0.0
+            or self.last_scheduled_index < 0
+        ):
+            raise ValueError("domain-shift detector state is invalid")
+
+
 class DomainShiftDetector:
     """Fail-closed residual CUSUM with hysteretic alarm latching."""
 
@@ -72,6 +88,36 @@ class DomainShiftDetector:
     @property
     def latched(self) -> bool:
         return self._latched
+
+    @property
+    def state(self) -> DomainShiftState:
+        return DomainShiftState(
+            statistic=self._statistic,
+            positive_window=tuple(self._positive_window),
+            latched=self._latched,
+            last_scheduled_index=self._last_trial,
+        )
+
+    @classmethod
+    def from_state(
+        cls, state: DomainShiftState, config: DomainShiftConfig
+    ) -> DomainShiftDetector:
+        if len(state.positive_window) > config.evidence_window_trials:
+            raise ValueError("detector state exceeds its frozen evidence window")
+        detector = cls(config)
+        detector._statistic = state.statistic
+        detector._positive_window.extend(state.positive_window)
+        detector._latched = state.latched
+        detector._last_trial = state.last_scheduled_index
+        return detector
+
+    def mark_scheduled_gap(self, *, trial: int) -> DomainShiftState:
+        """Advance only the scheduled index for an unavailable observation."""
+
+        if trial <= self._last_trial:
+            raise ValueError("shift detector trials must increase strictly")
+        self._last_trial = trial
+        return self.state
 
     def reset(self) -> None:
         self._statistic = 0.0

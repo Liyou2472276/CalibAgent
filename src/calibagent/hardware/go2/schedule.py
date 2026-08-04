@@ -166,18 +166,17 @@ def _shift_primary_units(
     run_id: str, shift_id: str, block_id: str, method_id: str
 ) -> tuple[str, ...]:
     prefix = f"SHIFT/{run_id}/{shift_id}/{block_id}/{method_id}"
-    stages = (
-        ("PRE_CAL", 12),
-        ("PRE_MONITOR", 4),
-        ("POST_MONITOR", 5),
-        ("RECOVERY", 12),
-        ("VALID", 12),
-    )
-    return tuple(
+    before_recovery = tuple(
         f"{prefix}/{stage}/{index:03d}"
-        for stage, count in stages
+        for stage, count in (("PRE_CAL", 12), ("PRE_MONITOR", 4), ("POST_MONITOR", 5))
         for index in range(1, count + 1)
     )
+    recovery_and_validation = tuple(
+        f"{prefix}/{stage}/{index:03d}"
+        for index in range(1, 13)
+        for stage in ("RECOVERY", "VALID")
+    )
+    return (*before_recovery, *recovery_and_validation)
 
 
 def generate_shift_schedule(
