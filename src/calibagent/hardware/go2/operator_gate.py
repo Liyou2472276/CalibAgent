@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
@@ -249,7 +250,7 @@ def verify_approval(
         Ed25519PublicKey.from_public_bytes(public).verify(
             signature, DOMAIN + bytes.fromhex(payload)
         )
-    except ValueError as error:
+    except (InvalidSignature, ValueError) as error:
         raise ApprovalError("approval Ed25519 signature is invalid") from error
     if not parse_utc(request["issued_utc"]) <= parse_utc(approval.get("issued_utc")):
         raise ApprovalError("approval predates its request")

@@ -152,7 +152,7 @@ def _gate_commands(
         raise ReleaseError("CONFIRM template run IDs differ")
     dev_run = str(dev_nav_data["run_id"])
     confirm_run = str(confirm_nav_data["run_id"])
-    python = str(Path(sys.executable).resolve(strict=True))
+    python = str((Path(sys.prefix).resolve(strict=True) / "bin" / "python").absolute())
     return [
         (root, ("git", "diff", "--check"), None),
         (root, ("ruff", "check", "."), None),
@@ -510,11 +510,15 @@ def finalize_gate_report(
     if len({approval["key_id"] for _, approval in parsed}) != len(parsed):
         raise ReleaseError("gate approvals must use distinct keys")
     root = artifact_root.parent.resolve(strict=True) / artifact_root.name
-    root.mkdir(mode=0o750)
+    if root.is_symlink() or (root.exists() and not root.is_dir()):
+        raise ReleaseError("approval artifact root is not a safe directory")
+    root.mkdir(mode=0o750, exist_ok=True)
+    if {path.name for path in root.iterdir()}.difference({"requests", "approvals"}):
+        raise ReleaseError("approval artifact root contains an orphan entry")
     requests_dir = root / "requests"
     approvals_dir = root / "approvals"
-    requests_dir.mkdir(mode=0o750)
-    approvals_dir.mkdir(mode=0o750)
+    requests_dir.mkdir(mode=0o750, exist_ok=True)
+    approvals_dir.mkdir(mode=0o750, exist_ok=True)
     request_raw = request_path.read_bytes()
     request_raw_hash = hashlib.sha256(request_raw).hexdigest()
     _copy_idempotent(requests_dir / f"{request_raw_hash}.json", request_raw)

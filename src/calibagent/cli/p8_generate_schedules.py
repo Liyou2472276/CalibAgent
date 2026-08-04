@@ -80,8 +80,10 @@ def _write_new(path: Path, raw: bytes) -> None:
 
 
 def _load_template(path: Path, protocol: str, role: str, run_id: str) -> dict[str, Any]:
+    if path.is_symlink():
+        raise ScheduleCliError(f"template must not be a symlink: {path}")
     resolved = path.resolve(strict=True)
-    if resolved.is_symlink() or not resolved.is_file():
+    if not resolved.is_file():
         raise ScheduleCliError(f"template is not a regular file: {path}")
     value = yaml.safe_load(resolved.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
