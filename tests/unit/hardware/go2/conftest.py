@@ -5,6 +5,7 @@ import math
 import pytest
 
 from calibagent.hardware.go2.contracts import (
+    AttemptIdentity,
     OnboardSample,
     ReferenceSample,
     RobotHealthSample,
@@ -87,6 +88,25 @@ def health_factory():
         )
 
     return build
+
+
+@pytest.fixture
+def attempt_identity() -> AttemptIdentity:
+    return AttemptIdentity(
+        dataset_role="TEST_FIXTURE",
+        attempt_role="PRIMARY",
+        run_id="run-fixture",
+        session_id="NAV/run-fixture/BLOCK_01",
+        block_id="BLOCK_01",
+        method_id="B8_full",
+        scientific_unit_id="NAV/BLOCK_01/B8_full/CAL/001",
+        unit_type="nav_calibration",
+        attempt_uid="attempt-001",
+        attempt_index=1,
+        retry_of_attempt_uid=None,
+        shift_id="NOT_APPLICABLE",
+        map_id="NOT_APPLICABLE",
+    )
 
 
 def se2_constant_twist_pose(

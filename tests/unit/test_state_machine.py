@@ -35,6 +35,23 @@ def test_safety_trigger_aborts_every_active_phase() -> None:
     assert machine.transitions[-1].reason == "ROLL_LIMIT"
 
 
+def test_recorded_no_update_skips_model_update() -> None:
+    machine = TrialStateMachine()
+    for event in (
+        RuntimeEvent.PRECHECK_PASSED,
+        RuntimeEvent.RAMP_REACHED,
+        RuntimeEvent.SETTLED,
+        RuntimeEvent.MEASUREMENT_COMPLETE,
+        RuntimeEvent.RAMPED_OUT,
+    ):
+        machine.apply(event)
+
+    phase = machine.apply(RuntimeEvent.OBSERVATION_RECORDED_NO_UPDATE)
+
+    assert phase is TrialPhase.DECIDE
+    assert all(transition.target is not TrialPhase.UPDATE for transition in machine.transitions)
+
+
 def test_invalid_transitions_fail_closed() -> None:
     machine = TrialStateMachine()
     with pytest.raises(ValueError, match="illegal transition"):

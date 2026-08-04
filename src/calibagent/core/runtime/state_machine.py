@@ -16,6 +16,7 @@ class RuntimeEvent(str, Enum):
     RAMPED_OUT = "ramped_out"
     OBSERVATION_VALID = "observation_valid"
     OBSERVATION_INVALID = "observation_invalid"
+    OBSERVATION_RECORDED_NO_UPDATE = "observation_recorded_no_update"
     MODEL_UPDATED = "model_updated"
     CONTINUE = "continue"
     STOP = "stop"
@@ -40,6 +41,10 @@ _NORMAL_TRANSITIONS: dict[tuple[TrialPhase, RuntimeEvent], TrialPhase] = {
     (TrialPhase.RAMP_OUT, RuntimeEvent.RAMPED_OUT): TrialPhase.VALIDATE,
     (TrialPhase.VALIDATE, RuntimeEvent.OBSERVATION_VALID): TrialPhase.UPDATE,
     (TrialPhase.VALIDATE, RuntimeEvent.OBSERVATION_INVALID): TrialPhase.ABORT,
+    (
+        TrialPhase.VALIDATE,
+        RuntimeEvent.OBSERVATION_RECORDED_NO_UPDATE,
+    ): TrialPhase.DECIDE,
     (TrialPhase.UPDATE, RuntimeEvent.MODEL_UPDATED): TrialPhase.DECIDE,
     (TrialPhase.DECIDE, RuntimeEvent.CONTINUE): TrialPhase.PRECHECK,
     (TrialPhase.DECIDE, RuntimeEvent.STOP): TrialPhase.DONE,
