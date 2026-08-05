@@ -25,3 +25,8 @@ Dockerfile text eol=lf
 # Preserve the source byte stream and avoid line-ending normalization of this
 # already-collected hash-bound real-robot CSV. The later rule overrides *.csv.
 evidence/p1_real/raw_trials.csv binary -eol
+
+# Collected evidence CSV blobs predate repository-wide LF normalization and
+# are bound by raw-byte manifests.  Preserve those immutable bytes in every
+# fresh clone so clean-worktree and evidence-hash checks agree cross-platform.
+evidence/**/*.csv binary -eol
