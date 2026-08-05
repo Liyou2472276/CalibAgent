@@ -5,7 +5,7 @@ from __future__ import annotations
 
 def main() -> None:
     try:
-        import rclpy  # type: ignore[import-not-found]
+        import rclpy
     except ImportError as error:
         raise RuntimeError("calibagent_go2 runner requires the frozen robot ROS image") from error
     rclpy.init()

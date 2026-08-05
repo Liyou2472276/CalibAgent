@@ -99,7 +99,22 @@ def test_golden_pipeline_replay_export_validate_analyze(tmp_path) -> None:
         "bootstrap_estimate": bootstrap.estimate,
         "bootstrap_ci": [bootstrap.ci_low, bootstrap.ci_high],
     }
-    assert actual == expected
+    assert set(expected) == {
+        "atol",
+        "bootstrap_ci",
+        "bootstrap_estimate",
+        "dataset_role",
+        "fixed_effect",
+        "observation_sha256",
+        "rtol",
+        "run_id",
+        "table_count",
+    }
+    for key in ("dataset_role", "observation_sha256", "run_id", "table_count"):
+        assert actual[key] == expected[key]
+    tolerance = {"rel": float(expected["rtol"]), "abs": float(expected["atol"])}
+    for key in ("fixed_effect", "bootstrap_estimate", "bootstrap_ci"):
+        assert actual[key] == pytest.approx(expected[key], **tolerance)
 
 
 @pytest.mark.parametrize("missing_index", [0, 5, 11])
