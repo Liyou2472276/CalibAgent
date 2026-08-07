@@ -7,10 +7,10 @@ source_commit: null
 container_digest: null
 topic_map:
   path: configs/topic_map.yaml
-  file_sha256: 2f9418927c144a227bb47a06f70dda2be8ccb3647b758fa186888fbcfc38ef6a
+  file_sha256: d32cb96411a3797f1e6cd3aae05bb822c2a7d16925eb57766bd1e51b6aac7844
 safety_config:
   path: configs/p8_real_safety.yaml
-  file_sha256: 2494d0d58fe55770ca3099d1314214a0118316e6fc980a72adccaa8277e28c91
+  file_sha256: e889fb251ef94ee220d58e351a87bb85f0e135786c9248fe0e4b4fa1b3c6b045
 reference_extrinsic:
   path: configs/reference_to_base_extrinsic.yaml
   file_sha256: eb23e6b9b95406a2333444ce920aade5561974e608439ee981ea962c0bedbdb5
@@ -105,7 +105,7 @@ planner:
   feature_reference_pool_sha256: dbcb71c065eac6c9d505cdda0255661ba8f981f2ed43409df1fe031888ff15e9
   task_distribution_sha256: c1c5d19ad5cb021b4c763ae13146464bbab7304258f7e19315ea40517d0d0569
 quality:
-  reference_max_age_ms: 50.0
+  reference_max_age_ms: 100.0
   onboard_max_age_ms: 50.0
   imu_max_age_ms: 50.0
   bms_max_age_ms: 250.0
@@ -113,7 +113,7 @@ quality:
   maximum_clock_offset_ms: 10.0
   maximum_cross_stream_skew_ms: 10.0
   minimum_measure_samples: 80
-  minimum_reference_rate_hz: 40.0
+  minimum_reference_rate_hz: 18.0
   maximum_reference_gap_s: 0.1
   minimum_steady_ratio: 0.65
   maximum_command_deviation: 0.03
@@ -183,7 +183,7 @@ velocity_feedback:
 navigation:
   planner_rate_hz: 10
   control_rate_hz: 50
-  reference_min_rate_hz: 40
+  reference_min_rate_hz: 18
   timeout_s: 60
   initial_stabilization_s: 1.0
   cruise_speed_mps: 0.25

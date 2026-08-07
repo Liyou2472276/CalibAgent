@@ -30,3 +30,7 @@ evidence/p1_real/raw_trials.csv binary -eol
 # are bound by raw-byte manifests.  Preserve those immutable bytes in every
 # fresh clone so clean-worktree and evidence-hash checks agree cross-platform.
 evidence/**/*.csv binary -eol
+
+# Git binary patches require structural blank separator lines. Keep this exact
+# dependency evidence byte stream binary so whitespace checks do not rewrite it.
+env/robot/dependency_evidence/patches/reference_stack.patch binary -eol

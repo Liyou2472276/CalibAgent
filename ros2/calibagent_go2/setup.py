@@ -18,5 +18,12 @@ setup(
     description="ROS 2 gateways for the CalibAgent P8 Go2 protocol",
     license="MIT",
     tests_require=["pytest"],
-    entry_points={"console_scripts": ["p8_runner_node = calibagent_go2.runner_node:main"]},
+    entry_points={
+        "console_scripts": [
+            "p8_runner_node = calibagent_go2.runner_node:main",
+            "p8_static_live_probe = calibagent_go2.static_live_probe:main",
+            "p8_unitree_state_adapter = calibagent_go2.unitree_state_adapter:main",
+            ("p8_fast_lio_reference_adapter = calibagent_go2.fast_lio_reference_adapter:main"),
+        ]
+    },
 )

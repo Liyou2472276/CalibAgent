@@ -2215,7 +2215,7 @@ validation_commands == 8 unique rows
 feature_set == m1_affine
 planner_rate_hz == 10
 control_rate_hz >= 50
-reference_min_rate_hz == 40
+reference_min_rate_hz == 18
 timeout_s == 60
 ```
 
@@ -2815,7 +2815,7 @@ navigation.terminal_priority == safety.collision.terminal_priority
 quality.*_max_age_ms == safety.freshness 的对应值
 recording.minimum_free_bytes == safety.storage.minimum_free_bytes
 navigation.reference_min_rate_hz == quality.minimum_reference_rate_hz
-                               == topic independent_reference_pose.minimum_rate_hz == 40
+                               == topic independent_reference_pose.minimum_rate_hz == 18
 navigation.timeout_s == 每个 map.timeout_s == 60
 map.world_frame == safety.workspace.world_frame == reference frame contract world_frame
 reference_extrinsic.parent_frame == topic independent_reference_pose.frame
@@ -5980,8 +5980,9 @@ desired = [
 ]
 ```
 
-冻结默认：planner 10 Hz、control record ≥50 Hz、reference 目标 ≥50 Hz（硬下限
-40 Hz）、cruise 0.18 m/s、
+冻结默认：planner 10 Hz、control record ≥50 Hz；本实机 FAST_LIO 的 /Odometry
+原生发布标称 20 Hz，reference 硬下限 18 Hz，禁止复制或插值样本伪造更高源频率。
+cruise 0.18 m/s、
 lateral cap 0.14 m/s、yaw cap 0.25 rad/s、waypoint/goal radius 0.25 m、timeout
 60 s；所有实机数值仍须通过 DEV safety freeze。
 

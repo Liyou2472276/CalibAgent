@@ -1,0 +1,36 @@
+schema_version: p8.robot-dependencies.v1
+dependencies:
+- dependency_id: UNITREE_SDK
+  repository_url: https://github.com/unitreerobotics/unitree_sdk2.git
+  commit_sha40: f29ee9f234851e9e79f75102c0f9e83008d8fdd1
+  license_spdx: BSD-3-Clause
+  license_evidence_source_path: env/robot/dependency_evidence/unitree_sdk.LICENSE.txt
+  license_evidence_release_path: environment/dependency_evidence/unitree_sdk.LICENSE.txt
+  license_evidence_raw_sha256: 3e83dbd580cc82cfb666b0d1db48e2511fc092b4e2666b8f1d1ad5bedad65dbf
+  patch_status: CLEAN
+  patch_source_path: null
+  patch_release_path: null
+  patch_raw_sha256: null
+- dependency_id: COMMAND_BRIDGE
+  repository_url: https://github.com/unitreerobotics/unitree_ros2
+  commit_sha40: 3ff13ea08ec619496c2651fd21b172f7958dd5a5
+  license_spdx: BSD-3-Clause
+  license_evidence_source_path: env/robot/dependency_evidence/command_bridge.LICENSE.txt
+  license_evidence_release_path: environment/dependency_evidence/command_bridge.LICENSE.txt
+  license_evidence_raw_sha256: a5d73fc4aca9074e3e6fe0b1a0ba763cf9514b2249b7390ed20fe8d53630bf25
+  patch_status: CLEAN
+  patch_source_path: null
+  patch_release_path: null
+  patch_raw_sha256: null
+- dependency_id: REFERENCE_STACK
+  repository_url: https://github.com/Ericsii/FAST_LIO_ROS2.git
+  commit_sha40: 2fffc570a25d0df172720bac034fbdb6a13d2162
+  license_spdx: GPL-2.0-only
+  license_evidence_source_path: env/robot/dependency_evidence/reference_stack.LICENSE.txt
+  license_evidence_release_path: environment/dependency_evidence/reference_stack.LICENSE.txt
+  license_evidence_raw_sha256: 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+  patch_status: PATCHED
+  patch_source_path: env/robot/dependency_evidence/patches/reference_stack.patch
+  patch_release_path: environment/dependency_evidence/patches/reference_stack.patch
+  patch_raw_sha256: 4a79c9b7ce153d7ec399a0ab318a4e9c4ddec02f655bcaffdf0b12184e321aec
+manifest_sha256: 96079e0fc96dc1ab2ab6aa7b8622986e9fe91b33ecaffca0b93ba4aab2b4e352

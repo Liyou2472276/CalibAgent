@@ -1,15 +1,126 @@
 {
   "$id": "p8.tools-manifest.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
   "additionalProperties": false,
-  "description": "Closed top-level P8 artifact contract; semantic validation is enforced by the typed producer/consumer.",
   "properties": {
     "schema_version": {
       "const": "p8.tools-manifest.v1"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "container_image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "python_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "logical_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "console_entry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_module_path": {
+            "type": "string",
+            "pattern": "^src/calibagent/cli/[a-z0-9_]+\\.py$"
+          },
+          "source_module_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "release_wrapper_path": {
+            "type": "string",
+            "pattern": "^tools/[a-z0-9_]+$"
+          },
+          "release_wrapper_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "release_mode": {
+            "const": 365
+          },
+          "help_stdout_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "logical_name",
+          "console_entry",
+          "source_module_path",
+          "source_module_sha256",
+          "release_wrapper_path",
+          "release_wrapper_sha256",
+          "release_mode",
+          "help_stdout_sha256"
+        ]
+      }
+    },
+    "lock_files": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "logical_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "release_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "release_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "logical_name",
+          "source_path",
+          "source_raw_sha256",
+          "release_path",
+          "release_raw_sha256"
+        ]
+      }
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   },
   "required": [
-    "schema_version"
-  ],
-  "type": "object"
+    "schema_version",
+    "source_commit",
+    "container_image_digest",
+    "python_version",
+    "entries",
+    "lock_files",
+    "manifest_sha256"
+  ]
 }

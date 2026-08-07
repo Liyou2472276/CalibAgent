@@ -1,15 +1,108 @@
 {
-  "$id": "p8.robot-dependency-manifest.v1",
+  "$id": "p8.robot-dependencies.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
   "additionalProperties": false,
-  "description": "Closed top-level P8 artifact contract; semantic validation is enforced by the typed producer/consumer.",
   "properties": {
     "schema_version": {
-      "const": "p8.robot-dependency-manifest.v1"
+      "const": "p8.robot-dependencies.v1"
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dependency_id": {
+            "enum": [
+              "UNITREE_SDK",
+              "COMMAND_BRIDGE",
+              "REFERENCE_STACK"
+            ]
+          },
+          "repository_url": {
+            "type": "string",
+            "anyOf": [
+              {
+                "pattern": "^(https|ssh)://.+"
+              },
+              {
+                "const": "UNSET-P8-NOT-INTEGRATED"
+              }
+            ]
+          },
+          "commit_sha40": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{40}|UNSET-P8-NOT-INTEGRATED)$"
+          },
+          "license_spdx": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license_evidence_source_path": {
+            "type": "string",
+            "pattern": "^env/robot/dependency_evidence/[a-z_]+\\.LICENSE\\.txt$"
+          },
+          "license_evidence_release_path": {
+            "type": "string",
+            "pattern": "^environment/dependency_evidence/[a-z_]+\\.LICENSE\\.txt$"
+          },
+          "license_evidence_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "patch_status": {
+            "enum": [
+              "CLEAN",
+              "PATCHED",
+              "UNSET-P8-NOT-INTEGRATED"
+            ]
+          },
+          "patch_source_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "patch_release_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "patch_raw_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "dependency_id",
+          "repository_url",
+          "commit_sha40",
+          "license_spdx",
+          "license_evidence_source_path",
+          "license_evidence_release_path",
+          "license_evidence_raw_sha256",
+          "patch_status",
+          "patch_source_path",
+          "patch_release_path",
+          "patch_raw_sha256"
+        ]
+      }
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   },
   "required": [
-    "schema_version"
-  ],
-  "type": "object"
+    "schema_version",
+    "dependencies",
+    "manifest_sha256"
+  ]
 }

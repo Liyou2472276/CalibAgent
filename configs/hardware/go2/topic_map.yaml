@@ -194,14 +194,14 @@ channels:
     value: SI
   frame: reference
   qos:
-    reliability: reliable
+    reliability: best_effort
     durability: volatile
     history: keep_last
-    depth: 10
+    depth: 5
     deadline_ms: 100.0
     liveliness: automatic
     liveliness_lease_ms: 500.0
-  minimum_rate_hz: 40.0
+  minimum_rate_hz: 18.0
   maximum_age_ms: 100.0
   required: true
   expected_publisher_count: 1
@@ -345,13 +345,13 @@ channels:
   availability: required
   unavailable_reason: null
 - logical_name: localization_health
-  topic: /calibagent/p8/localization_health
-  message_type: calibagent_p8_msgs/msg/LocalizationHealth
+  topic: /loc_health
+  message_type: std_msgs/msg/String
   field_map:
     value: data
   units:
     value: SI
-  frame: base
+  frame: map
   qos:
     reliability: reliable
     durability: volatile
@@ -360,7 +360,7 @@ channels:
     deadline_ms: 100.0
     liveliness: automatic
     liveliness_lease_ms: 500.0
-  minimum_rate_hz: 10.0
+  minimum_rate_hz: 18.0
   maximum_age_ms: 100.0
   required: true
   expected_publisher_count: 1
@@ -581,16 +581,16 @@ channels:
     value: data
   units:
     value: SI
-  frame: base
+  frame: map
   qos:
-    reliability: reliable
+    reliability: best_effort
     durability: volatile
     history: keep_last
-    depth: 10
+    depth: 5
     deadline_ms: 100.0
     liveliness: automatic
     liveliness_lease_ms: 500.0
-  minimum_rate_hz: 10.0
+  minimum_rate_hz: 18.0
   maximum_age_ms: 100.0
   required: true
   expected_publisher_count: 1
@@ -606,14 +606,14 @@ channels:
     value: SI
   frame: base
   qos:
-    reliability: reliable
+    reliability: best_effort
     durability: volatile
     history: keep_last
-    depth: 10
+    depth: 5
     deadline_ms: 100.0
     liveliness: automatic
     liveliness_lease_ms: 500.0
-  minimum_rate_hz: 10.0
+  minimum_rate_hz: 18.0
   maximum_age_ms: 100.0
   required: true
   expected_publisher_count: 1

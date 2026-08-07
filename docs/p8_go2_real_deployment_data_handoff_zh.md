@@ -686,7 +686,7 @@ T_world_base(t) = T_world_reference(t) × T_reference_base
 |---|---:|---:|---|
 | 安全 monitor / 实际发送命令 | ≥100 Hz | 50 Hz | 必须可计算 abort latency |
 | onboard state / IMU | ≥100 Hz | 50 Hz | 用于实时控制和安全 |
-| 独立参考 base pose | ≥50 Hz | 40 Hz | 禁止复制样本伪造频率 |
+| 独立参考 base pose | FAST_LIO 标称 20 Hz | 18 Hz | 禁止复制或插值样本伪造频率 |
 | planner/model diagnostics | planner 每次决策 | 不得缺决策 | 通常 10 Hz |
 | 固定相机视频 | ≥30 fps | 25 fps | 用于碰撞/跌倒复核 |
 
@@ -1189,7 +1189,7 @@ endpoint delay 定义为 `index−4`，即 `1..5`；pre-shift alarm 计 false al
 | post-transform command | ≥50 Hz | R1 矩阵之后、final wire safety 之前的命令 |
 | transmitted command | ≥50 Hz | final wire safety 通过后真正送往 bridge 的 setpoint |
 | robot command ACK/effective command | 若 SDK 提供则必须 | 区分发送与接受；无 ACK 时写 `ack_available=false` |
-| independent reference pose | ≥40 Hz，目标 ≥50 Hz | ground truth |
+| independent reference pose | ≥18 Hz，FAST_LIO 标称 20 Hz | ground truth，不得升采样充数 |
 | onboard odometry/state | ≥50 Hz | 控制和诊断，不作独立真值 |
 | IMU, roll, pitch, yaw rate | ≥100 Hz，最低 50 Hz | safety |
 | base height | ≥100 Hz，最低 50 Hz | safety/interlock |
@@ -3101,7 +3101,7 @@ exact rate intervals必须报告。20 blocks 的 interval 精度低于 72-seed �
 - [ ] ground truth 为独立 mocap/LiDAR odometry。
 - [ ] 已转换到 Go2 base frame。
 - [ ] 外参、frame tree 和 native logs 齐全。
-- [ ] 参考实际采样 ≥40 Hz，目标 ≥50 Hz。
+- [ ] 参考实际采样 ≥18 Hz，FAST_LIO 标称 20 Hz，且未升采样充数。
 - [ ] 时钟 offset ≤10 ms，目标 ≤5 ms。
 - [ ] 视频可与 bag 对齐。
 

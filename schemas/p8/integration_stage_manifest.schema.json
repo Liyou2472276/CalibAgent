@@ -1,15 +1,191 @@
 {
-  "$id": "p8.integration-stage-manifest.v1",
+  "$id": "p8.integration-stage.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
   "additionalProperties": false,
-  "description": "Closed top-level P8 artifact contract; semantic validation is enforced by the typed producer/consumer.",
   "properties": {
     "schema_version": {
-      "const": "p8.integration-stage-manifest.v1"
+      "const": "p8.integration-stage.v1"
+    },
+    "stage_id": {
+      "type": "string",
+      "pattern": "^P8-STAGE-[0-9a-f]{16}$"
+    },
+    "dataset_role": {
+      "const": "CONFIRM"
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dev_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "remote_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "container_image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "gate_a_path": {
+      "const": "common/test_reports/p8_gates/gate_a_software.json"
+    },
+    "gate_a_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runtime_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "relative_path",
+          "raw_sha256",
+          "size_bytes"
+        ]
+      }
+    },
+    "config_materializations": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset_role": {
+            "enum": [
+              "DEV",
+              "CONFIRM"
+            ]
+          },
+          "protocol": {
+            "enum": [
+              "NAV",
+              "SHIFT"
+            ]
+          },
+          "template_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "materialized_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "materialized_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "schedule_manifest_raw_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "dataset_role",
+          "protocol",
+          "template_path",
+          "template_raw_sha256",
+          "materialized_path",
+          "materialized_raw_sha256",
+          "schedule_manifest_raw_sha256"
+        ]
+      }
+    },
+    "dev_schedule_manifest_path": {
+      "const": "views/DEV/schedules/schedule_manifest.json"
+    },
+    "dev_schedule_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "confirm_schedule_manifest_path": {
+      "const": "views/CONFIRM/schedules/schedule_manifest.json"
+    },
+    "confirm_schedule_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "analysis_plan_template_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_plan_template_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "runtime_subset_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "created_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "stage_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   },
   "required": [
-    "schema_version"
-  ],
-  "type": "object"
+    "schema_version",
+    "stage_id",
+    "dataset_role",
+    "robot_id",
+    "run_id",
+    "dev_run_id",
+    "source_commit",
+    "remote_ref",
+    "remote_commit",
+    "container_image_digest",
+    "gate_a_path",
+    "gate_a_sha256",
+    "runtime_paths",
+    "config_materializations",
+    "dev_schedule_manifest_path",
+    "dev_schedule_manifest_sha256",
+    "confirm_schedule_manifest_path",
+    "confirm_schedule_manifest_sha256",
+    "analysis_plan_template_path",
+    "analysis_plan_template_sha256",
+    "runtime_subset_sha256",
+    "created_utc",
+    "stage_manifest_sha256"
+  ]
 }

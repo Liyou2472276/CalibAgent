@@ -7,7 +7,8 @@ import os
 from pathlib import Path
 
 from calibagent.hardware.go2.canonical import canonical_json
-from calibagent.hardware.go2.release import build_gate_a, finalize_gate_report
+from calibagent.hardware.go2.integration_stage import stage_integration
+from calibagent.hardware.go2.release import build_gate_a, build_gate_b, finalize_gate_report
 
 
 def _path_arguments(parser: argparse.ArgumentParser, *names: str) -> None:
@@ -81,6 +82,37 @@ def main(argv: list[str] | None = None) -> int:
         )
         _write_new(args.output, report)
         return exit_code
+    if args.command == "stage-integration":
+        report, exit_code = stage_integration(
+            repository_root=args.repository_root,
+            nav_template=args.nav_template,
+            shift_template=args.shift_template,
+            dev_schedule_dir=args.dev_schedule_dir,
+            confirm_schedule_dir=args.confirm_schedule_dir,
+            topic_map=args.topic_map,
+            safety=args.safety,
+            extrinsic=args.extrinsic,
+            trust_registry=args.trust_registry,
+            criteria=args.criteria,
+            analysis_plan_template=args.analysis_plan_template,
+            container_image_digest_file=args.container_image_digest_file,
+            gate_a=args.gate_a,
+            gate_approval_root=args.gate_approval_root,
+            gate_evidence_root=args.gate_evidence_root,
+            output_dir=args.output_dir,
+            report_path=args.report,
+        )
+        _write_new(args.report, report)
+        return exit_code
+    if args.command == "build-gate-b":
+        report, exit_code = build_gate_b(
+            args.integration_stage,
+            args.output_root,
+            args.robot_state_root,
+        )
+        _write_new(args.output, report)
+        return exit_code
+
     if args.command == "finalize-gate-report":
         report = finalize_gate_report(
             args.unsigned_report,

@@ -1,15 +1,392 @@
 {
   "$id": "p8.static-preflight-report.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
   "additionalProperties": false,
-  "description": "Closed top-level P8 artifact contract; semantic validation is enforced by the typed producer/consumer.",
   "properties": {
     "schema_version": {
       "const": "p8.static-preflight-report.v1"
+    },
+    "operation": {
+      "const": "PREFLIGHT"
+    },
+    "mode": {
+      "const": "STATIC_NO_MOTION"
+    },
+    "protocol": {
+      "enum": [
+        "NAV",
+        "SHIFT"
+      ]
+    },
+    "dataset_role": {
+      "enum": [
+        "DEV",
+        "CONFIRM"
+      ]
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release_kind": {
+      "enum": [
+        "INTEGRATION_STAGE",
+        "DEV_RELEASE",
+        "CONFIRM_RELEASE"
+      ]
+    },
+    "root_manifest_path": {
+      "enum": [
+        "integration_stage_manifest.json",
+        "dev_release_manifest.json",
+        "release_manifest.json"
+      ]
+    },
+    "root_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "config_path": {
+      "enum": [
+        "configs/p8_real_nav_confirmatory.yaml",
+        "configs/p8_real_shift_confirmatory.yaml",
+        "configs/p8_real_nav_dev.yaml",
+        "configs/p8_real_shift_dev.yaml"
+      ]
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schedule_manifest_path": {
+      "const": "schedules/schedule_manifest.json"
+    },
+    "schedule_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contact_robot": {
+      "type": "boolean"
+    },
+    "nonzero_command_count": {
+      "const": 0
+    },
+    "release_verified": {
+      "type": "boolean"
+    },
+    "config_verified": {
+      "type": "boolean"
+    },
+    "schedule_verified": {
+      "type": "boolean"
+    },
+    "topic_contract_passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "qos_passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "single_writer_passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "zero_readback_passed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "estop_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "watchdog_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "clock_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "reference_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "firmware_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "battery_ready": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ready": {
+      "type": "boolean"
+    },
+    "started_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "finished_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "exit_code": {
+      "enum": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   },
   "required": [
-    "schema_version"
+    "schema_version",
+    "operation",
+    "mode",
+    "protocol",
+    "dataset_role",
+    "robot_id",
+    "run_id",
+    "release_kind",
+    "root_manifest_path",
+    "root_manifest_sha256",
+    "source_commit",
+    "config_path",
+    "config_sha256",
+    "schedule_manifest_path",
+    "schedule_manifest_sha256",
+    "contact_robot",
+    "nonzero_command_count",
+    "release_verified",
+    "config_verified",
+    "schedule_verified",
+    "topic_contract_passed",
+    "qos_passed",
+    "single_writer_passed",
+    "zero_readback_passed",
+    "estop_ready",
+    "watchdog_ready",
+    "clock_ready",
+    "reference_ready",
+    "firmware_ready",
+    "battery_ready",
+    "ready",
+    "started_utc",
+    "finished_utc",
+    "exit_code",
+    "reason_codes",
+    "report_sha256"
   ],
-  "type": "object"
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contact_robot": {
+            "const": false
+          }
+        },
+        "required": [
+          "contact_robot"
+        ]
+      },
+      "then": {
+        "properties": {
+          "topic_contract_passed": {
+            "type": "null"
+          },
+          "qos_passed": {
+            "type": "null"
+          },
+          "single_writer_passed": {
+            "type": "null"
+          },
+          "zero_readback_passed": {
+            "type": "null"
+          },
+          "estop_ready": {
+            "type": "null"
+          },
+          "watchdog_ready": {
+            "type": "null"
+          },
+          "clock_ready": {
+            "type": "null"
+          },
+          "reference_ready": {
+            "type": "null"
+          },
+          "firmware_ready": {
+            "type": "null"
+          },
+          "battery_ready": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "contact_robot": {
+            "const": true
+          }
+        },
+        "required": [
+          "contact_robot"
+        ]
+      },
+      "then": {
+        "properties": {
+          "topic_contract_passed": {
+            "type": "boolean"
+          },
+          "qos_passed": {
+            "type": "boolean"
+          },
+          "single_writer_passed": {
+            "type": "boolean"
+          },
+          "zero_readback_passed": {
+            "type": "boolean"
+          },
+          "estop_ready": {
+            "type": "boolean"
+          },
+          "watchdog_ready": {
+            "type": "boolean"
+          },
+          "clock_ready": {
+            "type": "boolean"
+          },
+          "reference_ready": {
+            "type": "boolean"
+          },
+          "firmware_ready": {
+            "type": "boolean"
+          },
+          "battery_ready": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "release_kind": {
+            "const": "INTEGRATION_STAGE"
+          }
+        },
+        "required": [
+          "release_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataset_role": {
+            "const": "CONFIRM"
+          },
+          "contact_robot": {
+            "const": true
+          },
+          "root_manifest_path": {
+            "const": "integration_stage_manifest.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ready": {
+            "const": true
+          }
+        },
+        "required": [
+          "ready"
+        ]
+      },
+      "then": {
+        "properties": {
+          "exit_code": {
+            "const": 0
+          },
+          "release_verified": {
+            "const": true
+          },
+          "config_verified": {
+            "const": true
+          },
+          "schedule_verified": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "exit_code": {
+            "const": 0
+          }
+        },
+        "required": [
+          "exit_code"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ready": {
+            "const": true
+          },
+          "reason_codes": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
 }

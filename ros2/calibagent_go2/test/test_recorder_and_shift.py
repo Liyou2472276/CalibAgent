@@ -2,8 +2,9 @@ import pytest
 from calibagent_go2.operator_shift_tool import ShiftMarkerView, validate_recorder_only_marker
 from calibagent_go2.recorder_control import RecorderLifecycle
 from calibagent_go2.unitree_state_adapter import (
-    VendorContractUnavailable,
-    create_unitree_state_adapter,
+    LOW_STATE_TOPIC,
+    SPORT_STATE_TOPIC,
+    UNITREE_ROS2_COMMIT,
 )
 
 
@@ -28,6 +29,7 @@ def test_shift_marker_never_enters_detector_subscription_namespace():
         )
 
 
-def test_unpinned_unitree_vendor_adapter_is_explicitly_fail_closed():
-    with pytest.raises(VendorContractUnavailable, match="S11"):
-        create_unitree_state_adapter()
+def test_unitree_state_contract_is_pinned_and_read_only():
+    assert UNITREE_ROS2_COMMIT == "3ff13ea08ec619496c2651fd21b172f7958dd5a5"
+    assert LOW_STATE_TOPIC == "/lf/lowstate"
+    assert SPORT_STATE_TOPIC == "/lf/sportmodestate"

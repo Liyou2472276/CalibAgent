@@ -36,7 +36,7 @@ state_limits:
   allowed_gait_ids:
   - gate_a_fixture_gait
 freshness:
-  reference_max_age_ms: 50.0
+  reference_max_age_ms: 100.0
   state_max_age_ms: 50.0
   imu_max_age_ms: 50.0
   bms_max_age_ms: 250.0

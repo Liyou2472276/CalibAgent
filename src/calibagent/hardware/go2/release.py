@@ -25,6 +25,12 @@ from calibagent.hardware.go2.operator_gate import (
     verify_approval,
     verify_request,
 )
+from calibagent.hardware.go2.static_preflight import (
+    CONFIG_BASENAMES,
+    LiveProbe,
+    load_integration_stage,
+    run_static_preflight,
+)
 
 EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 P8_TEST_PREFIXES = (
@@ -273,7 +279,16 @@ def _artifact_semantic(path: Path) -> str:
     return raw_sha256(path)
 
 
-def _seal_evidence(source: Path, evidence: Path, source_commit: str) -> dict[str, Any]:
+def _seal_evidence(
+    source: Path,
+    evidence: Path,
+    source_commit: str,
+    *,
+    gate_id: str = "A",
+    integration_stage_manifest_sha256: str | None = None,
+) -> dict[str, Any]:
+    if gate_id not in {"A", "B", "C"}:
+        raise ReleaseError("evidence gate ID must be A, B, or C")
     if evidence.exists() or evidence.is_symlink():
         raise ReleaseError(f"evidence directory already exists: {evidence}")
     parent = evidence.parent.resolve(strict=True)
@@ -288,7 +303,7 @@ def _seal_evidence(source: Path, evidence: Path, source_commit: str) -> dict[str
             raw = path.read_bytes()
             files.append(
                 {
-                    "artifact_kind": "GATE_A_EVIDENCE",
+                    "artifact_kind": f"GATE_{gate_id}_EVIDENCE",
                     "relative_path": relative,
                     "semantic_sha256": _artifact_semantic(path),
                     "raw_sha256": hashlib.sha256(raw).hexdigest(),
@@ -305,9 +320,9 @@ def _seal_evidence(source: Path, evidence: Path, source_commit: str) -> dict[str
         }
         manifest: dict[str, Any] = {
             "schema_version": "p8.gate-evidence-manifest.v1",
-            "gate_id": "A",
+            "gate_id": gate_id,
             "source_commit": source_commit,
-            "integration_stage_manifest_sha256": None,
+            "integration_stage_manifest_sha256": integration_stage_manifest_sha256,
             **tree_preimage,
             "evidence_tree_sha256": semantic_sha256(tree_preimage),
             "manifest_sha256": "",
@@ -472,6 +487,179 @@ def build_gate_a(
         report, exclude_fields=frozenset({"report_preimage_sha256"})
     )
     return report, 0 if report["status"] == "PASS" else 6
+
+
+
+def build_gate_b(
+    integration_stage: Path,
+    evidence_dir: Path,
+    robot_state_root: Path,
+    *,
+    live_probe: LiveProbe | None = None,
+) -> tuple[dict[str, Any], int]:
+    """Run exactly two contact-robot static preflights and seal their bytes."""
+
+    root, stage, _runtime = load_integration_stage(integration_stage)
+    state = robot_state_root.resolve(strict=True)
+    if not robot_state_root.is_absolute() or not state.is_dir():
+        raise ReleaseError("Gate B robot-state root must be an absolute durable directory")
+    evidence = evidence_dir.parent.resolve(strict=True) / evidence_dir.name
+    started = _utc_now()
+    reports: list[dict[str, Any]] = []
+    exit_codes: list[int] = []
+    command_projections: list[dict[str, object]] = []
+    with tempfile.TemporaryDirectory(
+        prefix="calibagent-p8-gate-b-", dir=evidence.parent
+    ) as temporary_name:
+        temporary = Path(temporary_name)
+        source = temporary / "evidence"
+        runtime_output = temporary / "runtime"
+        source.mkdir()
+        runtime_output.mkdir()
+        schedule = root / "views/CONFIRM/schedules/schedule_manifest.json"
+        for protocol in ("NAV", "SHIFT"):
+            config = root / "views/CONFIRM/configs" / CONFIG_BASENAMES[protocol]
+            report_path = source / f"{protocol.lower()}_static_preflight_report.json"
+            argv = (
+                "calibagent-p8-preflight",
+                "static-no-motion",
+                "--config",
+                str(config),
+                "--schedule",
+                str(schedule),
+                "--release-root",
+                str(root),
+                "--output-root",
+                str(runtime_output),
+                "--robot-state-root",
+                str(state),
+                "--dataset-role",
+                "CONFIRM",
+                "--report",
+                str(report_path),
+                "--contact-robot",
+            )
+            report, exit_code = run_static_preflight(
+                config_path=config,
+                schedule_path=schedule,
+                release_root=root,
+                output_root=runtime_output,
+                robot_state_root=state,
+                dataset_role="CONFIRM",
+                contact_robot=True,
+                live_probe=live_probe,
+            )
+            _write_new(report_path, canonical_json(report) + b"\n")
+            reports.append(report)
+            exit_codes.append(exit_code)
+            command_projections.append(
+                {
+                    "working_directory": str(root),
+                    "argv": list(argv),
+                    "exit_code": exit_code,
+                    "stdout_sha256": EMPTY_SHA256,
+                }
+            )
+        manifest = _seal_evidence(
+            source,
+            evidence,
+            stage["source_commit"],
+            gate_id="B",
+            integration_stage_manifest_sha256=stage["stage_manifest_sha256"],
+        )
+
+    static_refs: list[dict[str, object]] = []
+    for report in reports:
+        protocol = str(report["protocol"])
+        report_path = evidence / f"{protocol.lower()}_static_preflight_report.json"
+        static_refs.append(
+            {
+                "protocol": protocol,
+                "config_path": report["config_path"],
+                "config_sha256": report["config_sha256"],
+                "schedule_manifest_path": report["schedule_manifest_path"],
+                "schedule_manifest_sha256": report["schedule_manifest_sha256"],
+                "preflight_report_path": (
+                    "test_reports/p8_gate_evidence/gate_b/"
+                    f"{protocol.lower()}_static_preflight_report.json"
+                ),
+                "preflight_report_sha256": raw_sha256(report_path),
+                "exit_code": report["exit_code"],
+            }
+        )
+    combined = {
+        field: all(report[field] is True for report in reports)
+        for field in (
+            "topic_contract_passed",
+            "qos_passed",
+            "single_writer_passed",
+            "zero_readback_passed",
+            "estop_ready",
+        )
+    }
+    gate_metrics = {
+        "schema_version": "p8.gate-b-metrics.v1",
+        "static_preflight_reports": static_refs,
+        "contact_robot": all(report["contact_robot"] is True for report in reports),
+        "nonzero_command_count": sum(
+            int(report["nonzero_command_count"]) for report in reports
+        ),
+        **combined,
+    }
+    blockers = sorted(
+        {
+            str(reason)
+            for report in reports
+            for reason in report["reason_codes"]
+        },
+        key=lambda value: value.encode("utf-8"),
+    )
+    passed = (
+        len(reports) == 2
+        and exit_codes == [0, 0]
+        and all(report["ready"] is True for report in reports)
+        and gate_metrics["nonzero_command_count"] == 0
+        and all(combined.values())
+        and not blockers
+    )
+    manifest_path = evidence / "evidence_manifest.json"
+    manifest_raw = manifest_path.read_bytes()
+    gate_report: dict[str, Any] = {
+        "gate_id": "B",
+        "status": "PASS" if passed else "FAIL",
+        "robot_id": stage["robot_id"],
+        "run_id": stage["run_id"],
+        "dataset_role": "CONFIRM",
+        "source_commit": stage["source_commit"],
+        "worktree_clean": True,
+        "remote_synced": stage["source_commit"] == stage["remote_commit"],
+        "remote_ref": stage["remote_ref"],
+        "remote_commit": stage["remote_commit"],
+        "candidate_release_sha256": "NOT_APPLICABLE",
+        "started_utc": started,
+        "ended_utc": _utc_now(),
+        "commands": command_projections,
+        "artifacts": [
+            {
+                "artifact_kind": "GATE_B_EVIDENCE_MANIFEST",
+                "path": "test_reports/p8_gate_evidence/gate_b/evidence_manifest.json",
+                "semantic_sha256": manifest["manifest_sha256"],
+                "raw_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+                "size_bytes": len(manifest_raw),
+            }
+        ],
+        "gate_metrics": gate_metrics,
+        "serious_safety_events": 0,
+        "blockers": blockers,
+        "report_preimage_sha256": "",
+        "signatures": [],
+    }
+    gate_report["report_preimage_sha256"] = semantic_sha256(
+        gate_report, exclude_fields=frozenset({"report_preimage_sha256"})
+    )
+    if passed:
+        return gate_report, 0
+    return gate_report, 5 if 5 in exit_codes else 3
 
 
 def finalize_gate_report(

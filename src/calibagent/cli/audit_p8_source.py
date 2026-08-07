@@ -43,6 +43,9 @@ P8_SOURCE_PATHS = (
     "src/calibagent/hardware/go2/analysis.py",
     "src/calibagent/hardware/go2/replay.py",
     "src/calibagent/hardware/go2/release.py",
+    "src/calibagent/hardware/go2/integration_stage.py",
+    "src/calibagent/hardware/go2/static_preflight.py",
+    "src/calibagent/hardware/go2/robot_dependencies.py",
     "src/calibagent/hardware/go2/fake.py",
     "src/calibagent/backends/go2_ros.py",
     "src/calibagent/eval/p8_real.py",
@@ -85,6 +88,13 @@ EXPORTED_SCHEMAS = (
 
 CONFIG_SOURCES = (
     "env/analysis/requirements-p8.lock.txt",
+    "env/robot/Dockerfile",
+    "env/robot/requirements.lock.txt",
+    "env/robot/rosdep.lock-or-install-manifest.txt",
+    "env/robot/third_party_robot_dependencies.yaml",
+    "env/robot/dependency_evidence/unitree_sdk.LICENSE.txt",
+    "env/robot/dependency_evidence/command_bridge.LICENSE.txt",
+    "env/robot/dependency_evidence/reference_stack.LICENSE.txt",
     "configs/experiments/p8_real_nav_dev_template.yaml",
     "configs/experiments/p8_real_nav_confirmatory_template.yaml",
     "configs/experiments/p8_real_shift_dev_template.yaml",

@@ -18,6 +18,7 @@ import yaml
 
 from calibagent.hardware.go2.canonical import canonical_json
 from calibagent.hardware.go2.frames import ReferenceExtrinsic
+from calibagent.hardware.go2.robot_dependencies import validate_robot_dependencies
 
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 SOURCE_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
@@ -823,8 +824,8 @@ def _validate_nav(data: JSONData, role: str) -> None:
         raise ConfigError("navigation.planner_rate_hz", "must equal 10")
     if _finite(navigation["control_rate_hz"], "navigation.control_rate_hz") < 50:
         raise ConfigError("navigation.control_rate_hz", "must be at least 50")
-    if navigation["reference_min_rate_hz"] != 40 or navigation["timeout_s"] != 60:
-        raise ConfigError("navigation", "reference rate must be 40 Hz and timeout must be 60 s")
+    if navigation["reference_min_rate_hz"] != 18 or navigation["timeout_s"] != 60:
+        raise ConfigError("navigation", "reference floor must be 18 Hz and timeout must be 60 s")
     if data["model"]["feature_set"] != "m1_affine":
         raise ConfigError("model.feature_set", "must equal m1_affine")
 
@@ -1854,6 +1855,7 @@ def validate_tracked_bundle(repository_root: Path) -> tuple[P8ExperimentConfig, 
     """Validate all S2 tracked sources and their frozen cross-file invariants."""
 
     root = repository_root.resolve(strict=True)
+    validate_robot_dependencies(root, allow_unset=True)
     configs = validate_tracked_config_set(root)
     resolver = RepositorySourceMap(root)
     first = configs[0]

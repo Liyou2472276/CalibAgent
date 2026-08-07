@@ -3,6 +3,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <string>
 
@@ -22,6 +23,11 @@ public:
 
 std::unique_ptr<VendorCommandAdapter> make_generic_twist_adapter(
   rclcpp::Node & node, const std::string & topic);
+
+#ifdef CALIBAGENT_HAS_UNITREE_VENDOR_ADAPTER
+std::unique_ptr<VendorCommandAdapter> make_unitree_sport_adapter(
+  rclcpp::Node & node, const std::string & topic, std::int64_t vendor_lease_id);
+#endif
 
 }  // namespace calibagent_go2_watchdog
 

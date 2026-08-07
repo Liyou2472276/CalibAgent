@@ -84,7 +84,6 @@ def test_all_public_p8_wrappers_have_side_effect_free_help(module: object) -> No
 @pytest.mark.parametrize(
     ("module", "argv"),
     (
-        (p8_preflight, ["static-no-motion", "--config", "x", "--schedule", "x", "--release-root", "x", "--output-root", "x", "--robot-state-root", "x", "--dataset-role", "DEV", "--report", "x"]),
         (run_p8_nav, ["--config", "x", "--schedule", "x", "--release-root", "x", "--output-root", "x", "--robot-state-root", "x", "--approval-inbox", "x", "--dataset-role", "DEV", "--block-id", "b", "--report", "x"]),
         (run_p8_shift, ["--config", "x", "--schedule", "x", "--release-root", "x", "--output-root", "x", "--robot-state-root", "x", "--approval-inbox", "x", "--dataset-role", "DEV", "--shift-id", "R1_command_gain_coupling", "--block-id", "b", "--report", "x"]),
         (p8_retry_unit, ["--run-root", "x", "--release-root", "x", "--robot-state-root", "x", "--approval-inbox", "x", "--scientific-unit-id", "u", "--retry-request-uuid", "r", "--report", "x"]),
