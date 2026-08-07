@@ -1,12 +1,12 @@
 schema_version: p8.human-trust-registry.v1
-registry_id: gate-a-software-fixture-registry-v1
+registry_id: p8-gate-a-human-trust-registry-v1
 robot_id: go2-gate-a-software-fixture
 valid_from_utc: '2026-01-01T00:00:00Z'
 valid_until_utc: '2030-01-01T00:00:00Z'
 people:
-- person_id: gate-a-fixture-operator
-  key_id: gate-a-fixture-key-operator
-  ed25519_public_key_base64: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+- person_id: github:Liyou2472276
+  key_id: software-lead-Liyou2472276-ed25519-807cb1c6e531
+  ed25519_public_key_base64: RfzISflYvP4yvp+zhynhj103bL7iXrgMQCDnX/PWw9Q=
   roles:
   - operator
   - software_lead
